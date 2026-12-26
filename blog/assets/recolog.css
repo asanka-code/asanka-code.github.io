@@ -3,7 +3,6 @@
 *{box-sizing:border-box}
 body{margin:0 auto;width:min(100%,78rem);padding:0 clamp(1rem,3vw,2.8rem);background:var(--paper);color:var(--ink);font:1rem/1.6 system-ui,sans-serif}
 a{color:var(--link);text-underline-offset:.16em}
-header{text-align:center;border-bottom:1px solid var(--line);padding:1.4rem 0 1.15rem}.brand{font-size:1.45rem;font-weight:700}.degree{font-size:.88rem}
 .layout{display:grid;grid-template-columns: minmax(9.5rem,17%) minmax(0,1fr);gap:clamp(1.5rem,4vw,3.5rem);margin-top:1.6rem}
 .nav{display:flex;flex-direction:column;gap:.22rem}.nav a{padding:.3rem .55rem}.nav .current{font-weight:700;background:var(--soft)}
 main{min-width:0;max-width:58rem}

@@ -64,3 +64,21 @@
     --site-nav-hover:#292d37;
   }
 }
+
+/* The same masthead is used on the homepage, section pages, and blog. */
+body.site-page {margin-block-start:0;}
+.site-masthead {
+  width:min(100%, calc(min(100vw, 78rem) - 2 * clamp(1rem, 3vw, 2.8rem)));
+  margin-inline:auto;
+  padding:1.4rem 0 1.15rem;
+  border-bottom:1px solid var(--site-nav-line);
+  color:#252a32;
+  text-align:center;
+  font:normal 400 1rem/1.6 system-ui,sans-serif;
+}
+.site-masthead__name {font-size:1.45rem;font-weight:700;}
+.site-masthead__credentials {font-size:.88rem;}
+@media (prefers-color-scheme: dark) {
+  .site-masthead {color:#e5e7eb;}
+  .site-masthead > div {color:inherit;}
+}

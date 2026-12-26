@@ -11,7 +11,7 @@ from xml.etree.ElementTree import Element, SubElement, tostring
 BLOG = Path(__file__).resolve().parents[1] / "blog"
 HOST = "https://asayakkara.org"
 FEED = BLOG / "posts.json"
-from site_navigation import render_menu
+from site_navigation import render_masthead, render_menu
 
 def frame(title, content, canonical, math=False):
     nav = render_menu("/blog/", canonical == "/blog/")
@@ -19,7 +19,7 @@ def frame(title, content, canonical, math=False):
     policy = "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; base-uri 'none'; form-action 'none'; frame-src 'none'"
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="{policy}"><link rel="canonical" href="{HOST}{canonical}"><link rel="stylesheet" href="/blog/assets/recolog.css"><link rel="stylesheet" href="/site-nav.css">{scripts}<title>{escape(title)} | Asanka Sayakkara</title></head>
-<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<body class="site-page">{render_masthead()}
 <div class="site-layout">{nav}<main>{content}</main></div><footer>© Asanka Sayakkara</footer></body></html>
 '''
 

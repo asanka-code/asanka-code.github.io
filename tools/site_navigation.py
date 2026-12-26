@@ -1,4 +1,4 @@
-"""One source for the site's navigation and its selected section."""
+"""Shared site header, navigation and selected section."""
 from argparse import ArgumentParser
 from html import escape
 from pathlib import Path
@@ -14,6 +14,16 @@ LINKS = (
     ("Blog", "/blog/"),
 )
 START, END = "<!-- site-menu:start -->", "<!-- site-menu:end -->"
+
+MASTHEAD_START = "<!-- site-masthead:start -->"
+MASTHEAD_END = "<!-- site-masthead:end -->"
+
+def render_masthead():
+    return (MASTHEAD_START + '\n'
+        '<header class="site-masthead">\n'
+        '  <div class="site-masthead__name">Dr. Asanka P. Sayakkara</div>\n'
+        '  <div class="site-masthead__credentials">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div>\n'
+        '</header>\n' + MASTHEAD_END)
 
 def render_menu(section, page=True):
     links = []
@@ -42,6 +52,12 @@ def sync(root):
         result, count = re.subn(re.escape(START)+r'.*?'+re.escape(END),lambda _:render_menu(section, exact),s,flags=re.S)
         if count != 1:
             raise ValueError(f"{p} has {count} navigation blocks")
+        if MASTHEAD_START in result:
+            result, head_count = re.subn(
+                re.escape(MASTHEAD_START)+r'.*?'+re.escape(MASTHEAD_END),
+                lambda _:render_masthead(), result, flags=re.S)
+            if head_count != 1:
+                raise ValueError(f"{p} has {head_count} header blocks")
         if result != s:
             p.write_text(result,encoding="utf-8")
 
