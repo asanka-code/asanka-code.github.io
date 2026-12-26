@@ -1,7 +1,17 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src https: http: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2012/02/dijkstras-shortest-path-algorithm.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Dijkstra&#x27;s Shortest Path Algorithm implemented in Python | Asanka Sayakkara</title></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src https: http: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2012/02/dijkstras-shortest-path-algorithm.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Dijkstra&#x27;s Shortest Path Algorithm implemented in Python | Asanka Sayakkara</title><link rel="stylesheet" href="/site-nav.css"></head>
 <body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
-<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2012">2012</a></p><article><h1>Dijkstra&#x27;s Shortest Path Algorithm implemented in Python</h1><p class="date"><time datetime="2012-02-24">24 February 2012</time> · <a href="https://recolog.blogspot.com/2012/02/dijkstras-shortest-path-algorithm.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<div class="site-layout"><!-- site-menu:start -->
+<nav class="site-nav" aria-label="Main navigation">
+  <a href="/">About Me</a>
+  <a href="/publications.html">Publications</a>
+  <a href="/teachings.html">Teachings</a>
+  <a href="/readings.html">Readings</a>
+  <a href="/resources.html">Tools and Resources</a>
+  <a href="/signal-insights-lab.html">Signal Insights Lab</a>
+  <a href="/blog/" class="is-current" aria-current="location">Blog</a>
+</nav>
+<!-- site-menu:end --><main><p class="crumb"><a href="../../index.html">Back to Blog</a> / <a href="../../index.html#y2012">2012</a></p><article><h1>Dijkstra&#x27;s Shortest Path Algorithm implemented in Python</h1><p class="date"><time datetime="2012-02-24">24 February 2012</time> · <a href="https://recolog.blogspot.com/2012/02/dijkstras-shortest-path-algorithm.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
 For an assignment work I had to implement the shortest path algorithm and the longest path algorithm recently. Since the implementation language was our choice I used Python to implement it since I was thinking to learn Python for a long time. I took this assignment as an opportunity to learn Python.<br>
 <br>
 Here I write down the source codes of the dijkstra's shortest path algorithm I implemented in Python. This may not be the best way to code it. But this is what my poor Python skills returned. However now I have a considerable exposure in the language and therefore hope I will use it in better ways in the future.<br>

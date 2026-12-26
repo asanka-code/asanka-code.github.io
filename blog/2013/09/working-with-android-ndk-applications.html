@@ -1,7 +1,17 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src https: http: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2013/09/working-with-android-ndk-applications.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Working with Android NDK applications | Asanka Sayakkara</title></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src https: http: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2013/09/working-with-android-ndk-applications.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Working with Android NDK applications | Asanka Sayakkara</title><link rel="stylesheet" href="/site-nav.css"></head>
 <body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
-<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2013">2013</a></p><article><h1>Working with Android NDK applications</h1><p class="date"><time datetime="2013-09-08">8 September 2013</time> · <a href="https://recolog.blogspot.com/2013/09/working-with-android-ndk-applications.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<div class="site-layout"><!-- site-menu:start -->
+<nav class="site-nav" aria-label="Main navigation">
+  <a href="/">About Me</a>
+  <a href="/publications.html">Publications</a>
+  <a href="/teachings.html">Teachings</a>
+  <a href="/readings.html">Readings</a>
+  <a href="/resources.html">Tools and Resources</a>
+  <a href="/signal-insights-lab.html">Signal Insights Lab</a>
+  <a href="/blog/" class="is-current" aria-current="location">Blog</a>
+</nav>
+<!-- site-menu:end --><main><p class="crumb"><a href="../../index.html">Back to Blog</a> / <a href="../../index.html#y2013">2013</a></p><article><h1>Working with Android NDK applications</h1><p class="date"><time datetime="2013-09-08">8 September 2013</time> · <a href="https://recolog.blogspot.com/2013/09/working-with-android-ndk-applications.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
 <div style="text-align:justify">
 I wanted to try some native applications on Android recently and it was a mystery to me for several days. Something was missing. Finally, I clearly understood the way to compile and run JNI based Android applications. So, here's the procedure I followed to try a sample native application on Android. I assume that we already have Android SDK, and also installed the Android ADT plagin for Eclipse.</div>
 <div style="text-align:justify">

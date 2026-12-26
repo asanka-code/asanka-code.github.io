@@ -1,7 +1,17 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src https: http: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2011/06/generating-pdf-documents-from-php.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Generating PDF documents from PHP | Asanka Sayakkara</title></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src https: http: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2011/06/generating-pdf-documents-from-php.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Generating PDF documents from PHP | Asanka Sayakkara</title><link rel="stylesheet" href="/site-nav.css"></head>
 <body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
-<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2011">2011</a></p><article><h1>Generating PDF documents from PHP</h1><p class="date"><time datetime="2011-06-02">2 June 2011</time> · <a href="https://recolog.blogspot.com/2011/06/generating-pdf-documents-from-php.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left"><br>
+<div class="site-layout"><!-- site-menu:start -->
+<nav class="site-nav" aria-label="Main navigation">
+  <a href="/">About Me</a>
+  <a href="/publications.html">Publications</a>
+  <a href="/teachings.html">Teachings</a>
+  <a href="/readings.html">Readings</a>
+  <a href="/resources.html">Tools and Resources</a>
+  <a href="/signal-insights-lab.html">Signal Insights Lab</a>
+  <a href="/blog/" class="is-current" aria-current="location">Blog</a>
+</nav>
+<!-- site-menu:end --><main><p class="crumb"><a href="../../index.html">Back to Blog</a> / <a href="../../index.html#y2011">2011</a></p><article><h1>Generating PDF documents from PHP</h1><p class="date"><time datetime="2011-06-02">2 June 2011</time> · <a href="https://recolog.blogspot.com/2011/06/generating-pdf-documents-from-php.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left"><br>
 Sometimes we want to generate pdf files from php for purposes like report generations. The solution I found for that is to use the MPDF library which can be obtained from <a href="http://www.mpdf1.com/mpdf/download">here</a>. The online documentation they have provided in MPDF website is very useful. However I just used very few functionalities of it for my purpose. Here I write down a small example that You can extend for your particlular requirement.<br>
 <br>
 First download the MPDF libray and uncompress it. Put it in the apache servers web directory. Now open your favourite text editor and include the following somple codes.<br>

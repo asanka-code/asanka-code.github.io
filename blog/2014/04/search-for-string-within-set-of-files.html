@@ -1,7 +1,17 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src https: http: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2014/04/search-for-string-within-set-of-files.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Search for a string within a set of files in a directory hierarchy | Asanka Sayakkara</title></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src https: http: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2014/04/search-for-string-within-set-of-files.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Search for a string within a set of files in a directory hierarchy | Asanka Sayakkara</title><link rel="stylesheet" href="/site-nav.css"></head>
 <body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
-<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2014">2014</a></p><article><h1>Search for a string within a set of files in a directory hierarchy</h1><p class="date"><time datetime="2014-04-19">19 April 2014</time> · <a href="https://recolog.blogspot.com/2014/04/search-for-string-within-set-of-files.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<div class="site-layout"><!-- site-menu:start -->
+<nav class="site-nav" aria-label="Main navigation">
+  <a href="/">About Me</a>
+  <a href="/publications.html">Publications</a>
+  <a href="/teachings.html">Teachings</a>
+  <a href="/readings.html">Readings</a>
+  <a href="/resources.html">Tools and Resources</a>
+  <a href="/signal-insights-lab.html">Signal Insights Lab</a>
+  <a href="/blog/" class="is-current" aria-current="location">Blog</a>
+</nav>
+<!-- site-menu:end --><main><p class="crumb"><a href="../../index.html">Back to Blog</a> / <a href="../../index.html#y2014">2014</a></p><article><h1>Search for a string within a set of files in a directory hierarchy</h1><p class="date"><time datetime="2014-04-19">19 April 2014</time> · <a href="https://recolog.blogspot.com/2014/04/search-for-string-within-set-of-files.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
 <div style="text-align:justify">
 Sometimes in Linux, we have to look for the existence of a particular string over<br>a huge collection of files distributed in a directory hierarchy. Rather than opening each file and using Ctrl+F to look for the string, we can use a command to search through a huge collection of files at once. <br><br>When searching for a particular string within multiple files such as object files,<br>executables and text files, we can use the following command. The "word" is the <br>string which we need to find within the files of current directory and also its <br>child directories in the hierarchy.<br><br><b><span>find . -type f -exec grep -l "word" {} +</span></b></div>
 <div style="text-align:justify">

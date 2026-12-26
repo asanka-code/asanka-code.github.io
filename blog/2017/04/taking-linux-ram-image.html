@@ -1,7 +1,17 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src https: http: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2017/04/taking-linux-ram-image.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Taking a Linux RAM Image | Asanka Sayakkara</title></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src https: http: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2017/04/taking-linux-ram-image.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Taking a Linux RAM Image | Asanka Sayakkara</title><link rel="stylesheet" href="/site-nav.css"></head>
 <body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
-<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2017">2017</a></p><article><h1>Taking a Linux RAM Image</h1><p class="date"><time datetime="2017-04-22">22 April 2017</time> · <a href="https://recolog.blogspot.com/2017/04/taking-linux-ram-image.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<div class="site-layout"><!-- site-menu:start -->
+<nav class="site-nav" aria-label="Main navigation">
+  <a href="/">About Me</a>
+  <a href="/publications.html">Publications</a>
+  <a href="/teachings.html">Teachings</a>
+  <a href="/readings.html">Readings</a>
+  <a href="/resources.html">Tools and Resources</a>
+  <a href="/signal-insights-lab.html">Signal Insights Lab</a>
+  <a href="/blog/" class="is-current" aria-current="location">Blog</a>
+</nav>
+<!-- site-menu:end --><main><p class="crumb"><a href="../../index.html">Back to Blog</a> / <a href="../../index.html#y2017">2017</a></p><article><h1>Taking a Linux RAM Image</h1><p class="date"><time datetime="2017-04-22">22 April 2017</time> · <a href="https://recolog.blogspot.com/2017/04/taking-linux-ram-image.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
 <div style="text-align:justify">
 For various purposes such as forensic investigatins and debugging of Linux systems, we need to have a RAM image taken from a running Linux system. While there are various ways to do it, I explored an easy and interesting way using a special kernel module for Linux called LiME. I will explain the steps one by one.<br><br>(1) Download LiME<br><br><a href="https://github.com/504ensicslabs/lime"><b><span>https://github.com/504ensicslabs/lime</span></b></a><br><br>(2) Go into the downloaded directory and compile the kernel module.<br><br><b><span>make</span></b><br><br>(3) Load the kernel module and save RAM dump to a file in one line.<br><br><b><span>sudo insmod lime-4.4.0-70-generic.ko "path=/home/asanka/Desktop/asanka-ram/mem.lime format=lime"</span></b><br><br>(4) If we want to take another RAM dump, first we have to unload the kernel module.<br><br><b><span>lsmod | grep lime<br>rmmod lime</span></b><br> </div>
 <div style="text-align:justify">

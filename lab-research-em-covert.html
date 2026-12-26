@@ -4,6 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <link rel="stylesheet" type="text/css" href="mystyles.css">
+<link rel="stylesheet" href="/site-nav.css">
 
 </head>
 
@@ -17,15 +18,24 @@
   <span style="font-size: 15px;"><b>PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</b></span>
 </div>
 
-<div style="overflow:auto">
+<div class="site-layout page-shell">
 
-<div class="menu">
-  <a href="signal-insights-lab.html">&lt; Back to Lab</a>
-</div>
+<!-- site-menu:start -->
+<nav class="site-nav" aria-label="Main navigation">
+  <a href="/">About Me</a>
+  <a href="/publications.html">Publications</a>
+  <a href="/teachings.html">Teachings</a>
+  <a href="/readings.html">Readings</a>
+  <a href="/resources.html">Tools and Resources</a>
+  <a href="/signal-insights-lab.html" class="is-current" aria-current="location">Signal Insights Lab</a>
+  <a href="/blog/">Blog</a>
+</nav>
+<!-- site-menu:end -->
 
 <!--###################################################################### -->
 
   <div class="main">
+    <p class="crumb"><a href="/signal-insights-lab.html">Back to Lab</a></p>
 
    <h3>Electromagnetic Covert Channels</h3>
 

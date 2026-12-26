@@ -11,16 +11,16 @@ from xml.etree.ElementTree import Element, SubElement, tostring
 BLOG = Path(__file__).resolve().parents[1] / "blog"
 HOST = "https://asayakkara.org"
 FEED = BLOG / "posts.json"
-LINKS = [("About Me","/"),("Publications","/publications.html"),("Teachings","/teachings.html"),("Readings","/readings.html"),("Tools and Resources","/resources.html"),("Signal Insights Lab","/signal-insights-lab.html"),("Blog","/blog/")]
+from site_navigation import render_menu
 
 def frame(title, content, canonical, math=False):
-    nav = "".join('<a href="' + url + '"' + (' class="current" aria-current="page"' if label == 'Blog' else '') + '>' + label + '</a>' for label, url in LINKS)
+    nav = render_menu("/blog/", canonical == "/blog/")
     scripts = '<script defer src="/blog/assets/math-config.js"></script><script defer src="/blog/assets/mathjax/es5/tex-chtml-full.js"></script>' if math else ''
     policy = "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; base-uri 'none'; form-action 'none'; frame-src 'none'"
     return f'''<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="{policy}"><link rel="canonical" href="{HOST}{canonical}"><link rel="stylesheet" href="/blog/assets/recolog.css">{scripts}<title>{escape(title)} | Asanka Sayakkara</title></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="{policy}"><link rel="canonical" href="{HOST}{canonical}"><link rel="stylesheet" href="/blog/assets/recolog.css"><link rel="stylesheet" href="/site-nav.css">{scripts}<title>{escape(title)} | Asanka Sayakkara</title></head>
 <body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
-<div class="layout"><nav class="nav" aria-label="Site">{nav}</nav><main>{content}</main></div><footer>© Asanka Sayakkara</footer></body></html>
+<div class="site-layout">{nav}<main>{content}</main></div><footer>© Asanka Sayakkara</footer></body></html>
 '''
 
 def records():
@@ -68,7 +68,7 @@ def add(args):
         raise SystemExit(f"Already exists: {path}")
     body = args.body.read_text(encoding="utf-8")
     time = day.strftime("%d %B %Y").lstrip("0")
-    top = f'<p class="crumb"><a href="/blog/">Blog</a> / <a href="/blog/#y{day:%Y}">{day:%Y}</a></p>'
+    top = f'<p class="crumb"><a href="/blog/">Back to Blog</a> / <a href="/blog/#y{day:%Y}">{day:%Y}</a></p>'
     content = f'{top}<article><h1>{escape(title)}</h1><p class="date"><time datetime="{day}">{time}</time></p><div class="entry">{body}</div></article>'
     page = frame(title,content,path,args.math)
     target.parent.mkdir(exist_ok=True,parents=True)
