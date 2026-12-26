@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2018/02/installing-drivers-for-rtl-sdr-and.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Installing Drivers for RTL-SDR and HackRF on Windows 10 | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2018">2018</a></p><article><h1>Installing Drivers for RTL-SDR and HackRF on Windows 10</h1><p class="date"><time datetime="2018-02-06">6 February 2018</time> · <a href="https://recolog.blogspot.com/2018/02/installing-drivers-for-rtl-sdr-and.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<div style="text-align:justify">
+Since I have been using software defined radio (SDR) tools on Linux platform for a long time, it was a very new thing to me when I had to use some SDR tools on Windows. Anyway, the installation of the relevant drivers went smoothly and the devices were ready to use within a short while. In this post, I'm writing down the steps I followed to get my RTL-SDR dongle and HackRF device up and running on a Windows 10 machine. Here we go.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b>Instructions for RTL-SDR:</b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+(1) Connected RTL-SDR dongle to the USB port and Windows automatically detected the device and installed some drivers. But, we need to manually install a special driver called ExtIO.<br>
+<br>
+(2) Download the Zadig USB driver installer from here: <a href="http://zadig.akeo.ie/">http://zadig.akeo.ie/</a><br>
+No installation necessary. It can be run immediately.<br>
+<br>
+(3) Run Zadig executable. With all the default settings, click "Install Driver" to install the WinUSB driver.<br>
+<br>
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:center"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/c9b1e1be68f106f6c87fa543.png"><img src="../../assets/images/c9b1e1be68f106f6c87fa543.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="400" height="176" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">Zadig tool is used to install WinUSB driver</td></tr>
+</tbody></table>
+<br>
+<br>
+(4) Download and install HDSDR tool. Even though we install it, do not attempt to use RTL-SDR with HDSDR software yet.<br>
+<a href="http://hdsdr.de/download/HDSDR_install.exe">http://hdsdr.de/download/HDSDR_install.exe</a><br>
+<br>
+(5) Download the ExtIO driver DLL for RTL-SDR from here.<br>
+<a href="http://hdsdr.de/download/ExtIO/ExtIO_RTL2832.dll">http://hdsdr.de/download/ExtIO/ExtIO_RTL2832.dll</a><br>
+<br>
+(6) Copy the ExtIO driver DLL file to the installation directory of our HDSDR software which we installed a short while ago. In my system, this directory is,<br>
+<b><span>C:\Program Files (x86)\HDSDR</span></b><br>
+<br>
+(7) Now, start HDSDR. In my system, HDSDR automatically picked the RTL-SDR dongle as the input and sound card as the output and started picking signals. That means everything is working.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b>Instructions for HackRF:</b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+(1) Connect the HackRF to the USB port and windows automatically detected it and installed some drivers.<br>
+<br>
+(2) Download the Zadig USB driver installer from here: <a href="http://zadig.akeo.ie/">http://zadig.akeo.ie/</a><br>
+No installation necessary. It can be run immediately.<br>
+<br>
+(3) Run Zadig executable. From the options menu, select "List All Devices". Then from the drop-down list, select "HackRF One".<br>
+<br>
+(4) Since I have already installed the WINUSB driver for RTL-SDR, I don't have to do anything here. It shows that the driver is the latest already. In case you don't have that option, go ahead and click "Install Driver" to install the WinUSB driver.<br>
+<br>
+(5) Download and install HDSDR tool. Even though we install it, do not attempt to use HackRF with HDSDR software yet.<br>
+<a href="http://hdsdr.de/download/HDSDR_install.exe">http://hdsdr.de/download/HDSDR_install.exe</a><br>
+<br>
+(6) Download the ExtIO driver DLL for HackRF from here.<br>
+<a href="https://github.com/jocover/ExtIO_HackRF/releases">https://github.com/jocover/ExtIO_HackRF/releases</a><br>
+<br>
+(7) Copy the ExtIO driver DLL file to the installation directory of our HDSDR software which we have installed. In my system, this directory is,<br>
+<span><b>C:\Program Files (x86)\HDSDR</b></span><br>
+<br>
+(8) Now, start HDSDR. In my system, HDSDR automatically prompted asking to select which DLL to be used, either RTL-SDR or HackRF. Select the DLL file for HackRF and it starts picking signals. That means everything is working.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:center">
+~**********~</div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="running-tempestsdr-on-windows-10.html">Newer post</a><a href="../01/capturing-ads-b-packets-using-hackrf.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

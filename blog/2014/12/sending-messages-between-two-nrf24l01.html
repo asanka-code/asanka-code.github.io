@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2014/12/sending-messages-between-two-nrf24l01.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Sending Messages Between Two nRF24L01 Modules using Arduino | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2014">2014</a></p><article><h1>Sending Messages Between Two nRF24L01 Modules using Arduino</h1><p class="date"><time datetime="2014-12-30">30 December 2014</time> · <a href="https://recolog.blogspot.com/2014/12/sending-messages-between-two-nrf24l01.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<div style="text-align:justify">
+<div class="separator" style="text-align:center">
+</div>
+<div class="separator" style="text-align:center">
+<a href="../../assets/images/f8895672e4eb323d44555e8d.jpg"><img src="../../assets/images/f8895672e4eb323d44555e8d.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="320" height="240" border="0"></a></div>
+During the holidays I took some 2.4 GHz radio modules from our lab to my home far away from Colombo and tried different interesting things. One of the things I tried is establishing simple communication between <b>nRF24L01</b> modules to transfer some data. For this purpose I connected two of those radio modules to two <b>Arduino Uno</b> boards and programmed using <b>Arduino IDE</b> and <b>RF24</b> library. In this article, I'm writing down the steps I followed for my own future reference. I tried it in a machine which runs <b>Ubuntu 12.04 LTS</b>.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+</div>
+<div style="text-align:justify">
+<b>(1)</b> Download <a href="https://github.com/maniacbug/RF24">https://github.com/maniacbug/RF24</a> library as a ZIP file. Extract it and renamed as 'RF24maniacbug'. Create a directory called 'libraries' in your sketchbook directory inside home directory ('~/sketchbook') only if it wasn't available initially and copy the 'RF24maniacbug' directory into it. I forked the same github project of maniacbug into my account for my future use which is available at <a href="https://github.com/asanka-code/RF24">https://github.com/asanka-code/RF24</a>.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b>(2)</b> Wire up the <b>nRF24L01</b> module with Arduino board according to the pin connection details in the following table. We need two setups like this to be able to send and receive data.</div>
+<table style="text-align:center">
+  <tbody>
+<tr>
+    <th>nRF24L01 Pin</th>
+    <th>Arduino Uno Pin</th>
+  </tr>
+<tr>
+    <td>GND</td>
+    <td>GND</td>
+  </tr>
+<tr>
+    <td>VCC</td>
+    <td>3V3</td>
+  </tr>
+<tr>
+    <td>CE</td>
+    <td>9</td>
+  </tr>
+<tr>
+    <td>CSN</td>
+    <td>10</td>
+  </tr>
+<tr>
+    <td>SCK</td>
+    <td>13</td>
+  </tr>
+<tr>
+    <td>MOSI</td>
+    <td>11</td>
+  </tr>
+<tr>
+    <td>MISO</td>
+    <td>12</td>
+  </tr>
+</tbody></table>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b>(3)</b> Plug the two Arduino boards to the computer using two USB cables. Start two instances of Arduino IDE and select the two serial devices separately in two IDE instances. In my machine, one Arduino board was detected as <span><b>/dev/ttyACM1</b></span> and the other as <span><b>/dev/ttyACM2</b></span>.<br>
+<br>
+<b>(4)</b> From each Arduino IDE, move in the following menu path and open the GettingStarted example program (sketch). Compile and upload that program into both Arduino boards.<br>
+<br></div>
+<div style="text-align:justify">
+<b><span>File-&gt;Examples-&gt;RF24maniacbug-&gt;GettingStarted</span></b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b>(5)</b> Open serial monitor in both Arduino IDEs and set the baud rate to 57600. It should show some status information of the <b>nRF24L01</b> module connectivity to the Arduino board.<br>
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:center"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/d14773f4289ff38c989ccd70.png"><img src="../../assets/images/d14773f4289ff38c989ccd70.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="400" height="207" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">Output of serial monitors of sender and receiver</td></tr>
+</tbody></table>
+Now, type 'T' on the serial monitor of a one device and then it will start sending messages to the other device. The other device should start sending responses for each message from the first. If we need to change the roles of sender and receiver, type R in the current sender and it will switch to the listening mode. Then type T in the initial receivers serial monitor to make it the sender.<br>
+<br>
+</div>
+<div style="text-align:justify">
+<b>References:</b><br>
+[1] <a href="http://maniacbug.wordpress.com/2011/11/02/getting-started-rf24/">http://maniacbug.wordpress.com/2011/11/02/getting-started-rf24/</a><br>
+[2] <a href="https://github.com/maniacbug/RF24">https://github.com/maniacbug/RF24</a><br>
+[3] I forked maniacbug's RF24 repository for my future use which is available at<br>
+<a href="https://github.com/asanka-code/RF24">https://github.com/asanka-code/RF24</a><br>
+<br></div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="../../2015/01/system-beep-for-ubuntu-1204-lts.html">Newer post</a><a href="zigbee-communication-between-two.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

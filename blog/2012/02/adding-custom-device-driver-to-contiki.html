@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2012/02/adding-custom-device-driver-to-contiki.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Adding a custom device driver to Contiki OS | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2012">2012</a></p><article><h1>Adding a custom device driver to Contiki OS</h1><p class="date"><time datetime="2012-02-07">7 February 2012</time> · <a href="https://recolog.blogspot.com/2012/02/adding-custom-device-driver-to-contiki.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+While working on various project works on sensor networks, we had a requirement to attach our own devices with sensor motes for different purposes. To do it we have to write low level drivers which will access the pins of the MCU and perform various tasks. If our applications are running on Contiki operating system, then we have to add our drivers to Contiki. In this post, I write the methodology we followed to do it.         <br>
+    This may not be the proper way of adding device drivers for Contiki. However this is the way we did it. Lets say we have two driver files named as <i>my_driver.c</i> and <i>my_driver.h</i> which are some drivers for Tmote Sky platform. The C file contains some functions of the driver and the header file contains the prototypes of the functions in C file. The contents of these files may be like follows. (please note that this example function calls the LED driver functions without doing something its own. Depending on your application it may contain some low level codes)<br>
+<br>
+<i>my_driver.c</i> content<br>
+<br>
+<pre style="text-align:left"><code>1:  #include "dev/leds.h"  
+2:  void driver_function(){  
+3:       leds_on(LEDS_RED);  
+4:  }  
+</code></pre>
+<br>
+<i>my_driver.h</i> content <br>
+<br>
+<pre style="text-align:left"><code>1:  void driver_function();  
+</code></pre>
+<br>
+ First we should copy these two files to <i>Contiki/core/dev/</i> directory. Then open the <i>Makefile.sky</i> file which resides in the <i>Contiki/platform/sky</i> directory. There's an entry in this file which specify some C file names separated by spaces. Append our drivers C file name to this entry.<br>
+<br>
+    Now open the file <i>contiki-sky-main.c</i> which resides in the same directory (<i>Contiki/platform/sky</i>) and add the following header file inclusion to it. <br>
+<br>
+<pre style="text-align:left"><code>1:  #include "dev/my_driver.h"  
+</code></pre>
+<br>
+Now our driver is correctly placed inside the Contiki source code and therefore we can use it in our applications. To test this functionality, call the <i>driver_function()</i> within the Hello-World example application in <i>Contiki/examples/hello-world</i> directory and run it on MSPSIM simulator by issuing the following command.<br><br><i><b>make TARGET=sky hello-world.mspsim</b></i><br><br>    If every things went fine, the simulators red LED should be switched on by our drivers <i>driver_function()</i>.<br>
+<br>
+<div class="separator" style="text-align:center">
+<a href="../../assets/images/70f3511e80be0bb048a675b9.png"><img src="../../assets/images/70f3511e80be0bb048a675b9.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="640" height="372" border="0"></a></div>
+<br>
+<br></div></div></div></article><nav class="pager" aria-label="Post navigation"><a href="dijkstras-shortest-path-algorithm.html">Newer post</a><a href="../01/dr-kalam-was-here.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

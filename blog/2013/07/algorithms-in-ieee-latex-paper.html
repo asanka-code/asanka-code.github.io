@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2013/07/algorithms-in-ieee-latex-paper.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Algorithms in IEEE latex paper manuscripts | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2013">2013</a></p><article><h1>Algorithms in IEEE latex paper manuscripts</h1><p class="date"><time datetime="2013-07-19">19 July 2013</time> · <a href="https://recolog.blogspot.com/2013/07/algorithms-in-ieee-latex-paper.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+While preparing a manuscript on a IEEE latex paper template, I wanted to add a pseudo code of an algorithm to it. I write it down here to avoid forgetting it and also for the benefit of somebody somewhere in this world.<br>
+<br>
+First of all I should have installed the full package of latex on my <b>Ubuntu 12.04</b> machine to avoid the problems of different missing packages. I do it by the following command.<br>
+<br>
+<span>sudo apt-get install texlive-full</span><br>
+<br>
+For preparing the manuscript I used the <b><i>bare_conf.tex</i></b> file coming with the latex templates which can be downloaded from IEEE website <a href="http://www.ieee.org/conferences_events/conferences/publishing/templates.html" target="_blank" rel="noopener noreferrer">here</a>. So, following commands should be added to that file in the appropriate places to make an example algorithm.<br>
+<br>
+<pre style="text-align:left"><code>1:  \usepackage{algpseudocode}  
+2:    
+3:  \begin{figure}  
+4:  \begin{algorithmic}[1]  
+5:  \Procedure{Euclid}{$a,b$}\Comment{The g.c.d. of a and b}  
+6:  \State $r\gets a\bmod b$  
+7:  \While{$r\not=0$}\Comment{We have the answer if r is 0}  
+8:  \State $a\gets b$  
+9:  \State $b\gets r$  
+10:  \State $r\gets a\bmod b$  
+11:  \EndWhile\label{euclidendwhile}  
+12:  \State \textbf{return} $b$\Comment{The gcd is b}  
+13:  \EndProcedure  
+14:  \end{algorithmic}  
+15:  \caption{Euclid's algorithm}  
+16:  \label{euclid}  
+17:  \end{figure}</code></pre>
+<br>
+After this if we generate the PDF file, our algorithm should appear in the paper like the following. <br>
+<div class="separator" style="text-align:center">
+<a href="../../assets/images/93e33d5147f6297401e20d2e.png"><img src="../../assets/images/93e33d5147f6297401e20d2e.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="400" height="176" border="0"></a></div>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+So, have a nice time with preparing research papers!<br>
+<br>
+<br>
+<br>
+<br></div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="../08/on-screen-keyboard-for-raspberry-pi.html">Newer post</a><a href="transferring-files-via-bluetooth-using.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

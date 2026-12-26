@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2016/12/audio-recoring-from-linux-shell.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Audio Recording from the Linux Shell | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2016">2016</a></p><article><h1>Audio Recording from the Linux Shell</h1><p class="date"><time datetime="2016-12-05">5 December 2016</time> · <a href="https://recolog.blogspot.com/2016/12/audio-recoring-from-linux-shell.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<div style="text-align:justify">
+This just a quick note about something I tried and hope that this information will be useful to me someday. First of all, let's check the available recording devices on our machine using the following command.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<span><b>arecord -l</b></span></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+I received an output like the following.</div>
+<div style="text-align:justify">
+<br></div>
+<div class="separator" style="text-align:center">
+<a href="../../assets/images/125286b96d91c6b2c2b75b3d.png" style="margin-left:1em"><img src="../../assets/images/125286b96d91c6b2c2b75b3d.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="640" height="136" border="0"></a></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Using the details we received from the above command, we can now capture any audio device as follows. If you want to record multiple devices at the same time, you can do that using two terminal windows. </div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<u>Built-in stereo sound card</u><br>
+</div>
+<div style="text-align:justify">
+<b><span>ffmpeg -f alsa -ac 2 -i hw:1,0 -t 30 ~/Desktop/card1-device0.wav</span></b><br>
+<br>
+<u>USB mono sound card</u><br>
+<br>
+<b><span>ffmpeg -f alsa -ac 1 -i hw:2,0 -t 30 ~/Desktop/card2-device0.wav</span></b><br>
+<br>
+ That's it!</div>
+<div style="text-align:justify">
+<br></div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="usage-of-nmcli-command.html">Newer post</a><a href="../11/profthiemos-visit-to-score-lab-in-2016.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

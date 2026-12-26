@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2012/06/gnuplot-for-visualizing-data.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Gnuplot For Visualizing Data | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2012">2012</a></p><article><h1>Gnuplot For Visualizing Data</h1><p class="date"><time datetime="2012-06-06">6 June 2012</time> · <a href="https://recolog.blogspot.com/2012/06/gnuplot-for-visualizing-data.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<br>
+When writing research papers and technical documents, displaying data in a useful manner is really important. Specially when presenting different evaluation results in a statistical form in documents we  need to draw different types of graphs. Since it is important to me, I was looking for a good tool for that for sometime. Since I'm using Ubuntu Linux, the best recommended one I could find on the Internet was <a href="http://www.gnuplot.info/" target="_blank" rel="noopener noreferrer">Gnuplot</a>. It's a free tool and very powerful to draw different types of graphs.<br>
+<br>
+<div class="separator" style="text-align:center">
+<a href="../../assets/images/99b03493fe88d0d7e7183b24.png"><img src="../../assets/images/99b03493fe88d0d7e7183b24.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="400" height="265" border="0"></a></div>
+<br>
+Since it is a command line tool it takes some time to learn about how to use Gnuplot for our requirements. Therefore I postponed my Gnuplot learning process several times and finally today I got some first hand experience. At first I found <a href="https://linux-digest.blogspot.com/2008/09/using-gnuplot.html" target="_blank" rel="noopener noreferrer">this blog post</a>. Then it sent me to <a href="http://t16web.lanl.gov/Kawano/gnuplot/index-e.html" target="_blank" rel="noopener noreferrer">this tutorial</a> which contained so many helpful information. I recommend it if you really want to learn to use Gnuplot tool from the beginning.<br>
+<br>
+To make my mind easy to memorise what I have learnt up to now, I decided to write a little summary of the basic things I need to use Gnuplot. So, here we go.<br>
+<br>
+<b> 1.</b> To install gnuplot on my<span><span><span><b> </b></span></span></span><i>Ubuntu-11.04</i> system<span><span><span><b>, </b></span></span></span><span style="font-style:normal;font-weight:normal;white-space:normal"><span><b><span></span></b><span style="font-style:italic"> </span></span></span>I issued the following command in the terminal.<br>
+<br>
+<b>         <span>sudo apt-get install gnuplot-x11</span></b><br>
+<br>
+<b>2.</b> No I can start gnuplot by issuing the following command.<br>
+<br>
+<div>
+<b>    gnuplot</b></div>
+<br>
+It will show a prompt like the one showed in the above picture and all the other thing has to be done on this prompt. If you want to exit from the gnuplot, type '<b><span>exit</span></b>' on the prompt.<br>
+<br>
+<b>3.</b> Now let's create an example plot and write it in to an image file. To do that issue the following commands on the prompt.<br>
+<br>
+<div>
+ <b><span>   set terminal jpeg</span> </b></div>
+<div>
+<b>    set output 'our_file_name.jpg'</b></div>
+<div>
+<b>    plot sin(x)</b></div>
+<br>
+Now in a new terminal you can go to the working directory of the gnuplot and open the '<i>our_file_name.jpg</i>' file to view your graph. You can find out the working directory of gnuplot by typing '<b><span>pwd</span></b>' on the prompt just like you do in normal terminal. To change the working directory use '<b><span>cd</span></b>' as follows on the prompt.<br>
+<br>
+<div>
+<b>cd "/path/to/new/directory"</b></div>
+<br>
+<b>4.</b> To add the names of the graph, the x axis and the y axis use the following commands.<br>
+<br>
+         <b><span>set title "My graph title"</span></b><br>
+<div>
+<b>    set xlabel 'x axis'</b></div>
+<div>
+<b>    set ylabel 'y axis'</b></div>
+<br>
+After changing these settings we have to re-run the previous plot command with new changes. We can do it in shorten way by using '<b><span>replot</span></b>' command as below so that you don't have to write a plot command again and again since sometimes plot command is too long with so many parameters.<br>
+<br>
+<div>
+<b>    set terminal jpeg</b></div>
+<div>
+<b>    set output 'plot.jpg'</b></div>
+<div>
+<b>    replot</b></div>
+<br>
+<b>5.</b> Even though we set different parameters in gnuplot as above, they are gone if we exit from gnuplot and start it again later. Therefore it's useful to save current configurations so that we can load them again.<br>
+<br>
+View the current configuration by issuing the following command.<br>
+<br>
+<div>
+<b>    show all</b></div>
+<br>
+You can save the configuration to a file as below.<br>
+<br>
+  <b><span>   save "savefile.plt"</span></b><br>
+<br>
+You can load a saved configuration from a file by the following command<br>
+<br>
+   <b><span>   load "savefile.plt"</span></b><br>
+<br>
+<b>6.</b> Now we want to draw a graph using the data which comes from another data file. Consider the following file named 'my_data.dat'.<br>
+<br>
+<pre style="text-align:left"><code> 1 10 11   
+ 2 20 23   
+ 3 30 34   
+ 4 40 45   
+ 5 50 56   
+ 6 60 67        
+ 7 70 78   
+ 8 80 89   
+ 9 90 100  
+</code></pre>
+<br>
+We have three columns of data in that file. Let's draw a graph with first two columns. <br>
+<br>
+  <b><span>    set terminal jpeg</span><br><span>     set output 'first_graph.jpg'</span><br><span>     plot "./my_data.dat" using 1:2 title "First line" with lines</span></b><br>
+<br>
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:left"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/bc17f4a15e61514c2b0e9d1d.jpg"><img src="../../assets/images/bc17f4a15e61514c2b0e9d1d.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="400" height="300" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">first_graph.jpg</td></tr>
+</tbody></table>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+Now let's draw two graphs in the same figure. The first graph use first column as x-axis and second column as y-axis while the second graph use the first column as x-axis and third column as y-axis. Here's how we do that.<b><span> </span></b><br>
+<br>
+<b><span>     set terminal jpeg</span><br><span>     set output 'second_graph.jpg'</span><br><span>     plot "./my_data.dat" using 1:2 title "First line" with lines, "./my_data.dat" using 1:3 title "Second line" with lines</span></b><br>
+<br>
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:left"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/5af10d2a1393b776c835d5b7.jpg"><img src="../../assets/images/5af10d2a1393b776c835d5b7.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="400" height="300" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">second_graph.jpg</td></tr>
+</tbody></table>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+There are so many other things to learn in Gnuplot to create nice graphs. I believe that learning gnupot would not be a wastage of time since good data visualisation is an important skill which should be in a computer scientist. So, I should expertise it in the future.  :)<br>
+<br>
+That's all for now. Enjoy drawing graphs with gnuplot!<br>
+<br></div></div></div></article><nav class="pager" aria-label="Post navigation"><a href="in-love-with-computer-science.html">Newer post</a><a href="moving-into-important-time.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

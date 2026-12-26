@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src https: http: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2010/04/php-tsql-project-initial-installations.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Initial installations before developing php extensions. | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2010">2010</a></p><article><h1>Initial installations before developing php extensions.</h1><p class="date"><time datetime="2010-04-24">24 April 2010</time> · <a href="https://recolog.blogspot.com/2010/04/php-tsql-project-initial-installations.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">To develop php extensions we have to be installed php in our system. Since it takes time and involve lot of works we can easily forget the steps we have to follow. Therefore I decided to document the steps I followed when setting up my development environment. I use UBUNTU 9.04 as my platform for php-tsql research works. Before we do anything it's necessary to install some development tools which require in extension development life cycle. Therefore you first install the latest versions of following packages in to you system.<br>
+<br>
+1.  libxml2 (which is required to compile php source code)<br>
+2.  libtool<br>
+3   make<br>
+4.  automake<br>
+5.  autoconf<br>
+6.  m4<br>
+7.  bison<br>
+<br>
+But remember that some of the packages may require some other once to be installed previously. If the installation stop somewhere, look at the error and install the requesting package first. Then you can install the interrupted package again. These kind of installations require a huge patience because it may take lot of time in progress printing different things and finally give you an error saying, without a particular package it cannot continue. Then you have to install that package patiently. All you have to do to install each package is,<br>
+<br>
+step 1: Decompress the the package file.<br>
+step 2: Go into the package directory.<br>
+step 4: Give the commands,<br>
+<br>
+<span style="font-style:italic">./configure<br>
+make<br>
+sudo make install<br>
+</span><br>
+<br>
+Now I assume you have installed those packages. Now It's time to install apache server and php. download the sources of apache2 and php. Decompress the package files and spend some time reading readme files in those. I think most important one is INSTALL file in php. Now we're installing apache2.<br>
+<br>
+step 1: Decompress the the apache2 package file.<br>
+step 2: Go into the package directory.<br>
+step 3: To configure and install apache2 give the command,<br>
+<br>
+<span style="font-style:italic">./configure --enable-so <br>
+make<br>
+sudo make install</span><br>
+<br>
+To check whether apache2 installed correctly start the apache2 server normally. eg:<br>
+<span style="font-style:italic"><br>
+sudo /usr/local/apache2/bin/apachectl start</span><br>
+<br>
+Open your wed browser and go to localhost, it should show the message "<span style="font-weight:bold">It Works</span>"<br>
+To stop the server,<br>
+<br>
+<span style="font-style:italic">sudo /usr/local/apache2/bin/apachectl stop<br>
+</span><br>
+Now apache2 is ok. Its time for php installation.<br>
+<br>
+step 1: Decompress the php package file.<br>
+step 2: Go into the package directory.<br>
+step 3: To configure and install php give the command,<br>
+<br>
+<span style="font-style:italic">./configure --with-apxs2=/usr/local/apache2/bin/apxs<br>
+make<br>
+sudo make install<br>
+</span><br>
+If these steps completed without any error, php is installed. But you have to do some more before you start using php.<br>
+<br>
+step 4: To setup your php.ini file, give the command<br>
+<br>
+<span style="font-style:italic">cp php.ini-development /usr/local/lib/php.ini</span><br>
+<br>
+step 5: You have to make sure whether apache2 is aware of the installed php. Open the file httpd.conf (it should be in /usr/local/apache2/conf directory) and check whether this kind of an entry is there in the file,<br>
+<br>
+<span style="font-style:italic">LoadModule php5_module modules/libphp5.so</span><br>
+<br>
+If not, put that line in the file.<br>
+<br>
+step 5: In that httpd.conf file put this line also in the correct position,<br>
+<br>
+<span style="font-style:italic">AddType application/x-httpd-php .php .phtml<br>
+</span><br>
+Now php also installed correctly. To check whether php is working, copy following code to a php files body named testinfo.php and put it in the htdocs directory of apache2.<br>
+<span style="font-style:italic"><br>
+phpinfo();<br>
+</span><br>
+<br>
+Now start apache2 server and go to the URL <span style="font-style:italic">http://localhost/testinfo.php</span>. It should give you the phpinfo page. If so, it confirms that php also working.<br>
+Here's a good reference with more detailed description about compiling from the source,<br>
+<a href="http://www.web-tech-india.com/articles/php/compiling_php_apache/">http://www.web-tech-india.com/articles/php/compiling_php_apache/</a><br>
+<br>
+All the best &amp; Enjoy your extensions developing works with this new platform. There's an article on <a href="making-simple-php-extension.html">extension writing</a> in this blog. Better to read it.</div></div></div></article><nav class="pager" aria-label="Post navigation"><a href="php-tsql-project-how-to-use-svn-for.html">Newer post</a><a href="php-tsql-project-now-tsql-module-talks.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

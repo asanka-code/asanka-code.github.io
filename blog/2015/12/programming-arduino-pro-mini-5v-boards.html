@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2015/12/programming-arduino-pro-mini-5v-boards.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Programming Arduino Pro Mini (5v) Boards | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2015">2015</a></p><article><h1>Programming Arduino Pro Mini (5v) Boards</h1><p class="date"><time datetime="2015-12-20">20 December 2015</time> · <a href="https://recolog.blogspot.com/2015/12/programming-arduino-pro-mini-5v-boards.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<div style="text-align:justify">
+<a href="../../assets/images/48604f21b25784457ebedfdc.jpg"><img src="../../assets/images/48604f21b25784457ebedfdc.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="320" height="192" border="0"></a>I
+ received a chance to put my hands on some Arduino Pro mini (5v) boards 
+last Friday. Here's how I programed them using a Arduino Uno board as 
+the programmer. Even though the Pro mini version I used is a 5v version,
+ I noticed that it can be programmed and used with 3.3v supply which is a
+ good thing. The only noticeable change is the lower speed of MCU which 
+is evident when blinking an LED using the board.<br>
+<br></div>
+<div style="text-align:justify">
+(1) Remove ATmega328P MCU from an Arduino Uno board which is supposed to be used as the ISP programmer.<br>
+<br>
+(2) Connect this Aruino Uno board with Arduino Pro Mini board according to the following pin connectivity chart.</div>
+<div style="text-align:justify">
+<br>
+Arduino Uno &lt;- - &gt; Arduino Pro mini</div>
+<div style="text-align:justify">
+Tx    &lt; - -&gt;   Tx</div>
+<div style="text-align:justify">
+Rx    &lt; - -&gt;    Rx</div>
+<div style="text-align:justify">
+Reset   &lt; - -&gt;   RST</div>
+<div style="text-align:justify">
+5v    &lt;- - &gt;    VCC</div>
+<div style="text-align:justify">
+GND    &lt;- - &gt;    GND </div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+(3) Now connect Arduino Uno board to the computer using USB cable and give permission to the mounted device from /dev directory.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+(4) From tools menu in Arduino IDE, select following options.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Board:"Arduino Pro or Pro Mini" </div>
+<div style="text-align:justify">
+Processor:"Atmega328 (5V, 16MHz)"</div>
+<div style="text-align:justify">
+Programmer: "Arduino as ISP"</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+(5) Now, browse for the Blink application from the examples and program it into the Arduino Pro Mini through Arduino Uno board.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<br></div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="../../2016/01/a-talk-by-nuwan-senaratne-from-facebook.html">Newer post</a><a href="../11/mac-address-spoofing-on-linux.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

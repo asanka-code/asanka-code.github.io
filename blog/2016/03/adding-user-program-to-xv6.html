@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2016/03/adding-user-program-to-xv6.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Adding a User Program to xv6 | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2016">2016</a></p><article><h1>Adding a User Program to xv6</h1><p class="date"><time datetime="2016-03-07">7 March 2016</time> · <a href="https://recolog.blogspot.com/2016/03/adding-user-program-to-xv6.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<div style="text-align:justify">
+<div class="separator" style="text-align:center">
+<a href="../../assets/images/8ba9ffbffe63368818700052.png"><img src="../../assets/images/8ba9ffbffe63368818700052.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="320" height="209" border="0"></a></div>
+It is pretty much simple and straightforward to write a user level C program for xv6 and making it available for the user at the shell prompt. When we go forward and implement much advanced things on the xv6 OS, most of the times we need to test those features by using a user level program. Therefore, knowing how to write such programs and adding it into the xv6 source code for compilation is a necessary thing. Therefore, I decided to write down those simple steps even though it is very simple.<br>
+<br>
+First of all, let's create a C program like the following. We save it inside the source code directory of xv6 operating system with the name <b><span>asankas_program.c</span></b> or whatever the name you prefer.</div>
+<div style="text-align:justify">
+<br></div>
+<br>
+<div>
+<table><tbody>
+<tr><td><pre> 1
+ 2
+ 3
+ 4
+ 5
+ 6
+ 7
+ 8
+ 9
+10
+11
+12</pre>
+</td><td><pre><span>// A simple program which just prints something on screen</span>
+
+<span>#include "types.h"</span>
+<span>#include "stat.h"</span>
+<span>#include "user.h"</span>
+
+<span style="font-weight:bold">int</span>
+<span style="font-weight:bold">main</span>(<span style="font-weight:bold">void</span>)
+{
+ printf(<span style="font-weight:bold">1</span>, <span>"Asanka's first user program on xv6</span><span style="font-weight:bold">\n</span><span>"</span>);
+ exit();
+}
+</pre>
+</td></tr>
+</tbody></table>
+</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Now, we have to edit the <span><b>Makefile</b></span> of the xv6 source code in order to let the compiler know that we have a program like this and we need it to be compiled with other system programs. In the <span><b>Makefile</b></span>, there are two places in which we need to put entries.<br>
+<br>
+Find the place with some lines like the following. We have to add a line as shown below to notify about our new program.<br>
+<br>
+<b><span>UPROGS=\<br>    _cat\<br>    _echo\<br>    _forktest\<br>    _grep\<br>    _init\<br>    _kill\<br>    _ln\<br>    _ls\<br>    _mkdir\<br>    _rm\<br>    _sh\<br>    _stressfs\<br>    _usertests\<br>    _wc\<br>    _zombie\<br>    _asankas_program\</span></b><br><br>Similarly, find the place with the lines like below. Add an entry as shown to indicate that we have a program called <b><span>asankas_program.c</span></b> there.<br><br><b><span>EXTRA=\<br>    mkfs.c ulib.c user.h cat.c echo.c forktest.c grep.c kill.c\<br>    ln.c ls.c mkdir.c rm.c stressfs.c usertests.c wc.c zombie.c\<br>    asankas_program.c\<br>    printf.c umalloc.c\<br>    README dot-bochsrc *.pl toc.* runoff runoff1 runoff.list\<br>    .gdbinit.tmpl gdbutil\</span></b><br><br>Now, our Makefile and our user program is ready to be tested. Enter the following commands to compile the whole system.<br><br><b><span>make clean<br>make</span></b><br>
+<br>Now, start xv6 system on QEMU and when it booted up, run <b><span>ls</span></b> command to check whether our program is available for the user. If yes, give the name of that executable program, which is in my case is <b><span>asankas_program</span></b> to see the program output on the terminal. The figure above shows this output on the QEMU emulator window. <br>
+<br>
+</div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="a-new-system-call-to-xv6.html">Newer post</a><a href="more-explorations-with-gdb-on-xv6.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

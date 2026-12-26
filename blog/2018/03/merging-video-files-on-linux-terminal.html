@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src https: http: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2018/03/merging-video-files-on-linux-terminal.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Merging Video Files on Linux Terminal | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2018">2018</a></p><article><h1>Merging Video Files on Linux Terminal</h1><p class="date"><time datetime="2018-03-01">1 March 2018</time> · <a href="https://recolog.blogspot.com/2018/03/merging-video-files-on-linux-terminal.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<div style="text-align:justify">
+When we need to merge multiple video files into a single file, there's an interesting tool called <b>mkvtoolnix</b> we can us. We can install it using the Linux software repository as follows.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<span><b>sudo apt install mkvtoolnix</b></span></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Let's say we have three <b>mp4</b> video files which we need to merge and build a single <b>mkv</b> file. We can do it in the following way.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b><span>mkvmerge -o full-video.mkv part-1.mp4 \+ part-2.mp \+ part-3.mp</span></b></div>
+<div style="text-align:justify">
+<br>
+Meanwhile, I learned that there's a GUI version of the tool called <b>mkvtoolnix-gui</b> which I should explore later. For the moment, we can install it using the following command.<br>
+<br>
+<span><b>sudo apt install mkvtoolnix-gui</b></span><br>
+<br></div>
+<div style="text-align:justify">
+Cheers!</div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="ssim-to-measure-image-similarity.html">Newer post</a><a href="kazam-screen-recorder.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

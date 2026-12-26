@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2017/07/inspectrum-tool-to-inspect-signals-from.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Inspectrum: A tool to inspect signals from SDR | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2017">2017</a></p><article><h1>Inspectrum: A tool to inspect signals from SDR</h1><p class="date"><time datetime="2017-07-27">27 July 2017</time> · <a href="https://recolog.blogspot.com/2017/07/inspectrum-tool-to-inspect-signals-from.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+If we are using a software defined radio (SDR) device to capture some signals and planning to analyze it later, we might need a good software to visualize the data. The most obvious solution is to use GNURadio Companion itself as it has the required modules to plot waveform, FFT and waterfall graphs. However, today I found another useful tool which we can use to visualize and inspect recorded signals. It is called <a href="https://github.com/miek/inspectrum" target="_blank" rel="noopener noreferrer">Inspectrum</a>. Following are the steps to easily install it and try using a dummy data file generated using GnuRadio Companion.<br>
+<b><span><br></span></b>
+<b><span>sudo apt-get update<br>sudo apt-get install inspectrum<br>sudo apt-get install gnuradio</span></b><br>
+<br>
+Now, let's start GnuRadio Companion by using the following command on the terminal.<br>
+<br>
+<b><span>gnuradio-companion</span></b><br>
+<br>
+Create the flow graph shown in the following figure. It reads from a sample <b>Wav</b> file we have stored in our computer and writes it to a new file in the correct format which we need. The file extension of the file we write to should be <b>.cfile </b>in order for the Inspectrum tool to recognize it properly. Let's say our output file name is <b>mydata.cfile</b>.<br>
+<br>
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:center"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/5df09c4499ea09a22b3e214b.png"><img src="../../assets/images/5df09c4499ea09a22b3e214b.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="320" height="132" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">Flow graph to generate sample data</td></tr>
+</tbody></table>
+<br>
+<br>
+It's time to try the new tool we wanted to see. Run the following command in the terminal to start Inspectrum with the data file we created.<br>
+<b><span><br></span></b>
+<b><span>inspectrum mydata.cfile</span></b><br>
+<br>
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:center"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/6af13887c95767ad06703af9.png"><img src="../../assets/images/6af13887c95767ad06703af9.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="320" height="159" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">Inspectrum window with sample data file</td></tr>
+</tbody></table>
+<br>
+<br></div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="../08/memories-of-staff-development-program.html">Newer post</a><a href="writing-in-sinhala-using-latex-follow.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

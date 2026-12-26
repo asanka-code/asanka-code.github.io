@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2015/03/plotting-wifi-signal-strength-variation.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Plotting WiFi signal strength variation | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2015">2015</a></p><article><h1>Plotting WiFi signal strength variation</h1><p class="date"><time datetime="2015-03-24">24 March 2015</time> · <a href="https://recolog.blogspot.com/2015/03/plotting-wifi-signal-strength-variation.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<div style="text-align:justify">
+Strength of WiFi signals from an access point varies with time due to different reasons. Today I used a simple python script to plot WiFi signal strength variation over time and it showed me how quickly signal strength changes. My script basically uses the <b>iwconfig</b> command to get the details of the currently connected access point and then I grep it to filer the signal level which is indicated in dBm (decibel miliwatts). These values are continuously used to plot in real time using matplotlib.<br>
+<br>
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:center"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/a063c6faca7783acfac7e539.png"><img src="../../assets/images/a063c6faca7783acfac7e539.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="320" height="241" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">WiFi signal strength variation in dBm</td></tr>
+</tbody></table>
+Source code of the python script is given below. To run this code, we should have  installed matplotlib for python. That can be installed by issuing the following command in terminal.<br>
+<br>
+<span><b><span>sudo apt-get install python-matplotlib</span></b></span></div>
+<div style="text-align:justify">
+<br>
+<br>
+<div>
+<pre><span style="font-weight:bold">import</span> <span style="font-weight:bold">matplotlib.pyplot</span> <span style="font-weight:bold">as</span> <span style="font-weight:bold">plt</span>
+<span style="font-weight:bold">import</span> <span style="font-weight:bold">time</span>
+<span style="font-weight:bold">import</span> <span style="font-weight:bold">random</span>
+<span style="font-weight:bold">from</span> <span style="font-weight:bold">collections</span> <span style="font-weight:bold">import</span> deque
+<span style="font-weight:bold">import</span> <span style="font-weight:bold">numpy</span> <span style="font-weight:bold">as</span> <span style="font-weight:bold">np</span>
+<span style="font-weight:bold">import</span> <span style="font-weight:bold">os</span>
+
+<span style="font-weight:bold">def</span> <span style="font-weight:bold">read_wifi</span>():
+    <span style="font-weight:bold">while</span> <span>True</span>:
+ f<span>=</span>os<span>.</span>popen(<span>'sudo iwconfig eth1 | grep -e "Signal level"'</span>)
+ line <span>=</span> f<span>.</span>read()
+ splitted_line <span>=</span> line<span>.</span>split()
+ level <span>=</span> splitted_line[<span style="font-weight:bold">3</span>]<span>.</span>split(<span>'='</span>)
+ <span style="font-weight:bold">print</span> level[<span style="font-weight:bold">1</span>]
+ val <span>=</span> level[<span style="font-weight:bold">1</span>]
+        <span style="font-weight:bold">yield</span> val
+        time<span>.</span>sleep(<span style="font-weight:bold">0.1</span>)
+
+
+a1 <span>=</span> deque([<span style="font-weight:bold">0</span>]<span>*</span><span style="font-weight:bold">100</span>)
+ax <span>=</span> plt<span>.</span>axes(xlim<span>=</span>(<span style="font-weight:bold">0</span>, <span style="font-weight:bold">100</span>), ylim<span>=</span>(<span style="font-weight:bold">0</span>, <span style="font-weight:bold">10</span>))
+d <span>=</span> read_wifi()
+
+line, <span>=</span> plt<span>.</span>plot(a1)
+plt<span>.</span>ion()
+plt<span>.</span>ylim([<span>-</span><span style="font-weight:bold">90</span>,<span>-</span><span style="font-weight:bold">60</span>])
+plt<span>.</span>show()
+
+<span style="font-weight:bold">for</span> i <span style="font-weight:bold">in</span> <span>range</span>(<span style="font-weight:bold">0</span>,<span style="font-weight:bold">10000</span>):
+    a1<span>.</span>appendleft(<span>next</span>(d))
+    datatoplot <span>=</span> a1<span>.</span>pop()
+    line<span>.</span>set_ydata(a1)
+    plt<span>.</span>draw()
+    <span style="font-weight:bold">print</span> a1[<span style="font-weight:bold">0</span>]
+    i <span>+=</span> <span style="font-weight:bold">1</span>
+    time<span>.</span>sleep(<span style="font-weight:bold">0.1</span>)
+    plt<span>.</span>pause(<span style="font-weight:bold">0.0001</span>)
+</pre>
+</div>
+<br></div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="../04/extraterrestrial-view-of-our-island.html">Newer post</a><a href="../02/arducopter-in-software-in-loop.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

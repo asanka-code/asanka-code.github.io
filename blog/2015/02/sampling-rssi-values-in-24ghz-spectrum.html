@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2015/02/sampling-rssi-values-in-24ghz-spectrum.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Sampling RSSI values in 2.4GHz spectrum | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2015">2015</a></p><article><h1>Sampling RSSI values in 2.4GHz spectrum</h1><p class="date"><time datetime="2015-02-01">1 February 2015</time> · <a href="https://recolog.blogspot.com/2015/02/sampling-rssi-values-in-24ghz-spectrum.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<div style="text-align:justify">
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:left"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/02a00f3e988217df2600976f.png"><img src="../../assets/images/02a00f3e988217df2600976f.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="279" height="320" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">Signals from nearby wi-fi enabled phone</td></tr>
+</tbody></table>
+When we need to check RSSI values around 2.4GHz frequency range, we need a spectrum analyzer which can sample signal strength in that frequency. However, since we don't have such an equipment, another easy way to achieve it is using a 2.4GHz transceiver chip which can be programmed to switch between different frequencies in 2.4GHz range and sample the signal strength in each channel. This has become much more easier since we have an app called <b>rssi-scanner</b> which comes with Contiki OS that can run on a Tmote Sky sensor node having a <b>CC2420 transceiver</b>  on board.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+This is how I did it. First we have to checkout Contiki source code from the <a href="https://github.com/contiki-os/contiki" target="_blank" rel="noopener noreferrer">GitHub</a> since currently released Contiki version which is 2.7 at the time of this writing (2015-02-01) does not have this app in the examples directory. It is available in the Sky directory but I didn't try it in that way. So, first we checkout the source code from GitHub using the following command.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<span><b>git clone https://github.com/contiki-os/contiki.git<a href="https://github.com/contiki-os/contiki" target="_blank" rel="noopener noreferrer"></a></b></span></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Now we should move into the rssi-scanner application which is available in the examples directory.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<span><b>cd contiki/examples/rssi-scanner</b></span></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Connect a Tmote Sky sensor mote into the Linux computer (mine is an <b>Ubuntu 12.04 LTS</b>) and run following command to program it with the rssi-scanner app.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<span><b>make TARGET=sky rssi-scanner-cc2420.upload</b></span></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Now our sampling device is ready. We need a program which runs on our computer and visualize the sampled RSSI values from Tmote Sky node. For that, we have a java program which is available in the same directory. We compile and run it using the following command. Make sure that your Tmote Sky device is mounted on your Linux computer as a serial device on /dev/ttyUSB0. Sometimes it can be /dev/ttyUSB1 or some other thing in which case, you have to change the command accordingly.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<span><b>make ViewRSSI.class</b></span></div>
+<div style="text-align:justify">
+<span><b>make login MOTES=/dev/ttyUSB0 | java ViewRSSI</b></span></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Now, a window should open where the RSSI values at different frequency channels around 2.4GHz spectrum is displayed in a beautiful graph. Since 802.15.4 and 802.11 both operate in the save 2.4GHz ISM band, I think we can use this RSSI scanner app to check how the channels get affected from both types of transmitters which coexist in a particular place.<br>
+<br>
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:center"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/83530dfff857944bd21deede.png"><img src="../../assets/images/83530dfff857944bd21deede.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="640" height="219" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">Overlapping of 802.11 and 802.15.4 channels. (ref: [1])</td></tr>
+</tbody></table>
+<br>
+<br>
+<b>References:</b><br>
+<br>
+<b>[1]</b> Liang, Chieh-Jan Mike, et al. "Surviving wi-fi interference in low power zigbee networks." <i>Proceedings of the 8th ACM Conference on Embedded Networked Sensor Systems</i> (SenSys). ACM, 2010.<br>
+Link: <a href="http://dl.acm.org/citation.cfm?id=1870014">http://dl.acm.org/citation.cfm?id=1870014</a><br>
+<br></div>
+<div style="text-align:justify">
+<br>
+<br></div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="moon-sirius-and-me.html">Newer post</a><a href="../01/using-attiny85-with-nrf24l01-for.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

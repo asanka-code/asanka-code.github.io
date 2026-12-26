@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2016/02/setting-up-mininet-network-emulator.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Setting up Mininet Network Emulator | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2016">2016</a></p><article><h1>Setting up Mininet Network Emulator</h1><p class="date"><time datetime="2016-02-22">22 February 2016</time> · <a href="https://recolog.blogspot.com/2016/02/setting-up-mininet-network-emulator.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:left"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/6a2a2ba6651dbb61a4d05504.png"><img src="../../assets/images/6a2a2ba6651dbb61a4d05504.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="320" height="238" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">Mininet VM with LXDE desktop</td></tr>
+</tbody></table>
+<div style="text-align:justify">
+When learning computer networking related courses, it is necessary to get a hands on experience on the building networks based on the theories we learn. However, due to various limitations, it is not easy to use real hardware to build real networks. Simulating and emulating networks is the choice we have under such circumstances. Having said that, using network simulators/emulators is also not an easy job due to complexities in most of such software tools available out there. Therefore, it is important to find an easy to use and yet feature rich network simulator/emulator.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Mininet is a network emulator developed by some researchers in Stanford University and it is being used by different other universities in their networking courses. In this blog post, I'm writing down the initial steps of preparing the environment to use Mininet simulator on my computer. So, here we go.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+(1) Download mininet vm image from here (I downloaded the 32-bit version).<br>
+<a href="https://github.com/mininet/mininet/wiki/Mininet-VM-Images">https://github.com/mininet/mininet/wiki/Mininet-VM-Images</a><br>
+<br>
+(2) Extract the zipped file and inside it, we have .ovf file which can be imported<br>
+to a virtualization software. I used VMWare Workstation Player to import<br>
+this VM.<br>
+<br>
+(3) Now, start the VM. It starts with text-only screen because there's no X11 sever. We can login to the VM using user name <span><b>mininet</b></span> and password again <span><b>mininet</b></span>.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+(4) It is possible to use this tool without any GUI since we can login to the VM using ssh from our host OS and do all the network emulation stuff.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+However, in case somebody want to directly perform network emulations on this VM using it's GUI interface, we should install a graphical desktop environment. Use the following commands for that.<br>
+<b><span><br>sudo apt-get update<br>sudo apt-get install xinit lxde</span></b><br>
+</div>
+<div style="text-align:justify">
+(5) Now the vm is ready to be used. There are two ways to move forward from this point. We can either type <span><b>startx</b></span> on the prompt and goto the GUI to do our network emulation jobs or we can open a terminal from our guest OS and ssh to the VM as follows.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b><span>ssh -X mininet@192.168.109.129</span></b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+To find the IP address of the mininet VM, first of all we have to type 'ifconfig' on the command line of the Mininet VM. The above IP address is what I found out in that way.</div>
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:center"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/d23a358eac0e0e70b68d39dd.png"><img src="../../assets/images/d23a358eac0e0e70b68d39dd.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="640" height="331" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">Login to Mininet VM from host OS with SSH</td></tr>
+</tbody></table>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+I'm hoping to write few separate blog posts about using this Mininet emulator setup to implement and try different simple networks.<br>
+<br>
+<b>References:</b><br>
+<br>
+[1] <a href="https://github.com/mininet/mininet">https://github.com/mininet/mininet</a><br>
+<br>[2] <a href="https://github.com/mininet/mininet/wiki/Introduction-to-Mininet">https://github.com/mininet/mininet/wiki/Introduction-to-Mininet</a><br>
+<br></div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="emulating-simple-networks-with-mininet.html">Newer post</a><a href="installing-and-running-xv6-operating.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

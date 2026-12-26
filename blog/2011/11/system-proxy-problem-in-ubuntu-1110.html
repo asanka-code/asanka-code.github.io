@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2011/11/system-proxy-problem-in-ubuntu-1110.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>System Proxy Problem in Ubuntu 11.10 | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2011">2011</a></p><article><h1>System Proxy Problem in Ubuntu 11.10</h1><p class="date"><time datetime="2011-11-11">11 November 2011</time> · <a href="https://recolog.blogspot.com/2011/11/system-proxy-problem-in-ubuntu-1110.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+Recently I installed Ubuntu 11.10 in a computer in our lab. Since we have to go through a proxy server in our university to access Internet, I set the system proxy for it.<br>
+<br>
+<div class="separator" style="text-align:center">
+<a href="../../assets/images/5ee53b0813fa017caa684af6.png"><img src="../../assets/images/5ee53b0813fa017caa684af6.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="320" height="234" border="0"></a></div>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+But when I try to update the system or even try to install new software, it seemed the Internet connection was not working properly. After trying different things, I realized that the system proxy settings that I apply system wide is not worked properly. However when I set proxy settings in the Firefox web browser, it could go Internet. All the other things of the system that goes through the proxy settings didn't work.<br>
+<br>
+After searching over the web I realized that this is a bug in Ubuntu 11.10 version that the system proxy is not applying system wide. The only option is to set the proxy manually without using the GUI. I found this from a <a href="http://ubuntuforums.org/showthread.php?p=11436847">forum</a> in the web.<br>
+<br>
+This is how to set proxy manually.<br>
+<br>
+First open a command line and type this,<br>
+<br>
+<b>sudo gedit /etc/apt/apt.conf.d/02proxy</b><br>
+<br>
+In the gedit editor enter the following lines,<br>
+<br>
+<pre style="text-align:left"><code>1:  Acquire::http::Proxy "http://192.248.16.90:3128/";  
+2:  Acquire::ftp::Proxy "ftp://http://192.248.16.90:3128/";   
+</code></pre>
+<br>
+You have to replace the "address" field and "port" field with the actual IP address and port number of the proxy server. Then save and close the editor. Now you should be able to update the system and install software from the software center.<br>
+<br>
+<br>
+<br>
+<b> </b><br>
+<b> </b><br>
+<b> </b></div></div></div></article><nav class="pager" aria-label="Post navigation"><a href="../12/installing-tinyos-in-ubuntu-1010.html">Newer post</a><a href="../10/uploading-executable-program-to-msb430.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

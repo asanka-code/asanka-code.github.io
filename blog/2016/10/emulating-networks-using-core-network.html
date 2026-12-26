@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src https: http: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2016/10/emulating-networks-using-core-network.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Emulating Networks using CORE Network Emulator | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2016">2016</a></p><article><h1>Emulating Networks using CORE Network Emulator</h1><p class="date"><time datetime="2016-10-27">27 October 2016</time> · <a href="https://recolog.blogspot.com/2016/10/emulating-networks-using-core-network.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<div style="text-align:justify">
+I've been using <a href="http://mininet.org/" target="_blank" rel="noopener noreferrer">Mininet</a> in practical sessions for undergraduate computer networking courses for a while. The tool has great features and provided the required capabilities for our course works. However, Python scrips required to model a network topology was a trouble at some points because some students who were not good at Python programming faced difficulties in understanding networking concepts using Mininet. Meanwhile, I had a requirement to setup an IPv6 based network in a recent demonstration and found that Mininet is not capable of building IPv6 based networks.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+After searching for a while on other available options, I found another interesting network emulator called <a href="https://www.nrl.navy.mil/itd/ncs/products/core" target="_blank" rel="noopener noreferrer">CORE network emulator</a>. This tool provided me easy setup of different network topologies by visually dragging and dropping components on a canvas. Setting IP addresses for each host and router interface could be done by either filling information on a graphical window or by using command line. It seems the features of the emulator are very intuitive and I believe that a student can easily self-learn how to model a network and test different things he/she learned using the emulator.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+On a Ubuntu GNU/Linux 16.04 LTS machine, I was able to install the emulator by using the apt repositories easily as follows.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b><span><b><span>sudo apt-get update</span></b></span></b></div>
+<div style="text-align:justify">
+<b><span><b><span> </span></b> </span></b></div>
+<div style="text-align:justify">
+<b><span>sudo apt-get install core-network</span></b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+We can start the emulator from the command line by using the following command which will bring up the emulator window.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<span><b>core-gui</b></span></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+There are nice tutorials and resources to learn about how to use this emulator in the web. I will list some of them in the references list below.</div>
+<div style="text-align:justify">
+<b><br></b></div>
+<div style="text-align:justify">
+<b>References:</b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b>[1]</b> <a href="https://www.nrl.navy.mil/itd/ncs/products/core">https://www.nrl.navy.mil/itd/ncs/products/core</a></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b>[2]</b> <a href="http://www.brianlinkletter.com/ipv6-addressing-simulator-part-1/">http://www.brianlinkletter.com/ipv6-addressing-simulator-part-1/</a></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b>[3]</b> <a href="http://www.brianlinkletter.com/tag/core/">http://www.brianlinkletter.com/tag/core/</a></div>
+<div style="text-align:justify">
+<br></div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="../11/profthiemos-visit-to-score-lab-in-2016.html">Newer post</a><a href="running-simple-c-program-with-linux.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

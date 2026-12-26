@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src https: http: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2011/06/generating-pdf-documents-from-php.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Generating PDF documents from PHP | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2011">2011</a></p><article><h1>Generating PDF documents from PHP</h1><p class="date"><time datetime="2011-06-02">2 June 2011</time> · <a href="https://recolog.blogspot.com/2011/06/generating-pdf-documents-from-php.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left"><br>
+Sometimes we want to generate pdf files from php for purposes like report generations. The solution I found for that is to use the MPDF library which can be obtained from <a href="http://www.mpdf1.com/mpdf/download">here</a>. The online documentation they have provided in MPDF website is very useful. However I just used very few functionalities of it for my purpose. Here I write down a small example that You can extend for your particlular requirement.<br>
+<br>
+First download the MPDF libray and uncompress it. Put it in the apache servers web directory. Now open your favourite text editor and include the following somple codes.<br>
+<br>
+<pre style="text-align:left"><code>1:  &lt;?php  
+2:       // The path to mpdf.php file inside your uncompressed mpdf directory  
+3:       include('./mpdf51/mpdf.php');  
+4:       // Create an object of mPDF class  
+5:       $mpdf=new mPDF();  
+6:       // Use this function to put html outputs in pdf file.  
+7:       $mpdf-&gt;WriteHTML("&lt;h1&gt;Hello World&lt;/h1&gt;");  
+8:       // This function will create the pdf file.   
+9:       $mpdf-&gt;Output();  
+10:       exit;  
+11:  ?&gt;  </code></pre><br>
+This simple code can be changed for creating different outputs. What you have to do is just put html formattings in a string and pass it to this $mpdf-&gt;WriteHTML() function. Please note that you have a lot of functions for creating and formatting the pdf files output. This $mpdf-&gt;WriteHTML() function is actually misused in my code for generating different things like tables, and other formattings. But I used this function only because it just involves my html knowledge for creating the formattings. However if you really want to learn and use the options provided by MPDF, you better look at the MPDF manual from <a href="http://mpdf1.com/manual/">here</a>.</div></div></div></article><nav class="pager" aria-label="Post navigation"><a href="../07/journey-to-bring-research-world-to-real.html">Newer post</a><a href="../05/doxygen-for-generating-great.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

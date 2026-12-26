@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2015/06/programming-attiny85-mcus-using-usbasp.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Programming ATtiny85 MCUs using Usbasp programmer on Linux | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2015">2015</a></p><article><h1>Programming ATtiny85 MCUs using Usbasp programmer on Linux</h1><p class="date"><time datetime="2015-06-16">16 June 2015</time> · <a href="https://recolog.blogspot.com/2015/06/programming-attiny85-mcus-using-usbasp.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:left"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/538860b7c4fbd5ea309c2e57.jpg"><img src="../../assets/images/538860b7c4fbd5ea309c2e57.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="320" height="240" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">Usbasp programmer</td></tr>
+</tbody></table>
+<div style="text-align:justify">
+Until recently, whenever I wanted to program an <b>ATtiny85</b> chip, I used Arduino as ISP option about which I wrote in an <a href="../01/programming-attiny85-mcu-using-arduino.html" target="_blank" rel="noopener noreferrer">earlier blog post</a>. However, that is not a very convenient way of programming these tiny chips. Because of that, today I'm writing down the steps I followed to try programming ATtiny85 chips using a Usbasp programmer board. We can easily buy them for a very cheap price and no need of a huge effort to set it up for the programming job. In this post I will be doing everything on an <b>Ubuntu 12.04</b> machine and will use Arduino IDE for the coding. I'm using a <b>USBASP V2.0</b> board. I will list down the steps I used one by one. So, here we go.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b>(1)</b> Connect the Usbasp programmer with ATtiny85 chip as shown in the picture. I will be using  a breadboard and few jumper wires for this connection.</div>
+<div style="text-align:justify">
+<br></div>
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:center"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/574463a046ae74c2cb86eb40.jpg"><img src="../../assets/images/574463a046ae74c2cb86eb40.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="320" height="240" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">Pin connections between Usbasp and ATtiny85</td></tr>
+</tbody></table>
+<div style="text-align:justify">
+<b>(2)</b> Create a <b>something.rules</b> file in <b>/etc/udev/rules.d</b>. Add the following line into it.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<span><b>SUBSYSTEMS=="usb", ATTRS{idVendor}=="16c0", ATTRS{idProduct}=="05dc", GROUP="users", MODE="0666"</b></span></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b>(3)</b> Now issue the command,</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b>sudo service udev restart</b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b>(4)</b> Now <b>Arduino IDE</b> can detect the USBASP programmer when it is connected to the USB port. From the tools menu, select the programmer Usbasp. From tools menu, select the board, "ATtiny85(internal 1MHz clock)".</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b>(5)</b> Program code for the blink program.</div>
+<div style="text-align:justify">
+<br></div>
+<br>
+<div>
+<table><tbody>
+<tr><td><pre> 1
+ 2
+ 3
+ 4
+ 5
+ 6
+ 7
+ 8
+ 9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19</pre>
+</td><td><pre><span>/*</span>
+<span>  Blink</span>
+<span>  Turns on an LED on for one second, then off for one second, repeatedly.</span>
+<span> </span>
+<span>  This example code is in the public domain.</span>
+<span> */</span>
+ 
+<span style="font-weight:bold">void</span> <span style="font-weight:bold">setup</span>() {                
+  <span>// initialize the digital pin as an output.</span>
+  <span>// Pin 0 has an LED connected on most Arduino boards:</span>
+  pinMode(<span style="font-weight:bold">0</span>, OUTPUT);     
+}
+
+<span style="font-weight:bold">void</span> <span style="font-weight:bold">loop</span>() {
+  digitalWrite(<span style="font-weight:bold">0</span>, HIGH);   <span>// set the LED on</span>
+  delay(<span style="font-weight:bold">1000</span>);              <span>// wait for a second</span>
+  digitalWrite(<span style="font-weight:bold">0</span>, LOW);    <span>// set the LED off</span>
+  delay(<span style="font-weight:bold">1000</span>);              <span>// wait for a   </span>
+}
+</pre>
+</td></tr>
+</tbody></table>
+</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+There will be a warning saying that, <b>'avrdude: warning: cannot set sck period. please check for usbasp firmware update'</b>. We can simply ignore it.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b>(6)</b> Now we can connect a LED in between ground and physical pin number 5</div>
+<div style="text-align:justify">
+of the ATtiny85 chip will cause the LED to blick. In our program code in Arduino IDE, we mentioned the pin as 0 which actually represent the PB0 pin in the ATtiny85 chip. The PB0 pin is actually the physical pin 5.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:center"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/eb6a713ac0d39d9fa0973e35.jpg"><img src="../../assets/images/eb6a713ac0d39d9fa0973e35.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="320" height="240" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">ATtiny85 blinking a LED</td></tr>
+</tbody></table>
+<b>References:</b></div>
+<div style="text-align:justify">
+<b>[1]</b> <a href="http://www.instructables.com/id/The-Idiots-Guide-to-Programming-AVRs-on-the-Chea/?ALLSTEPS">http://www.instructables.com/id/The-Idiots-Guide-to-Programming-AVRs-on-the-Chea/?ALLSTEPS</a></div>
+<div style="text-align:justify">
+<b>[2]</b> <a href="https://bbs.archlinux.org/viewtopic.php?id=103836">https://bbs.archlinux.org/viewtopic.php?id=103836</a></div>
+<div style="text-align:justify">
+<b>[3]</b> <a href="http://www.avrfreaks.net/forum/avrdude-warning-cannot-set-sck-period-please-check-us">http://www.avrfreaks.net/forum/avrdude-warning-cannot-set-sck-period-please-check-us</a></div>
+<div style="text-align:justify">
+<br></div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="../07/install-gnuradio-on-ubuntu-1204-using.html">Newer post</a><a href="audio-signals-in-gnuradio.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

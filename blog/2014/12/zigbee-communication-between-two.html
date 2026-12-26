@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2014/12/zigbee-communication-between-two.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Zigbee Communication Between Two Arduino Boards | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2014">2014</a></p><article><h1>Zigbee Communication Between Two Arduino Boards</h1><p class="date"><time datetime="2014-12-27">27 December 2014</time> · <a href="https://recolog.blogspot.com/2014/12/zigbee-communication-between-two.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<div style="text-align:left">
+<a href="../../assets/images/3651987600dd374ce5b139ad.jpg"><img src="../../assets/images/3651987600dd374ce5b139ad.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="320" height="240" border="0"></a></div>
+<div style="text-align:justify">
+In this post, I'm writing down the steps I followed to exchange some simple wireless messages between two Arduino boards which are attached with Xbee wireless modules. For this purpose, I used two <a href="http://arduino.cc/en/Main/arduinoBoardUno" target="_blank" rel="noopener noreferrer"><b>Arduino Uno</b></a> boards, two Xbee shields which are the model of <a href="http://www.seeedstudio.com/wiki/XBee_Shield_V2.0" target="_blank" rel="noopener noreferrer"><b>Seeed Studio XBee Shield v2.0</b></a> and two XBee modules from <a href="http://www.tunnelsup.com/images/XBee-Quick-Reference-Guide.pdf" target="_blank" rel="noopener noreferrer"><b>Digi XBee S2 module</b></a> type.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Initially I searched through the web and found out that I have to configure XBee modules to create a Zigbee network by setting PAN IDs and some other stuff. For that there are two methods available as I read in the web. I attempted to try the first method which is using X-CTU tool from Digi international to configure XBee S2 modules. However, my efforts went in vain due to some reason which I still didn't figured out. The second method of configuring XBee S2 modules is using some tool such as PuTTy to communicate with the module from our PC. However I didn't try that second method yet. So, that means I didn't configure the XBee S2 modules at all.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Without making any configurations, we can simply transmit some data from an XBee S2 module which can be received by another XBee S2 module. That is what finally I did and write in this article about. For that purpose we just need two little programs (sketches) for Arduino boards. I will list down the steps I followed one by one.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b>(1)</b> First of all, take an XBee shield and connect it to the Arduino Uno board. Then attach an XBee S2 module to the shield. Do the same to another set of Arduino board, XBee Shield and XBee S2 module so that we have to setups.</div>
+<div style="text-align:justify">
+<br></div>
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:center"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/d66c0b5287dc687a60d3635c.jpg"><img src="../../assets/images/d66c0b5287dc687a60d3635c.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="320" height="240" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">Assembled units</td></tr>
+</tbody></table>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b>(2)</b> Then, we need to program the Arduino boards. For this purpose, we should remove the two jumpers on Seeed Studio XBee shields. That's is to prevent Arduino IDE from sending programming data into the XBee S2 module while programming the Atmega MCU of the Arduino  Uno board. After removing the jumpers, we are ready to program them. From the two programs shown below, put the sender program (sketch) to one Arduino board and put the receiver program (sketch) to the other Arduino board.<br>
+<br>
+<u>Sender program</u><br>
+<br>
+</div>
+<div style="text-align:justify">
+<div>
+<table><tbody>
+<tr><td><pre> 1
+ 2
+ 3
+ 4
+ 5
+ 6
+ 7
+ 8
+ 9
+10</pre>
+</td><td><pre><span style="font-weight:bold">void</span> <span style="font-weight:bold">setup</span><span>()</span> <span>{</span>
+  Serial<span>.</span><span>begin</span><span>(</span><span style="font-weight:bold">9600</span><span>);</span>
+<span>}</span>
+
+<span style="font-weight:bold">void</span> <span style="font-weight:bold">loop</span><span>()</span> <span>{</span>
+  Serial<span>.</span><span>println</span><span>(</span><span>"H"</span><span>);</span> <span>//turn on the LED</span>
+  delay<span>(</span><span style="font-weight:bold">2000</span><span>);</span>
+  Serial<span>.</span><span>println</span><span>(</span><span>"L"</span><span>);</span><span>//turn off the LED</span>
+  delay<span>(</span><span style="font-weight:bold">2000</span><span>);</span>
+<span>}</span>
+</pre>
+</td></tr>
+</tbody></table>
+</div>
+<br></div>
+<div style="text-align:justify">
+<u>Receiver program</u><br>
+<br>
+<div>
+<table><tbody>
+<tr><td><pre> 1
+ 2
+ 3
+ 4
+ 5
+ 6
+ 7
+ 8
+ 9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21</pre>
+</td><td><pre><span style="font-weight:bold">char</span> msg <span>=</span> <span>' '</span><span>;</span> <span>//contains the message from arduino sender</span>
+<span style="font-weight:bold">const</span> <span style="font-weight:bold">int</span> led <span>=</span> <span style="font-weight:bold">13</span><span>;</span> <span>//led at pin 13</span>
+
+<span style="font-weight:bold">void</span> <span style="font-weight:bold">setup</span><span>()</span> <span>{</span>
+  Serial<span>.</span><span>begin</span><span>(</span><span style="font-weight:bold">9600</span><span>);</span><span>//Remember that the baud must be the same on both arduinos</span>
+  pinMode<span>(</span>led<span>,</span>OUTPUT<span>);</span>
+<span>}</span>
+
+<span style="font-weight:bold">void</span> <span style="font-weight:bold">loop</span><span>()</span> <span>{</span>
+  <span style="font-weight:bold">while</span><span>(</span>Serial<span>.</span><span>available</span><span>()</span> <span>&gt;</span> <span style="font-weight:bold">0</span><span>)</span> <span>{</span>
+    msg<span>=</span>Serial<span>.</span><span>read</span><span>();</span>
+    <span style="font-weight:bold">if</span><span>(</span>msg<span>==</span><span>'H'</span><span>)</span> <span>{</span>
+      digitalWrite<span>(</span>led<span>,</span>HIGH<span>);</span>
+    <span>}</span>
+    <span style="font-weight:bold">if</span><span>(</span>msg<span>==</span><span>'L'</span><span>)</span> <span>{</span>
+      digitalWrite<span>(</span>led<span>,</span>LOW<span>);</span>
+    <span>}</span>
+    msg <span>=</span> <span>' '</span><span>;</span>
+    delay<span>(</span><span style="font-weight:bold">1000</span><span>);</span>
+  <span>}</span>
+<span>}</span>
+</pre>
+</td></tr>
+</tbody></table>
+</div>
+<br>
+<b>(3)</b> After putting two programs into the two separate Arduino boards, we should disconnect them from the USB cables from PC. To connect the XBee S2 modules TX and Rx pins with the correct Rx and TX pins of the Arduino board, place the two jumpers in correct place of the XBee shield. Following picture shows the two jumpers in correct position.<br>
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:center"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/802407e06f16b39b7aec4224.jpg"><img src="../../assets/images/802407e06f16b39b7aec4224.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="320" height="240" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">Jumpers placed on XBee shield</td></tr>
+</tbody></table>
+<b>(4)</b> Connect the receiver device first into the PC using USB cables to power it up. You will notice that its on-board LED connected to Arduino pin 13 is not blinking yet. It need the command messages from the sender device to blink it according to our program. Then connect the sender device to the PC using USB cable to power it. After a short while you will notice that now receiver device is blinking its on-board LED in pin 13 giving the proof of wireless message exchange.<br>
+<br>
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:center"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/19a0dd1be1b3ec8485d337f4.jpg"><img src="../../assets/images/19a0dd1be1b3ec8485d337f4.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="320" height="240" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">Our two modules powered up :)</td></tr>
+</tbody></table>
+Cheers!<br>
+<br></div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="sending-messages-between-two-nrf24l01.html">Newer post</a><a href="using-rpl-in-contiki.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

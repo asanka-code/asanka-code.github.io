@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src https: http: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2015/11/mac-address-spoofing-on-linux.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>MAC Address Spoofing on Linux | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2015">2015</a></p><article><h1>MAC Address Spoofing on Linux</h1><p class="date"><time datetime="2015-11-21">21 November 2015</time> · <a href="https://recolog.blogspot.com/2015/11/mac-address-spoofing-on-linux.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<div style="text-align:justify">
+Here's a simple shell script which can be used to change the MAC address of your computer to something else. Open your favorite text editor and enter the following content there. Save the file as change-mac.sh somewhere in your system. Move in to the place where this shell script is saved using a terminal and run it using the command <span><b>sh change-mac.sh</b></span> which will ask for the root password. Once you enter it, you are done. Try <span><b>ifconfig</b></span> command to check whether your MAC address has changed to what you wanted. Don't forget to replace the interface name (<b><span>wlan0</span></b>) and MAC address (<span><b>xx:xx:xx:xx:xx:xx</b></span>) according to your requirement in the script.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b><span>sudo service network-manager stop<br>sudo ifconfig wlan0 down<br>sudo ifconfig wlan0 hw ether xx:xx:xx:xx:xx:xx<br>sudo ifconfig wlan0 up<br>sudo service network-manager start</span></b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<br></div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="../12/programming-arduino-pro-mini-5v-boards.html">Newer post</a><a href="taking-full-web-page-screenshots.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2012/11/started-to-use-google-app-engine.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Started to use Google App Engine ! | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2012">2012</a></p><article><h1>Started to use Google App Engine !</h1><p class="date"><time datetime="2012-11-12">12 November 2012</time> · <a href="https://recolog.blogspot.com/2012/11/started-to-use-google-app-engine.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<div class="separator" style="text-align:center">
+<a href="../../assets/images/c2d4273d13f02ee829f37b23.jpg" style="margin-left:1em"><img src="../../assets/images/c2d4273d13f02ee829f37b23.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="400" height="200" border="0"></a></div>
+Today I did some readings about <a href="https://developers.google.com/appengine/" target="_blank" rel="noopener noreferrer">Google App Engine</a> and started learning to develop applications for it. There are three languages supported in the Google App Engine which are Python, Java and Go. Since I'm a Python lover, I directly moved in to learn about what I can do with Python on Google App Engine.<br>
+<br>
+There are lot of resources available in the web and therefore it is not a necessary to write about it. So I'm directly writing down what are the things I learned today by exploring Google App Engine. First of all I downloaded the Google App Engine SDK from <a href="https://developers.google.com/appengine/downloads#Google_App_Engine_SDK_for_Python" target="_blank" rel="noopener noreferrer">here</a>. Since I'm using Linux, I downloaded the version for the Linux platform which comes as a Zipped archive.<br>
+<br>
+After uncompressing the Zipped folder, we can see different Python based tools available on this source code. So, now I'm writing a simple program which prints some text on the web browser.<br>
+<br>
+1) Create a new directory in some where in the file system. Say we created it in desktop naming as <b>my-application</b>.<br>
+<br>
+<i>mkdir my-application</i><br>
+<br>
+2. Now create a file named as <b><i>app.yaml</i></b> inside that directory and add the following content to it. Please note that application name is given as <b>my-application</b>. You have to give a unique name for this application.<br>
+<br>
+<pre style="text-align:left"><code> application: my-application  
+ version: 1  
+ runtime: python27  
+ api_version: 1  
+ threadsafe: yes  
+ handlers:  
+ - url: .*  
+  script: helloworld.app  
+ libraries:  
+ - name: webapp2  
+  version: "2.5.1"  
+</code></pre>
+<br>
+3. Now create another file named as <b><i>helloworld.py</i></b> which will contain the codes of our application. Add the following content to that file.<br>
+<br>
+<pre style="text-align:left"><code> #!/usr/bin/env python  
+ import cgi  
+ import datetime  
+ import webapp2  
+ class MainPage(webapp2.RequestHandler):  
+  def get(self):  
+           self.response.out.write('&lt;html&gt;&lt;body&gt;&lt;h4&gt;My First Google App Engine Application&lt;/h4&gt;')  
+           self.response.out.write('&lt;/body&gt;&lt;/html&gt;')  
+ app = webapp2.WSGIApplication([  
+  ('/', MainPage)  
+ ], debug=True)  
+</code></pre>
+<br>
+4. Now our source codes are ready. We have to test this app. Google App Engine SDK comes with a server which can be used to test our application before actually deploying the application on Google cloud. To use this server, go into the uncompressed Google App Engine SDK source folder. There's a tool named as <b>dev_appserver.py</b>. Run this python script giving the path to our new application as follows.<br>
+<br>
+<i>python dev_appserver.py /path/to/my-application</i><br>
+<br>
+Then this server will start. Now open a web browser and go to the following URL.<br>
+<br>
+<a href="http://localhost:8080/">http://localhost:8080/</a><br>
+<br>
+The text <i><b>"My First Google App Engine Application"</b></i> will be printed on the browser. That means our application is ready.<br>
+<br>
+5. Now we can try deploying our simple app on the Google cloud. To do that we have to go to the <a href="https://appengine.google.com/" target="_blank" rel="noopener noreferrer">this URL</a> (<a href="https://appengine.google.com/">https://appengine.google.com/</a>) and sign in. Then click on the "Create Application" button. As the application identifier you have to give a unique name for the application. This name should be defined as the application name in <i><b>app.yaml </b></i>file. For example we might use <b>my-application</b> as the name if nobody has used that name for an application on Google App Engine.<br>
+<br>
+The give some Application title and then click on "Create Application" button. Now google is ready to host our application.<br>
+<br>
+6. To upload our application codes to the Google cloud, we can use <i><b>appcfg.py</b></i> tool which also came with the Google App Engine SDK. We run it giving the path to our application as follows.<br>
+<br>
+<i>python appcfg.py update /path/to/my-application</i><br>
+<br>
+After this tool completes running your application is gone to the Google cloud. You can see it from the appspot.com domain name with the application name in front of it. For example if the application name is <b>my-application</b> then you can access your app by typing the following URL on the web browsers address bar.<br>
+<br>
+http://my-application.appspot.com/ <br>
+  <br>
+If every thing is fine, you will see the text <i><b>"My First Google App Engine Application" </b></i>on the web browser again.<br>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="../12/boot-repir-did-trick.html">Newer post</a><a href="../10/unembedded-font-error-in-ieee-pdf.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2017/08/demodulating-am-signals-using-gnuradio.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Demodulating AM Signals using GNURadio | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2017">2017</a></p><article><h1>Demodulating AM Signals using GNURadio</h1><p class="date"><time datetime="2017-08-16">16 August 2017</time> · <a href="https://recolog.blogspot.com/2017/08/demodulating-am-signals-using-gnuradio.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<div style="text-align:justify">
+I have been using GNURadio for different purposes for some time. However, in most of those times, I used either a very simple flow graph created by myself or a complicated flow graph created by somebody else. Therefore, in the case of complicated flow graphs, I didn't even bother to explain how they work as I didn't really understand their internal functionality. Yesterday, I came across a need to demodulate a signal captured from an RTL-SDR and saved to a file. From the output I observed through the GQRX tool, the signal is modulated using Amplitude Modulation (AM). I wanted to implement a demodulator by myself and therefore I searched the web for a tutorial regarding this kind of stuff. I found a tutorial given in the references section which was really useful <a href="https://www.csun.edu/~skatz/katzpage/sdr_project/sdr/grc_tutorial3.pdf" target="_blank" rel="noopener noreferrer">[1]</a>.<br>
+<br></div>
+<div class="separator" style="text-align:center">
+<a href="../../assets/images/157f6099f23b6de8d59e52dc.png" style="margin-left:1em"><img src="../../assets/images/157f6099f23b6de8d59e52dc.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="400" height="191" border="0"></a></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+</div>
+<div style="text-align:justify">
+In the rest of this post, I will be explaining how this AM demodulation flow graph is implemented and the functionality of each block according to my understanding. There can be missing details and inaccurate things. If you notice some glitch, please be kind to let me know by leaving a comment. Here we go.<br>
+<br>
+<b>(1)</b> The signal I'm trying to demodulate is in 32MHz frequency and therefore, I tuned an RTL-SDR dongle to that frequency and captured data to a file with a sample rate of 1.8MHz. The tool I used for this purpose is a command line tool called <b>osmocom_fft</b> which comes in handy when we need to save captured data into the <b>.cfile</b> format.<br>
+<br>
+<b>(2)</b> Let's start with a <b>File Source</b> block in the flow graph. Double click on it and then browse to select the source file which contains data. Set the <b>Repeat</b> option to <b>yes</b>.<br>
+<br>
+<b>(3)</b> The data in the file is recorded in 1.8MHz sample rate and the samples are centered to the 32MHz signal. If we draw an FFT spectrogram from the raw data of the file, we will see the X-axis from (32-1.8)MHz to (32+1.8)MHz. However, the real AM signal does not span such a width. The real signal was within about 5kHz width (not exactly). Therefore, let's narrow down our data scope to somewhere about 10kHz in order to focus on our signal. To narrow down our spectrum information from 1.8MHz width to 10kHz, we need to resample the data. So, let's use a <b>Rational Resampler</b> block as the next step.</div>
+<div style="text-align:justify">
+<br>
+In the <b>Rational Resampler</b> block, we have two important parameters; <b>Interpolation</b> and <b>Decimation</b>. Interpolation value represents the number by which the input signal's sample rate is multiplied. Decimation value represents the number of which the input signal's sample rate is divided. In order to resample a 1.8MHz signal into the 1kHz signal, we have to divide the input by 180 and multiply by 1. That means, set the <b>Interpolation</b> to 1 and <b>Decimation</b> to 180 in the <b>Rational Resampler</b> block.<br>
+<br>
+Here, instead of directly putting the resampling value 18 in the field, let's make the value a variable so that later we can change it easily. Therefore, add a variable called <b>resamp_factor</b> and set the value to 180.<br>
+<br>
+<b>(4)</b> It is important to note that the purpose of the <b>Rational Resampler</b> is to change the sampling rate of some data. The output of the current setup is a signal with a sample rate of 10kHz. However, to actually isolate the signal we need to extract, we should filter out the other frequencies and keep the target frequency. This is where we need a filter. The target signal is about 5kHz wide. And it is centered at the 35MHz. Therefore we need to add a <b>Low Pass Filter </b>block with a cutoff frequency at 5kHz. Any signals which contain more than 5kHz components will be removed by this block.<br>
+<br>
+When setting the sample rate of the <b>Low Pass Filter</b> block, it is important to set it to the value (samp_rate / resamp_factor) since, the sample rate is now changed by the previous block, the <b>Rational Resampler</b>.<br>
+<br>
+<b>(5)</b> Now we are focused to the exact signal we need to demodulate. Since we are interested in amplitude modulation (AM), we are interested in the amplitude of the signal. We can convert the complex data we were receiving out of the filter to a series of numbers which represent the amplitudes using a <b>Complex to Mag</b> module. Now the output of this module is basically the demodulated base band signal.<br>
+<br>
+<b>(6)</b> It is useful to have a way to increase and decrease the amplitude of the demodulated signal in order to listen to it conveniently. In order to achieve that, we add a <b>Multiply Const</b> block. In the <b>constant</b> field, instead of adding an exact number, we put a name called <b>volume</b>. Then, we should add <b>WX GUI Slider</b> block separately. Set the <b>ID</b> of this new block to be <b>volume</b>. Set the minimum value 0 and maximum value 10 with a number of steps set to 100. Now, when we change the volume in the <b>WX GUI slider</b>, it will change the value in the <b>Multiply Cont</b> block.<br>
+<br>
+<b>(7)</b> Before we add an audio sink to listen to the sounds, we need one more thing. Since an audio sink would need the sample rate to be around 48kHz, let's resample the sample rate of the current setup from 10kHz to 48kHz by using another <b>Rational Resampler</b>. Set the decimation to 10 and interpolation to 48 for the obvious reasons.<br>
+<br>
+<b>(8)</b> Now the last thing. Add an <b>Audio Sink</b> block and set the sample rate to 48kHz. If you think it's useful, add a <b>WX GUI Scope Sink</b> which will show the waveform of the audio signal being heard. The sample rate of that block too has to be 48kHz.<br>
+<br>
+Run this flow graph and listen to the output sound. You should be able to hear the demodulated signal. In case you need to take a look at the original GNURadio Companion based file I created for the above AM demodulator, download the GRC file in the GIST given in <a href="https://gist.github.com/asanka-code/dcb960073db8ec6b771bcfe3964d9c13" target="_blank" rel="noopener noreferrer">this link</a>.  Cheers!<br>
+<br>
+<b>References:</b> </div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+[1] <a href="https://www.csun.edu/~skatz/katzpage/sdr_project/sdr/grc_tutorial3.pdf">https://www.csun.edu/~skatz/katzpage/sdr_project/sdr/grc_tutorial3.pdf</a></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:center">
+~*******~</div>
+<div style="text-align:justify">
+<br></div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="../09/ai-and-future-by-margaret-boden.html">Newer post</a><a href="memories-of-staff-development-program.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

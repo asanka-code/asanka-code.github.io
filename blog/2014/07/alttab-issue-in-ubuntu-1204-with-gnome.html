@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2014/07/alttab-issue-in-ubuntu-1204-with-gnome.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Alt+Tab issue in Ubuntu 12.04 with GNOME Classic | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2014">2014</a></p><article><h1>Alt+Tab issue in Ubuntu 12.04 with GNOME Classic</h1><p class="date"><time datetime="2014-07-15">15 July 2014</time> · <a href="https://recolog.blogspot.com/2014/07/alttab-issue-in-ubuntu-1204-with-gnome.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<div style="text-align:justify">
+As a heavy user of <a href="https://www.gnu.org/gnu/linux-and-gnu.html" target="_blank" rel="noopener noreferrer">GNU/Linux</a> I always loved the good old appearance of <a href="http://www.gnome.org/" target="_blank" rel="noopener noreferrer">GNOME</a> desktop environment. When the fancy looking Unity interface started to appear in recent versions of Ubuntu, I had to use the GNOME Classic version and I used it together with <a href="http://gnome-look.org/content/show.php/Clearlooks-Phenix?content=145210" target="_blank" rel="noopener noreferrer">Clearlooks-Phenix</a> theme since I loved the good old <b>clearlooks</b> theme too. However, Ubuntu 12.04 LTS is facing a trouble with the <b><span>Alt+Tab</span></b> keyboard shortcut which we use for switching between windows so rapidly. It appears to be a bug as I found in the web but there is a workaround. This is how I overcame the issue after finding the solution from a forum.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+We need <b>Compiz-Config-Settings-Manager</b> for this task. Install it by issuing the following commands in the terminal.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b><span>sudo apt-get update</span></b></div>
+<div style="text-align:justify">
+<b><span><br></span></b></div>
+<div style="text-align:justify">
+<b><span>sudo apt-get install compizconfig-settings-manager</span></b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+After the installation, run the command <b>ccsm</b> on the terminal to start this advanced application. There, under the window management tab, you can find a check box called <b>Static Application Switcher</b> which you should check. Then, <b><span>Alt+Tab</span></b> combination for switching between windows should work immediately. </div>
+<div style="text-align:justify">
+<br></div>
+<div class="separator" style="text-align:center">
+<a href="../../assets/images/3080468d64697f250110e610.png" style="margin-left:1em"><img src="../../assets/images/3080468d64697f250110e610.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="400" height="191" border="0"></a></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b>References:</b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b>[1]</b> A bug report</div>
+<div style="text-align:justify">
+URL: <a href="https://bugs.launchpad.net/ubuntu/+source/compiz/+bug/971051">https://bugs.launchpad.net/ubuntu/+source/compiz/+bug/971051</a></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b>[2]</b> A forum question</div>
+<div style="text-align:justify">
+URL: <a href="http://askubuntu.com/questions/135685/alt-tab-does-not-switch">http://askubuntu.com/questions/135685/alt-tab-does-not-switch</a></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<br></div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="hands-on-mongodb-for-ubuntu-1204-lts.html">Newer post</a><a href="shoot-flurry.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

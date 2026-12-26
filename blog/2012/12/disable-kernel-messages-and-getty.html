@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2012/12/disable-kernel-messages-and-getty.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Disable kernel messages and getty loggin through UART port in Raspberry Pi | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2012">2012</a></p><article><h1>Disable kernel messages and getty loggin through UART port in Raspberry Pi</h1><p class="date"><time datetime="2012-12-11">11 December 2012</time> · <a href="https://recolog.blogspot.com/2012/12/disable-kernel-messages-and-getty.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<div class="separator" style="text-align:center">
+<a href="../../assets/images/4e2987804cfbd52da03336f3.jpg"><img src="../../assets/images/4e2987804cfbd52da03336f3.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="320" height="255" border="0"></a></div>
+When we are going to use the UART Rx and Tx pins of Raspberry Pi device for some purpose like communicating with an external device, we face a little problem. Linux operating systems send it's kernel messages in boot time to the serial port. Additionally it allows the user to login to the system though a serial console provided though the UART pins. Therefore when we use the UART pins for some other purpose we may get data belongs to the operating system.<br>
+<br>
+After searching the web, the solution I found is to disable this Linux kernel messages coming to the UART port and also the serial console login facility. Here's how I did that.<br>
+<br>
+To disable kernel messages coming to the UART port, open the following file by issuing the command,<br>
+<br>
+<b>sudo nano /boot/cmdline.txt</b><br>
+<br>
+Edit the content of the file by removing all the parameters which involve <b>ttyAMA0</b> device. So, the resulting content would look like the following.<br>
+<br>
+<b><i>dwc_otg.lpm_enable=0 rpitestmode=1 console=tty1 root=/dev/mmcblk0p2 rootfstype=ext4 rootwait</i></b><br>
+<br>
+Now save and exit from the nano editor.<br>
+<br>
+To disable the serial console through the UART port, open the following file by issuing the command,<br>
+<br>
+<b>sudo nano /etc/innitab</b><br>
+<br>
+Find the following line in that file.<br>
+<br>
+<b>T0:23:respawn:/sbin/getty -L ttyAMA0 115200 vt100</b><br>
+<br>
+Now add a '#' character in front of that like to comment that out so that it looks as follows.<br>
+<br>
+<b># T0:23:respawn:/sbin/getty -L ttyAMA0 115200 vt100</b><br>
+<br>
+Now save and exit from the nano editor. After editing these two files we are done. When the next time you reboot the Raspberry Pi, you will be able to use the UART port without any disturbance from system level.<br>
+<br>
+<br>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="memories-of-icter-2012-conference.html">Newer post</a><a href="boot-repir-did-trick.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

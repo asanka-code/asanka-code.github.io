@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2016/02/emulating-simple-networks-with-mininet.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Emulating Simple Networks with Mininet | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2016">2016</a></p><article><h1>Emulating Simple Networks with Mininet</h1><p class="date"><time datetime="2016-02-23">23 February 2016</time> · <a href="https://recolog.blogspot.com/2016/02/emulating-simple-networks-with-mininet.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<div style="text-align:justify">
+In a <a href="setting-up-mininet-network-emulator.html" target="_blank" rel="noopener noreferrer">previous blog post</a>, I wrote about how to set up the environment for using Mininet simulator. Now, it's time to try some simple networks with it. It is important to note that in these emulations, we use python scripts to specify our network components and their connectivity. Then when we run the script, the network gets emulated on our Linux machine.  For this purpose, first of all we should start the Mininet VM and then log in to it remotely from our host Linux machine via SSH with X11 forwarding. How to do this is described in that previous blog post.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Let's start with a simple situation. We are going to define a switch and two hosts, which connects to that switch. Following code segment defines this setup and ping from each host to the other host.</div>
+<div style="text-align:justify">
+<br></div>
+<br>
+<div>
+<table><tbody>
+<tr><td><pre> 1
+ 2
+ 3
+ 4
+ 5
+ 6
+ 7
+ 8
+ 9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31</pre>
+</td><td><pre><span>#!/usr/bin/python</span>
+
+<span style="font-weight:bold">from</span> <span style="font-weight:bold">mininet.topo</span> <span style="font-weight:bold">import</span> Topo
+<span style="font-weight:bold">from</span> <span style="font-weight:bold">mininet.net</span> <span style="font-weight:bold">import</span> Mininet
+<span style="font-weight:bold">from</span> <span style="font-weight:bold">mininet.util</span> <span style="font-weight:bold">import</span> dumpNodeConnections
+<span style="font-weight:bold">from</span> <span style="font-weight:bold">mininet.log</span> <span style="font-weight:bold">import</span> setLogLevel
+
+<span style="font-weight:bold">class</span> <span style="font-weight:bold">SingleSwitchTopo</span>(Topo):
+ <span>"Single switch connected to 2 hosts."</span>
+ <span style="font-weight:bold">def</span> <span style="font-weight:bold">build</span>(<span>self</span>, n<span>=</span><span style="font-weight:bold">2</span>):
+  switch <span>=</span> <span>self</span><span>.</span>addSwitch(<span>'s1'</span>)
+  host <span>=</span> <span>self</span><span>.</span>addHost(<span>'h1'</span>)
+  <span>self</span><span>.</span>addLink(host, switch)
+  host <span>=</span> <span>self</span><span>.</span>addHost(<span>'h2'</span>)
+  <span>self</span><span>.</span>addLink(host, switch)
+
+<span style="font-weight:bold">def</span> <span style="font-weight:bold">simpleTest</span>():
+ <span>"Create and test a simple network"</span>
+ topo <span>=</span> SingleSwitchTopo(n<span>=</span><span style="font-weight:bold">4</span>)
+ net <span>=</span> Mininet(topo)
+ net<span>.</span>start()
+ <span style="font-weight:bold">print</span> <span>"Dumping host connections"</span>
+ dumpNodeConnections(net<span>.</span>hosts)
+ <span style="font-weight:bold">print</span> <span>"Testing network connectivity"</span>
+ net<span>.</span>pingAll()
+ net<span>.</span>stop()
+
+<span style="font-weight:bold">if</span> __name__ <span>==</span> <span>'__main__'</span>:
+ <span># Tell mininet to print useful information</span>
+ setLogLevel(<span>'info'</span>)
+ simpleTest()
+</pre>
+</td></tr>
+</tbody></table>
+</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Save the above python script as <span><b>test-network.py</b></span> and run it as follows.<br>
+<br>
+<span><b>sudo python test-network.py</b></span></div>
+<div style="text-align:justify">
+<br>
+The output of this script is shown below.<br>
+<br>
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:center"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/a884118f141b17a1420c6c5f.png"><img src="../../assets/images/a884118f141b17a1420c6c5f.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="400" height="371" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">Output of simple network</td></tr>
+</tbody></table>
+</div>
+<div style="text-align:justify">
+Now, it's time to improve the above script with a little more functionality. We can run a command on each host and display the output of them. Look at the following code which shows those changes to our python script.<br>
+<br>
+<br>
+<div>
+<table><tbody>
+<tr><td><pre> 1
+ 2
+ 3
+ 4
+ 5
+ 6
+ 7
+ 8
+ 9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42</pre>
+</td><td><pre><span>#!/usr/bin/python</span>
+
+<span style="font-weight:bold">from</span> <span style="font-weight:bold">mininet.topo</span> <span style="font-weight:bold">import</span> Topo
+<span style="font-weight:bold">from</span> <span style="font-weight:bold">mininet.net</span> <span style="font-weight:bold">import</span> Mininet
+<span style="font-weight:bold">from</span> <span style="font-weight:bold">mininet.util</span> <span style="font-weight:bold">import</span> dumpNodeConnections
+<span style="font-weight:bold">from</span> <span style="font-weight:bold">mininet.log</span> <span style="font-weight:bold">import</span> setLogLevel
+
+<span style="font-weight:bold">class</span> <span style="font-weight:bold">SingleSwitchTopo</span>(Topo):
+ <span>"Single switch connected to 2 hosts."</span>
+ <span style="font-weight:bold">def</span> <span style="font-weight:bold">build</span>(<span>self</span>, n<span>=</span><span style="font-weight:bold">2</span>):
+  switch <span>=</span> <span>self</span><span>.</span>addSwitch(<span>'s1'</span>)
+  host <span>=</span> <span>self</span><span>.</span>addHost(<span>'h1'</span>)
+  <span>self</span><span>.</span>addLink(host, switch)
+  host <span>=</span> <span>self</span><span>.</span>addHost(<span>'h2'</span>)
+  <span>self</span><span>.</span>addLink(host, switch)
+
+<span style="font-weight:bold">def</span> <span style="font-weight:bold">simpleTest</span>():
+ <span>"Create and test a simple network"</span>
+ topo <span>=</span> SingleSwitchTopo(n<span>=</span><span style="font-weight:bold">4</span>)
+ net <span>=</span> Mininet(topo)
+ net<span>.</span>start()
+ <span style="font-weight:bold">print</span> <span>"Dumping host connections"</span>
+ dumpNodeConnections(net<span>.</span>hosts)
+ <span style="font-weight:bold">print</span> <span>"Testing network connectivity"</span>
+ net<span>.</span>pingAll()
+ 
+ <span style="font-weight:bold">print</span> <span>"Running ifconfig on the host h1"</span>
+ h1 <span>=</span> net<span>.</span>get(<span>'h1'</span>)
+ result <span>=</span> h1<span>.</span>cmd(<span>'ifconfig'</span>)
+ <span style="font-weight:bold">print</span> result
+
+ <span style="font-weight:bold">print</span> <span>"Running ifconfig on the host h2"</span>
+ h2 <span>=</span> net<span>.</span>get(<span>'h2'</span>)
+ result <span>=</span> h2<span>.</span>cmd(<span>'ifconfig'</span>)
+ <span style="font-weight:bold">print</span> result
+
+ net<span>.</span>stop()
+
+<span style="font-weight:bold">if</span> __name__ <span>==</span> <span>'__main__'</span>:
+ <span># Tell mininet to print useful information</span>
+ setLogLevel(<span>'info'</span>)
+ simpleTest()
+</pre>
+</td></tr>
+</tbody></table>
+</div>
+<br>
+Now, running the script with above changes results in an output like the following. Please note that since the output is lengthy now, I'm just showing the place of the output which differs from the previous one. Which means the output of the 'ifconfig' commands on each host.<br>
+<br>
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:center"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/44cf7aa6b238046fb01f3839.png"><img src="../../assets/images/44cf7aa6b238046fb01f3839.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="400" height="343" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">Output of 'ifconfig' command on each host</td></tr>
+</tbody></table>
+In addition to directly running commands on each host using the <span><b>.cmd()</b></span> function, there's another nice way of interacting with the hosts. For that, we have to take the command line interface of Mininet emulator. It is just a matter of adding a little line. Look at the following python script which simply do that.<br>
+<br>
+<br>
+<div>
+<table><tbody>
+<tr><td><pre> 1
+ 2
+ 3
+ 4
+ 5
+ 6
+ 7
+ 8
+ 9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29</pre>
+</td><td><pre><span>#!/usr/bin/python</span>
+
+<span style="font-weight:bold">from</span> <span style="font-weight:bold">mininet.topo</span> <span style="font-weight:bold">import</span> Topo
+<span style="font-weight:bold">from</span> <span style="font-weight:bold">mininet.net</span> <span style="font-weight:bold">import</span> Mininet
+<span style="font-weight:bold">from</span> <span style="font-weight:bold">mininet.util</span> <span style="font-weight:bold">import</span> dumpNodeConnections
+<span style="font-weight:bold">from</span> <span style="font-weight:bold">mininet.log</span> <span style="font-weight:bold">import</span> setLogLevel
+<span style="font-weight:bold">from</span> <span style="font-weight:bold">mininet.cli</span> <span style="font-weight:bold">import</span> CLI
+
+<span style="font-weight:bold">class</span> <span style="font-weight:bold">SingleSwitchTopo</span>(Topo):
+ <span>"Single switch connected to 2 hosts."</span>
+ <span style="font-weight:bold">def</span> <span style="font-weight:bold">build</span>(<span>self</span>, n<span>=</span><span style="font-weight:bold">2</span>):
+  switch <span>=</span> <span>self</span><span>.</span>addSwitch(<span>'s1'</span>)
+  host <span>=</span> <span>self</span><span>.</span>addHost(<span>'h1'</span>)
+  <span>self</span><span>.</span>addLink(host, switch)
+  host <span>=</span> <span>self</span><span>.</span>addHost(<span>'h2'</span>)
+  <span>self</span><span>.</span>addLink(host, switch)
+
+<span style="font-weight:bold">def</span> <span style="font-weight:bold">simpleTest</span>():
+ <span>"Create and test a simple network"</span>
+ topo <span>=</span> SingleSwitchTopo(n<span>=</span><span style="font-weight:bold">4</span>)
+ net <span>=</span> Mininet(topo)
+ net<span>.</span>start()
+ CLI(net)
+ net<span>.</span>stop()
+
+<span style="font-weight:bold">if</span> __name__ <span>==</span> <span>'__main__'</span>:
+ <span># Tell mininet to print useful information</span>
+ setLogLevel(<span>'info'</span>)
+ simpleTest()
+</pre>
+</td></tr>
+</tbody></table>
+</div>
+<br></div>
+<div style="text-align:justify">
+Running the above script results in a much different output than what we received so far. Here, we receive a command prompt from Mininet as follows. We can type various commands on this prompt and get various things done.<br>
+<br>
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:center"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/d4e4a1b6e57c04412439fe9b.png"><img src="../../assets/images/d4e4a1b6e57c04412439fe9b.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">Mininet CLI</td></tr>
+</tbody></table>
+</div>
+<div style="text-align:justify">
+We can run the <b><span>xterm</span></b> terminals on the two hosts h1 and h2 of this network using this CLI interface. For that type the following line on the prompt and press Enter.<br>
+<br>
+<span><b>xterm h1 h2</b></span></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+By running that command, we now get two new windows with xterm terminals where each terminal belows to a host. Using these terminals, we can run different commands on each host. For example in the following figure, I have typed 'ifconfig' on one xterm to find the IP address of that host and then ping to it from the other host using its xterm terminal.<br>
+<br>
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:center"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/0c0fd131198e23e6f1fa2705.png"><img src="../../assets/images/0c0fd131198e23e6f1fa2705.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="640" height="460" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">Ping from one host to the other through xterm</td></tr>
+</tbody></table>
+<br>
+<br>
+Similarly we can do many more things. Using the xterm of host 2, we can start Wireshark network protocol analyzer and then when we ping from the host 1, wireshark running on host 2 will display the packets. Following figure shows this scenario.<br>
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:center"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/eb8795a8d6c82e71202b85fb.png"><img src="../../assets/images/eb8795a8d6c82e71202b85fb.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="640" height="336" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">Ping from host 1 to host 2 while running wireshark on host 2.</td></tr>
+</tbody></table>
+That's all for now with a single switch and two hosts. Let's look at different other networking topologies in another blog post.</div>
+<div style="text-align:justify">
+<br></div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="emulating-networks-with-routers-using.html">Newer post</a><a href="setting-up-mininet-network-emulator.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

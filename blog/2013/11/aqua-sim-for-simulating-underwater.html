@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2013/11/aqua-sim-for-simulating-underwater.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Aqua-Sim For Simulating Underwater Acoustic Sensor Networks | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2013">2013</a></p><article><h1>Aqua-Sim For Simulating Underwater Acoustic Sensor Networks</h1><p class="date"><time datetime="2013-11-29">29 November 2013</time> · <a href="https://recolog.blogspot.com/2013/11/aqua-sim-for-simulating-underwater.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<div class="separator" style="text-align:center">
+<a href="../../assets/images/3c752d42deb935b85f7160c2.jpg"><img src="../../assets/images/3c752d42deb935b85f7160c2.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="400" height="145" border="0"></a></div>
+<div style="text-align:justify">
+When working on terrestrial wireless sensor networks (WSN), we are dealing with electro-magnetic waves to propagate our signals from a sender to a receiver. However, underwater sensor networks are significantly different from their terrestrial counterpart due to the usage of acoustic signals for communication. In underwater environments we are unable to depend on radio signals for communication in long distances since higher attenuation of radio signals when traveling through water. Therefore acoustic signals is the only or most prominent and practical solution so far.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Simulating underwater acoustic sensor networks (UASN) requires special propagation models and other considerations specific to the unique features of acoustic physical medium . Due to this reason, its not possible to simulate UASNs using simulators used for terrestrial WSNs with same configurations. That means we need simulators which specifically support UASNs. <a href="http://obinet.engr.uconn.edu/wiki/index.php/Aqua-Sim" target="_blank" rel="noopener noreferrer">Aqua-Sim</a> is such a simulator which is based on NS-2 and therefore I found it easier to use than learning a completely new simulator. Today I installed it and ran a test TCL script to initiate using it for my simulation requirements of UASN. Since its a modified version of standard NS2 simulator, there's nothing new to be done to install it. However since I faced some error during the installation, I decided to write down the steps I followed for future reference.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+First I had to download the source files of Aqua-Sim from the following <a href="http://obinet.engr.uconn.edu/wiki/index.php/Aqua-Sim" target="_blank" rel="noopener noreferrer">link</a>. At the end of the page pointed by this link, they have provided a download link for 1.0 version of Aqua-Sim. After downloading I extracted the compressed folder to the desktop of my Ubuntu 12.04 system. Entered the following commands in the terminal to install Aqua-Sim on my system.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b><span>cd Desktop/Aqua-Sim-1.0/</span></b></div>
+<div style="text-align:justify">
+<b><span>./install</span></b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+After running the installation process for a while, suddenly it turned out with an error saying "<b>ld: libotcl.so: hidden symbol `__stack_chk_fail_local' isn't defined</b>". After searching in the web for this error I found the solution mentioned in <a href="http://ramakrishnamundugar.blogspot.kr/2012/12/ns-229-installation-in-ubuntu-1204.html" target="_blank" rel="noopener noreferrer">this</a> blog. According it, I had to edit a configuration file, so I opened the file <b><span>Aqua-Sim-1.0/otcl-1.12/configure</span></b> and searched for the line <b>SHLIB_LD="ld -shared"</b> inside it. Then I commented and added a different line as shown below.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<span><b>#SHLIB_LD="ld -shared"<br>SHLIB_LD="gcc -shared"</b></span> </div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Then I ran the command "<b><span>./install</span></b>" again and this time it worked. At the end of the installation process, as usual in NS2 installation, it asked for setting some environmental variables in my system. So I opened the "<b><span>/etc/profile</span></b>" file and added the following lines at the end of the existing content and saved.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b><span>export PATH=$PATH:/home/asanka/Desktop/Aqua-Sim-1.0/bin:/home/asanka/Desktop/Aqua-Sim-1.0/tcl8.4.13/unix:/home/asanka/Desktop/Aqua-Sim-1.0/tk8.4.13/unix<br><br>export LD_LIBRARY_PATH=/home/asanka/Desktop/Aqua-Sim-1.0/otcl-1.12:/home/asanka/Desktop/Aqua-Sim-1.0/lib<br><br>export TCL_LIBRARY=/home/asanka/Desktop/Aqua-Sim-1.0/tcl8.4.13/library</span></b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Now we are done with installation. Just to make sure that the installation went fine, I ran the validation script as follows. It takes a long time for the validation scripts to complete.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b><span>cd Aqua-Sim-1.0/ns-2.30</span></b></div>
+<div style="text-align:justify">
+<b><span>./validate</span></b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+After the validation script finished the execution, I ran a sample TCL simulation script as shown below.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b><span>cd /ns-2.30/underwatersensor/uw_tcl<br>ns tmac-example.tcl</span></b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+This script executed successfully indicating that everything is OK and Aqua-Sim is ready for my future simulations of UASN networks. Cheers!</div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="../12/processing-pdf-files-in-linux.html">Newer post</a><a href="invited-talk-of-professor-c-k-toh-at.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

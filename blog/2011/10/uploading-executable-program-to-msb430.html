@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2011/10/uploading-executable-program-to-msb430.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Uploading an executable program to MSB430 mote | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2011">2011</a></p><article><h1>Uploading an executable program to MSB430 mote</h1><p class="date"><time datetime="2011-10-25">25 October 2011</time> · <a href="https://recolog.blogspot.com/2011/10/uploading-executable-program-to-msb430.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<div class="separator" style="text-align:center">
+<a href="../../assets/images/27aa4d0121c8f373268a54b8.jpg"><img src="../../assets/images/27aa4d0121c8f373268a54b8.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="246" height="320" border="0"></a></div>
+ Even though most of the times I write programs for sensor motes with Contiki operating system, there are situations where we have to write applications that can run independently on motes without an operating system.<br>
+<br>
+When working with Contiki OS, we don't have to worry about uploading our program to mote. As an example if we have a Contiki program named my_app.c we can compile it and upload to a MSB430 mote by issuing the following commnad.<br>
+<br>
+<b>make TARGET=msb430 my_app.u</b><br>
+<br>
+It will compile our program with the Contiki OS and burn it to the flash memory of the MSB430 mote. But if we write applications without Contiki, we have to take care of compiling and burning it to mote separately. As an example take a look at the following program saved as <b>blink.c</b> which can blink the LEDs of MSB430 motes. It doesn't rely on any operating system routines.<br>
+<br>
+<pre style="text-align:left"><code>1:  #include &lt;msp430x16x.h&gt;  
+2:  int main () {  
+3:  int i,j=0;  
+4:  P5SEL = 0x00;  
+5:  P5DIR = 0xff;  
+6:  while (1) {  
+7:       for (i=0 ; i&lt;2000 ; i++){  
+8:            P5OUT = 0x00;  
+9:       }  
+10:       for (j=0 ; j&lt;2000 ; j++){  
+11:            P5OUT = 0xff;  
+12:       }  
+13:  }  
+14:  return 1;  
+15:  }  
+</code></pre>
+<br>
+<br>
+<br>
+<br>
+We can compile this program by issuing the following command.<br>
+<br>
+<b>msp430-gcc -mmcu=msp430x1612 blink.c</b><br>
+<br>
+The parameter <b>-mmcu</b> is used to specify the architecture type of the microcontroller that our executable code is intended to run. Here we have given the type of MCU that resides in the MSB430 mote. This command will create an executable file as <b>a.out</b> which can run on MSB430 motes. So it's time to upload it to mote.    <br>
+<br>
+For this, I use a little trick. Contiki source code contains a tool named as PyJTAG which will be used to write a compiled Contiki application to motes flash memory. We can use the same tool to upload our program to mote. You can find that tool in the following location in the Contiki source code.<br>
+<br>
+<b>contiki-2.x/platform/msb430/buildscripts/jtag/pyjtag</b><br>
+<br>
+Copy that whole <b>pyjtag</b> directory to some other place like your desktop. Now copy the executable program that we got (<b>a.out</b>) to the inside of that new <b>pyjtag</b><br>
+directory. Now open a terminal and goto this <b>pyjtag</b> directory from it.<br>
+<br>
+<div class="separator" style="text-align:center">
+<a href="../../assets/images/a934a78db1531173f78efac9.jpg"><img src="../../assets/images/a934a78db1531173f78efac9.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="320" height="247" border="0"></a></div>
+<br>
+<br>
+Connect the MSB430 mote to the parallel port of the PC and give permissions to access it by issuing the commnd,<br>
+<br>
+<b> sudo chmod 777 /dev/parport0</b><br>
+<br>
+Issue the following command to erase the current content of flash memory of MSB430 mote. <br>
+<br>
+<b>python jtag.py -l /dev/parport0 -m</b><br>
+<br>
+Then issue the following command to burn our <b>a.out</b> program to mote.<br>
+<br>
+<b>python jtag.py -l /dev/parport0 -D -D -S -R 2048 -p a.out</b><br>
+<br>
+ After this command completed you will notice that LED of the mote is blinking. If so, you have successfully burnt an independent program to a MSB430 mote without an operating system. <br>
+  </div></div></div></article><nav class="pager" aria-label="Post navigation"><a href="../11/system-proxy-problem-in-ubuntu-1110.html">Newer post</a><a href="ending-words-of-chapter.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

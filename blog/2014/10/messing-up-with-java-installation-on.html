@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src https: http: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2014/10/messing-up-with-java-installation-on.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Messing up with the Java installation on Ubuntu | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2014">2014</a></p><article><h1>Messing up with the Java installation on Ubuntu</h1><p class="date"><time datetime="2014-10-20">20 October 2014</time> · <a href="https://recolog.blogspot.com/2014/10/messing-up-with-java-installation-on.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<div style="text-align:justify">
+I started using a laptop used by a previous member of them which has 64-bit Ubuntu 12.04  and it seemed fine. Since I'm OK with the existing operating system version and stuff, I decided not to format the hard drive instead  keep working on the existing system. However, after a while, I wanted to run some Java program and then realized  that the Java versions in this laptop has some issue. Now I can't exactly remember the problem, however I remember  the stupid solution I did to remove those existing Java versions. I went into <span><b>/usr/lib/jvm </b></span>directory and deleted everything inside it using the <span><b>rm</b></span> command. Then I tried to install Java from the beginning but started to receive weired errors.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+At the end, I realized that deleting the content inside that directory have messed  up everything to a level where its hard to fix everything. Since I was busy, I decided to put it aside and use a VMWare guest instance of Ubuntu on top of my host Ubuntu system to run the  required Java programs. Finally today I received an opportunity to search the web with a fresh mind to find a solution. I found a working solution which I followed blindly to get my system fixed however I think its worth writing down the steps I followed. The person who had given that answer is <a href="http://askubuntu.com/users/65926/eric-carvalho">Eric Carvalho</a> in AskUbuntu  forum. <a href="http://askubuntu.com/questions/84483/how-to-completely-uninstall-java" target="_blank" rel="noopener noreferrer">This</a> is the link to that forum question where he  had answered.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Following are the steps to remove the messed up Java related packages from my system as I got to know from the above forum. Honestly, I don't understand the functionality of most of those commands  but they worked somehow.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<span><b>sudo apt-get update<br><br>apt-cache search java | awk '{print($1)}' | grep -E -e '^(ia32-)?(sun|oracle)-java' -e '^openjdk-' -e '^icedtea' -e '^(default|gcj)-j(re|dk)' -e '^gcj-(.*)-j(re|dk)' -e 'java-common' | xargs sudo apt-get -y remove<br><br>sudo apt-get -y autoremove<br><br>dpkg -l | grep ^rc | awk '{print($2)}' | xargs sudo apt-get -y purge<br><br>sudo bash -c 'ls -d /home/*/.java' | xargs sudo rm -rf<br><br>sudo rm -rf /usr/lib/jvm/*<br><br>for g in ControlPanel java java_vm javaws jcontrol jexec keytool mozilla-javaplugin.so orbd pack200 policytool rmid rmiregistry servertool tnameserv unpack200 appletviewer apt extcheck HtmlConverter idlj jar jarsigner javac javadoc javah javap jconsole jdb jhat jinfo jmap jps jrunscript jsadebugd jstack jstat jstatd native2ascii rmic schemagen serialver wsgen wsimport xjc xulrunner-1.9-javaplugin.so; do sudo update-alternatives --remove-all $g; done<br><br>sudo updatedb<br><br>sudo locate -b '\pack200' </b></span></div>
+<div style="text-align:justify">
+  </div>
+<div style="text-align:justify">
+Finally, I installed Java in my system using the following command and everything worked fine ever after. </div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<span><b>sudo apt-get install openjdk-7-jdk</b></span></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+I realized how big the mess I had made by simply deleting the content of my <span><b>/usr/lib/jvm/</b></span> directory which I will never do again. :-)</div>
+<div style="text-align:justify">
+<br></div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="../11/drawing-gantt-charts-using-latex.html">Newer post</a><a href="matplotlib-for-plottiing-data-in.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

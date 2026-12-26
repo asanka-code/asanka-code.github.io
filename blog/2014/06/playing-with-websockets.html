@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2014/06/playing-with-websockets.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Playing with WebSockets | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2014">2014</a></p><article><h1>Playing with WebSockets</h1><p class="date"><time datetime="2014-06-11">11 June 2014</time> · <a href="https://recolog.blogspot.com/2014/06/playing-with-websockets.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<div class="separator" style="text-align:center">
+</div>
+<div class="separator" style="text-align:center">
+<a href="../../assets/images/aa5ec7fb81bfeefb873bf958.png"><img src="../../assets/images/aa5ec7fb81bfeefb873bf958.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="180" height="320" border="0"></a></div>
+<div style="text-align:justify">
+WebSockets is a great way to build client-server applications where full-duplex communication is possible. That means, once a WebSocket client is connected to a WebSocket server, the server gets the capability of pushing messages to the client side without employing traditional hacks such as AJAX and long-polling at the client side. WebSockets specification has started as a part of HTML5 and now its running independently as I know. </div>
+<div style="text-align:justify">
+</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+There is a nice implementation of WebSockets as a library which I tried today. It is <a href="http://autobahn.ws/" target="_blank" rel="noopener noreferrer">Autobahn project</a> which provides implementations of WebSockets for various platforms and languages such as Python, JavaScript, C++ and Android/Java. As the first step of exploring the capabilities and features of Autobahn library, today I ran the echo client / server example of the Autobahn project. Here are the basic steps I followed. </div>
+<div style="text-align:justify">
+<br></div>
+<div class="separator" style="text-align:center">
+</div>
+<div style="text-align:justify">
+The echo server example of the Autobahn project is in its Python based project while I'm going to use the Android based echo client for communicating with that server. First of all we install the Python based Autobahn project on the Ubuntu 12.04 system. Goto the <a href="https://github.com/tavendo/AutobahnPython" target="_blank" rel="noopener noreferrer">AutobahnPython project in Github</a>, take a clone of the source code, do some installation stuff and at the end, run the sample echo server.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b><span>git clone https://github.com/tavendo/AutobahnPython.git</span></b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b><span>cd AutobahnPython</span></b></div>
+<div style="text-align:justify">
+<b><span>git checkout v0.8.5</span></b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b><span>cd autobahn </span></b></div>
+<div style="text-align:justify">
+<b><span>sudo python setup.py install</span></b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b><span>cd ../AutobahnPython/examples/twisted/websocket/echo</span></b></div>
+<div style="text-align:justify">
+<b><span>python server.py</span></b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Now, the echo server must be up and running. It's time to prepare the client for Android. Goto the <a href="https://github.com/tavendo/AutobahnAndroid" target="_blank" rel="noopener noreferrer">AutobahnAndroid project in Github</a> and take a clone of the source code as follows.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b><span>git clone https://github.com/tavendo/AutobahnAndroid.git</span></b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Open the Eclipse IDE (which you must have already configure with Android SDK tools) and select the Autobahn directory from the import project window. It will show many example projects together with a project called <b>autobahn</b> are ready to be imported. Import them to the workspace. Among other example projects, <b>EchoClient</b> project is what we need. If Eclipse complain about some missing build paths and stuff, fix those carefully. In my case, two library Jar files were missing. So, I right-clicked on <b>EchoClient </b>project and took the properties option. In the Properties window, I went to the Java build path option and from there, went to the Libraries tab.<b> </b>Two Jar files were shown as missing. I selected each one and then clicked the Edit button. There I could browse through the autobahn project and selected the relevant missing Jar files. Clicked OK and then things were fine. </div>
+<div style="text-align:justify">
+<br></div>
+<div class="separator" style="text-align:center">
+<a href="../../assets/images/545d19b16ab59e3c21f46d1f.png" style="margin-left:1em"><img src="../../assets/images/545d19b16ab59e3c21f46d1f.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="400" height="205" border="0"></a></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Now I connected my Android device which runs Android 4.3 and then using Eclipse, I built and installed <b>EchoClient </b>app on the device. It's time to turn the client on. I need my Ubuntu machine and Android device to be in the same wireless LAN for this task. So, I created a WiFi access point on Ubuntu machine and connected the Android device to the access point. Now, in the <b>EchoClient </b>app on the Android device, I had to input the IP address of the Ubuntu machine where the echo server runs and click the <b>Connect</b> button. Once they are connected, type a message to be sent from the client to the server and click the <b>Send</b> button. </div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+The message should be sent to the echo server and then echoed back to the client which will be displaced on the Android device as a pop-up message. First figure shown is the output of the echo server on the terminal of the Ubuntu machine while the second figure depicts a screenshot of the <b>EchoClient </b>app.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+This is the beginning of the exploration of WebSockets for me.  Lets see what we come across in the future.</div>
+<div style="text-align:justify">
+<br></div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="creating-wifi-hotspot-in-ubuntu-1204.html">Newer post</a><a href="../05/integrating-admob-to-libgdx-based-games.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

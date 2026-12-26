@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src https: http: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2010/04/php-tsql-project-how-to-use-svn-for.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>How to use SVN (Subversion) | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2010">2010</a></p><article><h1>How to use SVN (Subversion)</h1><p class="date"><time datetime="2010-05-01">1 May 2010</time> · <a href="https://recolog.blogspot.com/2010/04/php-tsql-project-how-to-use-svn-for.html">Original on Blogspot</a></p><div class="entry"><div>"Subversion" is the version control system used in the php-tsql project. To contribute to it we have to use the subversion(svn) client in our local machine. This article includes the basic usage of subversion.<br>
+<br>
+To install subversion,<br>
+<br>
+<span style="font-style:italic">sudo apt-get install subversion</span><br>
+<br>
+To download the project's source files, you should create a directory somewhere in your<br>
+machine and go into that directory from shell,<br>
+Now give the command,<br>
+<br>
+sudo svn checkout http://path to the project<br>
+<br>
+eg:<span style="font-style:italic"><br>
+sudo svn checkout http://192.248.16.125/svn/php-tsql/trunk<span style="font-style:italic"></span></span><br>
+<br>
+Now you can do editing of your files. But when you add or delete files/folders to the source directory you have to do it also in the command line.<br>
+<br>
+To add a new file or directory to the source directory,<br>
+<br>
+sudo svn add path/fileOrFoldername<br>
+<br>
+eg -<br>
+(you're in the directory which you created to get the source files)<br>
+<span style="font-style:italic">sudo svn add trunk/newfile.c<br>
+<br>
+sudo svn add trunk/newDirectory<br>
+<br>
+sudo svn add trunk/newDirectory/newfile2.c</span><br>
+<br>
+You can delete a file or folder in a similar way,<br>
+<br>
+<span style="font-style:italic">sudo svn delete trunk/newfile2.c<br>
+<br>
+sudo svn delete trunk/newDirectory</span><br>
+<br>
+After you're done with the editing of source code, you have to commit it back to the repository.<br>
+<span style="font-style:italic"><br>
+sudo svn commit trunk/</span><br>
+<br>
+When we commit we can put a log message which may be useful to track the purpose of editing the source of previous committed revision. To add the log message,<br>
+<br>
+<span style="font-style:italic">sudo svn commit trunk/ --message "This is the log message."</span><br>
+<br>
+There are lot's of svn command available, following links will be helpful.<br>
+<a href="http://svnbook.red-bean.com/en/1.0/index.html">http://svnbook.red-bean.com/en/1.0/index.html</a><br>
+<br>
+<a href="http://linux.byexamples.com/archives/255/svn-command-line-tutorial-for-beginners-1/">http://linux.byexamples.com/archives/255/svn-command-line-tutorial-for-beginners-1/</a></div></div></article><nav class="pager" aria-label="Post navigation"><a href="../06/installing-contiki-and-cooja-simulator.html">Newer post</a><a href="php-tsql-project-initial-installations.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

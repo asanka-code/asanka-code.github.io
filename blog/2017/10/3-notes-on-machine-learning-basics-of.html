@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2017/10/3-notes-on-machine-learning-basics-of.html"><link rel="stylesheet" href="../../assets/recolog.css"><script defer src="../../assets/math-config.js"></script><script defer src="../../assets/mathjax/es5/tex-chtml-full.js"></script><title>3. Notes on Machine Learning: Basics of Neural Networks | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2017">2017</a></p><article><h1>3. Notes on Machine Learning: Basics of Neural Networks</h1><p class="date"><time datetime="2017-10-26">26 October 2017</time> · <a href="https://recolog.blogspot.com/2017/10/3-notes-on-machine-learning-basics-of.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+
+
+<br>
+<div dir="ltr" style="text-align:left">
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:center"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/fba537efa797fb0080bd54c7.png"><img src="../../assets/images/fba537efa797fb0080bd54c7.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="400" height="257" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center"><br></td></tr>
+</tbody></table>
+<div style="text-align:justify">
+Neural Networks is an interesting branch in machine learning which attempts to mimic the functionality of neurons in human brain. A neural network consists of the input feature vector \(X\) to a node, the hypothesis function which is sometimes called the activation function running inside a node and finally the output of the function. Instead of having a single activation unit, we can have multiple layers of activation nodes. The input vector layer is considered as the first layer while there are multiple hidden layers (layer 2, layer 3, etc) before the output layer.<br>
+<br>
+The \(\theta\) parameter set is not a single vector like in linear regression and logistic regression in this case. This time, in neural networks, we have a  \(\theta\) parameter set between every two layers. For example in the above figure, we have three layers, and therefore, we have two \(\theta\) sets. The arrows going from layer 1 to layer 2 represent the parameter set \(\theta^{(1)}\). The arrows going from layer 2 to layer 3 represent the parameter set \(\theta^{(2)}\). The upperscript number within the brackets represent the origin layer this parameter set belongs to. Furthermore, \(\theta^{(1)}\) is a matrix with 3x4 dimentions. There, every raw represents the set of arriows coming from the layer 1 features to a node in layer 2. For example, the element \(\theta^{(1)}_{10}\) represents the arrow to \(a_1^{(2)}\) from \(x_0\). The element \(\theta^{(1)}_{20}\) represents the arrow to \(a_2^{(2)}\) from \(x_0\).<br>
+<br>
+$$\theta^{(1)} = \begin{bmatrix}\theta^{(1)}_{10} &amp; \theta^{(1)}_{11} &amp; \theta^{(1)}_{12} &amp; \theta^{(1)}_{13}\\\theta^{(1)}_{20} &amp; \theta^{(1)}_{21} &amp; \theta^{(1)}_{22} &amp; \theta^{(1)}_{23}\\\theta^{(1)}_{30} &amp; \theta^{(1)}_{31} &amp; \theta^{(1)}_{32} &amp; \theta^{(1)}_{33}\end{bmatrix}$$<br>
+<br>
+Meanwhile \(\theta^{(2)}\) is a raw vetor (1x4) in this case. This is because there are 4 arrows coming from the layer 2 nodes to the layer 1 node.<br>
+<br>
+$$\theta^{(2)} = \begin{bmatrix}\theta^{(2)}_{10} &amp; \theta^{(2)}_{11} &amp; \theta^{(2)}_{12} &amp; \theta^{(2)}_{13}\end{bmatrix}$$<br>
+<br>
+<br>
+The hypothesis function in thse neural networks is a logistic function just like in the logistic regression.<br>
+ $$h_\theta (x) = \frac{1}{1 + e^{- \theta^T x}}$$<br>
+For a neural network like the one shown in the above figure, we can calculate the activation and get the final output inthe following way. There, \(a_1^{(2)}\) represent the activation node 1 in the layer 2 (hidden layer). Similarly \(a_2^{(2)}\) represent the activation node 2 in the layer 2 and so on.<br>
+<br>
+$$a_1^{(2)} = g(\theta_{10}^{(1)} x_{0} + \theta_{11}^{(1)} x_{1} + \theta_{12}^{(1)} x_{2} + \theta_{13}^{(1)} x_{3})$$<br>
+<br>
+$$a_2^{(2)} = g(\theta_{20}^{(1)} x_{0} + \theta_{21}^{(1)} x_{1} + \theta_{22}^{(1)} x_{2} + \theta_{23}^{(1)} x_{3})$$<br>
+<br>
+$$a_3^{(2)} = g(\theta_{30}^{(1)} x_{0} + \theta_{31}^{(1)} x_{1} + \theta_{32}^{(1)} x_{2} + \theta_{33}^{(1)} x_{3})$$<br>
+<br>
+$$h_\theta (x) = a_1^{(3)} = g(\theta_{10}^{(2)} a_{0}^{(2)} + \theta_{11}^{(2)} a_{1}^{(2)} + \theta_{12}^{(2)} a_{2}^{(2)} + \theta_{13}^{(2)} a_{3}^{(2)})$$<br>
+Since the hypothesis function is a logistic function, the final output we get is a value between 0 and 1. What we do to have a multiclass classifier is, having multiple nodes in the output layer. Then, we get a unique output value from each node in the output layer representing a specific class.<br>
+<br>
+<div style="text-align:center">
+~************~ </div>
+<br></div>
+</div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="../11/creating-raw-image-file-partition-and.html">Newer post</a><a href="2-notes-on-machine-learning-logistic.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

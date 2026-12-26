@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src https: http: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2013/06/using-rtimer-in-contiki-for-more.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Using rtimer in Contiki for more accurate timing | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2013">2013</a></p><article><h1>Using rtimer in Contiki for more accurate timing</h1><p class="date"><time datetime="2013-06-27">27 June 2013</time> · <a href="https://recolog.blogspot.com/2013/06/using-rtimer-in-contiki-for-more.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+In contiki programs, the usage of rtimer is important when we need a real-time functionality. While having different kinds of timers such as ctimer and etimer, the most accurate timing can be achieved by using rtimer. Recently had such a requirement where my program should have very accurate timing. So, I learned about rtimer and used it in my program. For the sake of remembering it, I'm writing down a simple program which use rtimer.<br>
+<br>
+The program shown below is a modified version of the hellow-world program which is in <b><span>/contiki-2.6/examples/hello-world</span></b> directory. Therefore I can run it just by issuing the following command in terminal inside that directory.<br>
+<br>
+<span>make TARGET=cooja hello-world</span><br>
+<br>
+<pre style="text-align:left"><code>1:  #include "contiki.h"  
+2:  #include &lt;stdio.h&gt;  
+3:  #include "sys/rtimer.h"  
+4:  #define     PERIOD_T     5*RTIMER_SECOND  
+5:    
+6:  static struct rtimer my_timer;  
+7:    
+8:  PROCESS(hello_world_process, "Hello world process");  
+9:  AUTOSTART_PROCESSES(&amp;hello_world_process);  
+10:    
+11:  // the function which gets called each time the rtimer triggers  
+12:  static char periodic_rtimer(struct rtimer *rt, void* ptr){  
+13:    uint8_t ret;  
+14:    rtimer_clock_t time_now = RTIMER_NOW();  
+15:    
+16:    printf("Hello from rtimer!!!\n");  
+17:    
+18:    ret = rtimer_set(&amp;my_timer, time_now + PERIOD_T, 1,   
+19:          (void (*)(struct rtimer *, void *))periodic_rtimer, NULL);  
+20:    if(ret){  
+21:     printf("Error Timer: %u\n", ret);  
+22:    }  
+23:    return 1;  
+24:  }  
+25:    
+26:  PROCESS_THREAD(hello_world_process, ev, data)  
+27:  {  
+28:   PROCESS_BEGIN();  
+29:    
+30:   printf("Starting the application...\n");  
+31:    
+32:   periodic_rtimer(&amp;my_timer, NULL);  
+33:    
+34:   while(1){             
+35:    PROCESS_YIELD();  
+36:   }  
+37:   PROCESS_END();  
+38:  }  
+</code></pre>
+<br>
+Our program will keep printing <i><b>Hello from rtimer!!!</b></i> as the output. <br>
+<br></div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="../07/transferring-files-via-bluetooth-using.html">Newer post</a><a href="bluetooth-programming-on-linux.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

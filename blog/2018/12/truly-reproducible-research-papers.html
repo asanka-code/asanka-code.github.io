@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2018/12/truly-reproducible-research-papers.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Truly Reproducible Research Papers | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2018">2018</a></p><article><h1>Truly Reproducible Research Papers</h1><p class="date"><time datetime="2018-12-30">30 December 2018</time> · <a href="https://recolog.blogspot.com/2018/12/truly-reproducible-research-papers.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<div style="text-align:justify">
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:left"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/f8f5d4f82a26567ea4f73b50.jpg"><img src="../../assets/images/f8f5d4f82a26567ea4f73b50.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="320" height="240" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">A slide from Prof. Barry Smyth's presentation</td></tr>
+</tbody></table>
+If you perform an experiment and get some interesting results which cannot be redone and get the same results by somebody else, something is wrong with your finding. This is called reproducibility of research. If it is not reproducible, it is not science. You might think that systematic research carried out by academics and professional scientists who publish papers in conferences and journals are doing reproducible research. Not really.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Majority of research papers I've come across in my own domain are bare descriptions and explanations of their results without proper support for reproduction of the results by anybody interested. Even though a paper with a good quality provides a lot of details of their experimental setups and settings, it difficult to truly recreate their results completely based on the details in the paper. It is often necessary to contact the authors and have a correspondence back and forth several times to get things clear. Similarly, if I ask myself whether I can reproduce a research work I had published few years ago solely based on the details I had put down on my own paper, I have to give a big 'No' unfortunately.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+This is a bad way to do science.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+It is unfair to computer scientist if I say they are not putting any effort to make their research reproducible. There are two important ways they try do it these days. The first is giving away data sets that they had collected. This allows third parties to verify their results and also to extend and build upon it. The second is to provide the source codes of the experimental implementations they have made. They usually put their codes into a Github repository and provide the link in their research papers so that readers can find the source code repository and reuse their code.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="margin-left:1em;text-align:right"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/ea23b884a911cc5f83cd6d4f.jpg"><img src="../../assets/images/ea23b884a911cc5f83cd6d4f.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="320" height="240" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">Another slide from Prof. Barry Smyth's presentation</td></tr>
+</tbody></table>
+Recently I attended to a talk delivered by Prof. Barry Smyth in UCD, Ireland where he suggested two interesting ways to make our research papers reproducible. The first is a practice which is much simpler and easier to do. That is to produce a Jupyter Notebooks along the scientific publication which has both software codes, data, descriptions and explanations in a well documented manner which a third party can quickly run and build upon. If you haven't used or read about Jupyter Notebooks, have a look at the first link in the references section. It's a way to produce well documented software codes where you have your software codes, their descriptions and their output in a report-like format.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+There's even more powerful way of making reproducible research papers. Imagine you are producing a research paper where the paper talks about a 30% improvement in something. How to enable the reader to verify whether this number is truly 30% by using their own experimental data? If I'm giving away the source codes of my implementations, does the reader has sufficient information to locate the correct programs and execute them in the correct sequence in order to get the final result? This is where the tool "Kallysto" comes in. It is a tool developed by Prof. Barry in order to make scientific publications fully reproducible and traceable. Kallysto combines Latex with Jupyter Notebooks in such a way, your Latex manuscript is directly linked with the original data and the software codes which analyze them. While the typical workflow of writing a research paper is to (1) analyze data, (2) produce graphs as images or PDF files, and finally (3) create a Latex manuscript which explicitly include those graphs. When you compile your Latex source files, Kallysto will run the Jupyter Notebooks analyzing data and generates the results in real-time which will be used by Latex to produce the final PDF document.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+The idea of Prof. Barry Smyth is to make scientific publications truly reproducible by scripting everything from the data to results and finally to latex documents.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b>References:</b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+[1] Jupyter notebooks</div>
+<div style="text-align:justify">
+<a href="https://jupyter.org/">https://jupyter.org/</a></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+[2] Netflix Papermil tool</div>
+<div style="text-align:justify">
+<a href="https://medium.com/netflix-techblog/notebook-innovation-591ee3221233">https://medium.com/netflix-techblog/notebook-innovation-591ee3221233</a></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+[3] The tool made by Prof. Barry Smyth called Kallysto</div>
+<div style="text-align:justify">
+<a href="https://github.com/barrysmyth/kallysto">https://github.com/barrysmyth/kallysto</a></div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="../../2019/01/starting-viber-with-too-large-resolution.html">Newer post</a><a href="google-colaboratory-notebook-with-data.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

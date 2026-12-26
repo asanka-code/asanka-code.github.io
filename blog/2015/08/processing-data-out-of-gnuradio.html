@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2015/08/processing-data-out-of-gnuradio.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Processing data out of GNURadio | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2015">2015</a></p><article><h1>Processing data out of GNURadio</h1><p class="date"><time datetime="2015-08-29">29 August 2015</time> · <a href="https://recolog.blogspot.com/2015/08/processing-data-out-of-gnuradio.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<div style="text-align:justify">
+While working on software defined radio (SDR), I have always worked on GNURadio software which provide a graphical interface. I have to drag and drop various blocks to create flow graphs which perform the functionality I need. It's time to escape the barriers of GNURadio and do further thing out of it. Finally I found the way to do it. We can start with GNURadio flow graphs and transfer data from it to our own python scripts where we have the freedom to do whatever we want with our program codes. I found some good resources from where I learnt it and those things are mentioned under the references section.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+First of all to try these things, we need to have installed some software. GNURadio should be there as obvious. Additionally we need a python plotting library which we will be using. Install it as follows.</div>
+<div style="text-align:justify">
+<br></div>
+<span>sudo apt-get install python-matplotlib</span><br>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Let's clearly understand what we are going to do now. When we run a flow graph created using GNURadio, it will acquire the data from wherever we specified and will process it inside. Resulting data can be visualized as different plots provided as blocks within the flow graph or sometimes we can save data in to a file. Every kind of processing I have done so far are within the flow graph. Now, what we are going to achieve is creating a flow graph which has some special blocks. Instead of running the flow graph straightforwardly, we just generate a python script using GNURadio that represent the flow graph. Then we write a our own python program which will use that GNURadio generated python script as a module to acquire data and then do further processing of data inside our own python script.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+It's time for action. Open gnuradio-companion tool and create the following flow graph. It will acquire data from a HackRF device and apply a fast fourier transform (FFT) operation on the data stream. Finally it turns that FFT data in to message block which are ready to be sent out of the flow graph though a special block. I saved this flow graph as <b>fft_data.grc</b> and clicked on the 'generate flow graph' button to generate the python script which implements this flow graph is code. It generates the script called <b>top_block.py</b> automatically.</div>
+<div style="text-align:justify">
+<br></div>
+<div class="separator" style="text-align:center">
+</div>
+<div class="separator" style="text-align:center">
+<a href="../../assets/images/cefe4b5f25de09530b5ee958.png" style="margin-left:1em"><img src="../../assets/images/cefe4b5f25de09530b5ee958.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="400" height="252" border="0"></a></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Once this is done,  we have a python script which will acquire data and provide us FFT data. Let's use it in a our own python script. For this purpose, create a new python program with the name <b>fft_plotter.py</b> and add the content shown below. It should be understandable that we have two functions there. First one draws the FFT for the considered frequencies while the second one draws the variation of signal power of a particular frequency over time. Depending on what we want to plot, we can uncomment the relevant line.</div>
+<div style="text-align:justify">
+<br></div>
+<br>
+<div>
+<table><tbody>
+<tr><td><pre> 1
+ 2
+ 3
+ 4
+ 5
+ 6
+ 7
+ 8
+ 9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62</pre>
+</td><td><pre><span style="font-weight:bold">import</span> <span style="font-weight:bold">grcconvert</span>
+<span style="font-weight:bold">import</span> <span style="font-weight:bold">struct</span>
+grcconvert<span>.</span>main(<span>"top_block.py"</span>)
+<span style="font-weight:bold">import</span> <span style="font-weight:bold">top_block</span>
+<span style="font-weight:bold">import</span> <span style="font-weight:bold">matplotlib.pyplot</span> <span style="font-weight:bold">as</span> <span style="font-weight:bold">plot</span>
+<span style="font-weight:bold">import</span> <span style="font-weight:bold">os</span>
+<span style="font-weight:bold">from</span> <span style="font-weight:bold">collections</span> <span style="font-weight:bold">import</span> deque
+
+<span style="font-weight:bold">def</span> <span style="font-weight:bold">plot_fft</span>(with_this):
+
+ <span>#Asanka: trying to play with this</span>
+ os<span>.</span>system(<span>'clear'</span>)
+ <span style="font-weight:bold">print</span> <span>"------------------------------"</span>
+ <span style="font-weight:bold">print</span> <span>"length       ="</span>, <span>len</span>(with_this)
+ <span style="font-weight:bold">print</span> <span>"start point  ="</span>, with_this[<span style="font-weight:bold">0</span>][<span style="font-weight:bold">0</span>], <span>"dB"</span>
+ <span style="font-weight:bold">print</span> <span>"center point ="</span>, with_this[<span>len</span>(with_this)<span>/</span><span style="font-weight:bold">2</span>][<span style="font-weight:bold">0</span>], <span>"dB"</span>
+ <span style="font-weight:bold">print</span> <span>"end point    ="</span>, with_this[<span>len</span>(with_this)<span>-</span><span style="font-weight:bold">1</span>][<span style="font-weight:bold">0</span>], <span>"dB"</span>
+ <span style="font-weight:bold">print</span> <span>"------------------------------"</span>
+
+ plot<span>.</span>clf()
+ <span># it seems logpwrfft exchanges the first and second part of the FFT output, we correct it:</span>
+ plot<span>.</span>plot(with_this[<span>len</span>(with_this)<span>/</span><span style="font-weight:bold">2</span>:]<span>+</span>with_this[:<span>len</span>(with_this)<span>/</span><span style="font-weight:bold">2</span>]) 
+ plot<span>.</span>draw()
+
+<span style="font-weight:bold">def</span> <span style="font-weight:bold">plot_power</span>(data_array):
+
+ os<span>.</span>system(<span>'clear'</span>)
+ <span style="font-weight:bold">print</span> <span>'</span><span style="font-weight:bold">\n\n</span><span>'</span>
+ <span style="font-weight:bold">print</span> <span>"signal strengh at the center:"</span>, data_array[<span>len</span>(data_array)<span>/</span><span style="font-weight:bold">2</span>][<span style="font-weight:bold">0</span>],<span>"dB"</span>
+ 
+ a1<span>.</span>appendleft(data_array[<span>len</span>(data_array)<span>/</span><span style="font-weight:bold">2</span>][<span style="font-weight:bold">0</span>])
+ datatoplot <span>=</span> a1<span>.</span>pop()
+ line<span>.</span>set_ydata(a1)
+ plot<span>.</span>draw()
+ plot<span>.</span>pause(<span style="font-weight:bold">0.00001</span>)
+
+
+plot<span>.</span>ion()
+tb<span>=</span>top_block<span>.</span>top_block()
+tb<span>.</span>start()
+
+<span>#Asanka: experiment</span>
+a1 <span>=</span> deque([<span style="font-weight:bold">0</span>]<span>*</span><span style="font-weight:bold">100</span>)
+ax <span>=</span> plot<span>.</span>axes(xlim<span>=</span>(<span style="font-weight:bold">0</span>, <span style="font-weight:bold">100</span>), ylim<span>=</span>(<span>-</span><span style="font-weight:bold">100</span>, <span style="font-weight:bold">0</span>))
+ax<span>.</span>grid(<span>True</span>)
+line, <span>=</span> plot<span>.</span>plot(a1)
+plot<span>.</span>ylim([<span>-</span><span style="font-weight:bold">150</span>,<span style="font-weight:bold">0</span>])
+plot<span>.</span>show()
+
+<span style="font-weight:bold">while</span> <span>True</span>:
+ fft<span>=</span>tb<span>.</span>msgq_out<span>.</span>delete_head()<span>.</span>to_string() <span># this indeed blocks</span>
+ floats<span>=</span>[] 
+ <span style="font-weight:bold">for</span> i <span style="font-weight:bold">in</span> <span>range</span>(<span style="font-weight:bold">0</span>,<span>len</span>(fft),<span style="font-weight:bold">4</span>):
+  floats<span>.</span>append(struct<span>.</span>unpack_from(<span>'f'</span>,fft[i:i<span>+</span><span style="font-weight:bold">4</span>]))
+ <span style="font-weight:bold">print</span> <span>"got"</span>,<span>len</span>(floats), <span>"floats; FFT size is"</span>, tb<span>.</span>fft_size
+ i<span>=</span><span style="font-weight:bold">0</span>
+ <span style="font-weight:bold">while</span> i<span>&lt;</span><span>len</span>(floats): <span># gnuradio might sometimes send multiple vectors at once</span>
+  pack<span>=</span>floats[i:i<span>+</span>tb<span>.</span>fft_size<span>-</span><span style="font-weight:bold">1</span>]
+  <span>#plot_fft(pack)</span>
+  plot_power(pack)
+  i<span>+=</span>tb<span>.</span>fft_size
+  
+</pre>
+</td></tr>
+</tbody></table>
+</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+This python script and the gnuradio-companion generated python script should be there in the same directory. Finally we need one more python script before we can try running this code. It can be obtained from <a href="https://gist.github.com/asanka-code/9313b585189ec1ec7a73" target="_blank" rel="noopener noreferrer">here</a> and saved into the same directory. It's written by Andras Retzler and I got the code from an example he provided in github.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Now I think we are good to go. Connect HackRF device into a USB port of the computer and run our python script with root privileges.<br>
+<br>
+<span>sudo python fft_plotter.py</span><br>
+<br>
+Depending on the function we call within our script (we cannot call both at the same time), we will be able to see two different plots as follows.<br>
+<br>
+<div class="separator" style="text-align:center">
+<a href="../../assets/images/6c015abb74f5dc5fc77d4600.png" style="margin-left:1em"><img src="../../assets/images/6c015abb74f5dc5fc77d4600.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="400" height="373" border="0"></a></div>
+<br>
+<br></div>
+<div style="text-align:justify">
+<div class="separator" style="text-align:center">
+<a href="../../assets/images/5ba2448d7a94bda8389e7cbf.png" style="margin-left:1em"><img src="../../assets/images/5ba2448d7a94bda8389e7cbf.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="400" height="331" border="0"></a></div>
+<br>
+That's it for the moment!</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+References:</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+[1] <a href="https://github.com/simonyiszk/gr_messagesink_tutorial">https://github.com/simonyiszk/gr_messagesink_tutorial</a></div>
+<div style="text-align:justify">
+[2] <a href="http://ha5kfu.sch.bme.hu/node/123">http://ha5kfu.sch.bme.hu/node/123</a></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<br></div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="../09/jamming-wifi-channels-with-hackrf.html">Newer post</a><a href="../07/low-frequencies-and-solder-fumes.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2017/04/inspecting-file-metadata-using-exiftool.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Inspecting File Metadata using exiftool | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2017">2017</a></p><article><h1>Inspecting File Metadata using exiftool</h1><p class="date"><time datetime="2017-04-22">22 April 2017</time> · <a href="https://recolog.blogspot.com/2017/04/inspecting-file-metadata-using-exiftool.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<div class="separator" style="text-align:center">
+<a href="../../assets/images/c058296873de4182021ca838.png"><img src="../../assets/images/c058296873de4182021ca838.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="400" height="245" border="0"></a></div>
+<div style="text-align:justify">
+Inspecting metadata of a file is a way to reveal so many interesting things about it. Specially, image files which are taken as pictures from cameras contains wonderful amount of information. There's a nice tool called <b>exiftool</b> which we can use for this purpose. I'll briefly write about how we can install it and use to inspect some files.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+(1) In order to install exiftool, you can either use the package repositories or just download the source code of exiftool and build locally.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+#To install using package repositories, issue to following command in the terminal.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b><span>sudo apt-get update </span></b></div>
+<div style="text-align:justify">
+<b><span>sudo apt-get install libimage-exiftool-perl </span></b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+#If you want to build exiftool from the source code, first you should download the code from the following place.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<a href="http://www.sno.phy.queensu.ca/~phil/exiftool/"><b><span>http://www.sno.phy.queensu.ca/~phil/exiftool/</span></b></a> </div>
+<br>
+#Extract the downloaded compressed file and move into it.<br>
+<br>
+<div style="text-align:justify">
+<b><span>tar xvzf Image-ExifTool-10.49.tar.gz Image-ExifTool-10.49/ </span></b></div>
+<div style="text-align:justify">
+<b><span>cd Image-ExifTool-10.49/</span></b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+#Compile and install the tool using the following commands.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b><span>perl Makefile.PL</span></b></div>
+<div style="text-align:justify">
+<b><span>make test</span></b></div>
+<div style="text-align:justify">
+<b><span>sudo make install</span></b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+(2) It's time to inspect a file. Let's take a picture from a camera and then inspect it as follows.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b><span>exiftool file-name.jpg</span></b><br>
+<br>
+The screen shot shown above illustrates the output of the exiftool ran against an image file. </div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b>References:</b><br>
+<br>
+[1] <a href="http://www.sno.phy.queensu.ca/~phil/exiftool/install.html#Unix">http://www.sno.phy.queensu.ca/~phil/exiftool/install.html#Unix</a></div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="taking-linux-ram-image.html">Newer post</a><a href="../01/using-pdftk-to-process-pdf-documents.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src https: http: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2017/04/openssl-on-linux-terminal-for.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>OpenSSL on Linux Terminal for Cryptography | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2017">2017</a></p><article><h1>OpenSSL on Linux Terminal for Cryptography</h1><p class="date"><time datetime="2017-04-29">29 April 2017</time> · <a href="https://recolog.blogspot.com/2017/04/openssl-on-linux-terminal-for.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<div style="text-align:justify">
+OpenSSL is the most important library we will be using if we are to use some cryptographic functions on a Linux computer. There are hundreds of variations of cryptographic algorithms and related functions are available on Linux terminal with OpenSSL. In this post, I would like to note down few useful things we can do with OpenSSL library on Linux.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<u><b>Base64 Encoding:</b></u></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+When dealing with various files and data types, sometimes it is useful to convert everything into text format. Base64 is an encoding technique which we can use to convert different data into text format and then decode from text format to the original format. Let's see how we can do it.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+First of all, let's select an image file in jpg format. We are going to encode this image file in base64 format as follows.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b><span>cat old-house.jpg | openssl enc -base64 &gt;&gt; encoded-image.jpg</span></b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Now, it you try to open the encoded image file, you will see that you cannot open in as a usual image file. However, the nice thing is, you can open the encoded image file using a text editor because the content is printable characters now. Let's decode the encoded image file back to the original format.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b><span>cat encoded-image.jpg | openssl enc -base64 -d &gt;&gt; decoded-image.jpg</span></b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<u><b>Data Encryption Standard (DES):</b></u></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+DES is a little bit older data encryption algorithm which we don't have to use nowadays. Anyway, with OpenSSL library, we can use DES as follows to encrypt data.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b><span>openssl enc -des -a -in plantext.txt -out ciphertext.des</span></b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Once encrypted, we can use the following command to decrypt the data back to the plain text.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<span><b>openssl enc -des -d -a -in ciphertext.des -out plaintext.tex</b></span></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<u><b>Advanced Encryption Standard (AES):</b></u></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+AES is a better and stronger encryption algorithm compared to DES. We can encrypt a file using AES and then decrypt the file back to the plain text using the following two commands.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b><span>openssl aes-256-cbc -in plaintext.txt -out ciphertext.aes</span></b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b><span>openssl aes-256-cbc -d -in ciphertext.aes -out plaintext.txt</span></b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<u><b>Rivest, Shamir, Adleman (RSA):</b></u></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+When we are browsing web on our computer or mobile phone through a secure channel, the encryption algorithm which helps us most importantly is RSA. It is an asymmetric key encryption algorithm where we have two keys called as Public key and Private key. Private key is what we always keep to ourselves while the Public key can be distributed among everybody.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+First of all, we need to generate a key pair in order to use RSA. Let's generate the private key and public key using the following two commands.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<span><b>openssl genrsa -out private_key.pem 1024</b></span></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b><span>openssl rsa -in private_key.pem -out public_key.pem -outform PEM -pubout</span></b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+If you check the local directory where you were when running the above commands, now you should be able to see that two new files are created as private_key.pem and public_key.pem which are our keys. Now, we can encrypt data using RSA. Let's say we are going to encrypt a text file so that only a friend can see it. Then, we have to use the friend's public key during the encryption as follows.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b><span>openssl rsautl -encrypt -inkey public_key.pem -pubin -in plaintext.txt -out ciphertext.txt</span></b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Now, when your friend decrypt the cipher text, he or she should use his/her private key as follows.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<span><b>openssl rsautl -decrypt -inkey private_key.pem -in ciphertext.txt -out plaintext.txt</b></span></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<u><b>Digital Signature of a Message:</b></u></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+When sending an encrypted message to someone, sometimes we need to prove that we are the person who sent the message. Just because we use RSA encryption as above, we cannot prove that we sent it. In order to prove the senders identity, we can use digital signatures. A digital signature is nothing other than just a <i>Hash</i> value of the original message encrypted using the private key of the sender. Since the private key of someone is always with that perform, a digital signature can be produced only by the owner of the sender's private key. We can digitally sign as follows using the RSA private key.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<span><b>openssl dgst -sha256 -sign private_key.pem -out signature.txt plaintext.txt</b></span></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Now, at the recipients side, he or she can verify the senders signature by decrypting the signature file using the senders public key (which is available) and then recalculate the <i>Hash</i> value of the original message. Following command illustrates that functionality.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b><span>openssl dgst -sha256 -verify public_key.pem -signature signature.txt plaintext.txt</span></b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+There are so many things we can do with the OpenSSL library. It is up to you to explore it further.</div>
+<div style="text-align:justify">
+<br></div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="../07/writing-in-sinhala-using-latex-follow.html">Newer post</a><a href="using-autopsy-tool-for-forensic-disk.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

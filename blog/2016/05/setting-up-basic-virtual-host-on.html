@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2016/05/setting-up-basic-virtual-host-on.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Setting up a basic virtual host on Apache2 server | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2016">2016</a></p><article><h1>Setting up a basic virtual host on Apache2 server</h1><p class="date"><time datetime="2016-05-29">29 May 2016</time> · <a href="https://recolog.blogspot.com/2016/05/setting-up-basic-virtual-host-on.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<div style="text-align:justify">
+<div class="separator" style="text-align:center">
+<a href="../../assets/images/10b00ba8ec2be13e76342ce3.png"><img src="../../assets/images/10b00ba8ec2be13e76342ce3.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="400" height="220" border="0"></a></div>
+After installing Apache server on a virtual machine on VMWare for my experimental setup as explained in <a href="preparing-to-install-apache2-server-on.html" target="_blank" rel="noopener noreferrer">this previous post</a>, my next move was to do the basic configurations of the HTTP server. After installation, most of the necessary configuration files of Apache is located in <b>/etc/apache2</b> directory. The main apache configuration file is <b>apache2.conf</b> which is located in that directory. Let's open it and see.<br>
+<br>
+<b><span>cd /etc/apache2<br>vim apache2.conf</span></b><br>
+<br>
+Going through this file contents will clearly show that there are references to various other configuration files from here. Few parameters are worth mentioning here. The <i>Timeout</i> parameter contains a value in seconds which is the maximum time the server can take to respond to a client request.<br>
+<br>
+The <i>KeepAlive</i> parameter is used to decide whether we are going to support persistent connections. When a client requests an HTML page from the server, the client may have to send subsequent requests if the HTML page has references to various other files such as images. If the connection with the server is not persistent the client has to cleat a TCP connection for every subsequent request to the server. Using the <i>KeepAlive</i> parameter, we can ask the server to maintain persistent connections so that the same TCP connection will be maintained throughout the subsequent HTTP requests from that particular client to the server. This will improve the performance of the server significantly but it will use more server resources.<br>
+<br>
+Apache server runs under a dedicated <i>username</i> and a <i>group</i> to isolate it from other things. <b>apache2.conf</b> file has entries to these user and group names which are actually defined in a separate file. Let's go ahead and look at some other directories and files associated with the server configurations.<br>
+<br>
+<b><span>vim envvars</span></b><br>
+<br>
+This file contains some necessary environmental variables which will be set when we restart the apache server. One important parameter mentioned here is the exact user and group name the apache should running under. By default when we install apache server, a user name called <b>www-data</b> and a group with the same name is created. We can see this user by looking at the <b>passwd</b> file.<br>
+<br>
+<b><span>cat /etc/passwd</span></b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<u><b>Setting up a virtual host:</b></u></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+(1) Setup the directory to hold the html files first with necessary permissions.<br>
+<br>
+<b><span>sudo mkdir -p /var/www/smallco.com/public_html<br> </span></b></div>
+<div style="text-align:justify">
+<b><span>sudo chown -R $USER:$USER /var/www/smallco.com/public_html/<br> </span></b></div>
+<div style="text-align:justify">
+<b><span>sudo chmod -R 755 /var/www/</span></b><br>
+<br>
+(2) Let's create a simple html page for our sample website inside this created directory.<br>
+<br>
+<b><span>vim /var/www/smallco.com/public_html/index.html</span></b><br>
+<br>
+(3) Time to create the apache configuration file for this new virtual host. We will copy the default file contents and edit where necessary.<br>
+<br>
+<span><b>sudo cp /etc/apache2/sites-available/000-default.conf /etc/apache2/sites-available/smallco.com.conf</b></span><br>
+<br>
+<b><span>sudo vim /etc/apache2/sites-available/smallco.com.conf</span></b><br>
+<br>
+The contents I added to this file looks like the following.<br>
+<span><b><br>&lt;VirtualHost *:80&gt;<br>    ServerAdmin admin@smallco.com<br>    ServerName smallco.com<br>    ServerAlias www.smallco.com<br>    DocumentRoot /var/www/smallco.com/public_html<br>    ErrorLog ${APACHE_LOG_DIR}/error.log<br>    CustomLog ${APACHE_LOG_DIR}/access.log combined<br>&lt;/VirtualHost&gt;</b></span><br>
+<br>
+<br>
+(4) Enable this virtual host using the following command.<br>
+<br>
+<b><span>sudo a2ensite smallco.com.conf</span></b><br>
+<br>
+(5) To view this new virtual host from our web browser we have to edit the hosts file since we don't own the domain name we have used and therefore we need to by-pass the DNS lookups going from the web browser to DNS services outside. (note that we can access this website using the host name only within this computer. To access from the outside world, we need to buy the domain name and DNS service mapping.)<br>
+<br>
+<b><span>sudo vim /etc/hosts</span></b><br>
+<br>
+Inside this file, add an entry like this.<br>
+<br>
+<b><span>127.0.1.10  smallco.com</span></b><br>
+<br>
+(6) Now we can see the web page from our web browser. First of all, restart the apache server and then access the page fro the web browser.<br>
+<br>
+<span><b>sudo service apache2 restart</b></span><br>
+<b><span><br>w3m smallco.com</span></b></div>
+<div style="text-align:justify">
+</div>
+<div style="text-align:justify">
+</div>
+<div style="text-align:justify">
+<br>
+That's all folks!<b>  </b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b>References:</b><br>
+<br>
+[1] <a href="https://www.digitalocean.com/community/tutorials/how-to-set-up-apache-virtual-hosts-on-ubuntu-14-04-lts">https://www.digitalocean.com/community/tutorials/how-to-set-up-apache-virtual-hosts-on-ubuntu-14-04-lts</a></div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="custom-error-responses-and-log-files-in.html">Newer post</a><a href="preparing-to-install-apache2-server-on.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

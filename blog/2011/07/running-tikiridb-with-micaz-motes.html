@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2011/07/running-tikiridb-with-micaz-motes.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Running TikiriDB with MicaZ motes | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2011">2011</a></p><article><h1>Running TikiriDB with MicaZ motes</h1><p class="date"><time datetime="2011-07-09">9 July 2011</time> · <a href="https://recolog.blogspot.com/2011/07/running-tikiridb-with-micaz-motes.html">Original on Blogspot</a></p><div class="entry"><div>Since I had been using just MSB430 motes to run and test TikiriDB, I thought I should try out the MicaZ motes in our lab. So, after doing a trial and error session I managed to setup the MicaZ motes with its programmer board and compile TikiriDB to that platform. Here I write down what I did with MicaZs.<br>
+<br>
+First I have to setup the MicaZ motes with the MIB510CA programmer board. The images below shows the Both instruments.<br>
+<br>
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:left"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/090acf16e20d50be95dfd814.jpg"><img src="../../assets/images/090acf16e20d50be95dfd814.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">MicaZ mote</td><td class="tr-caption" style="text-align:center"><br>
+</td></tr>
+</tbody></table><br>
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:center"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/6eaecd8dfc279afad4616c48.jpg"><img src="../../assets/images/6eaecd8dfc279afad4616c48.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="320" height="228" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">MIB510 programmer board</td><td class="tr-caption" style="text-align:center"><br>
+</td></tr>
+</tbody></table><br>
+<br>
+<br>
+<u><b>Preparing the compilation environment</b></u><br>
+<br>
+To be able to compile TikiriDB application with the Contiki OS to the MicaZ motes platform, I have to prepare the development environment for it. I did this in a Ubuntu PC. We need the compiler tool chain for <a href="http://avr-eclipse.sourceforge.net/wiki/index.php/The_AVR_GCC_Toolchain#Debian_and_Ubuntu">AVR microcontrollers</a>.  For that install these packages from a terminal.<br>
+<div><i><br>
+</i></div><pre><i><span>sudo apt-get install gcc-avr binutils-avr gdb-avr avr-libc avrdude </span></i></pre><br>
+Then we need a tool called uisp which helps to upload the compiled code to the MicaZ mote. I did some thing wrong here. First I apt-get installed the uisp package. But when I tried to compile Contiki, it terminated with an error saying,<br>
+"Direct Parallel Access not defined". So, I searched the web for this error and finally found this helpful <a href="http://folk.uio.no/azadeha/">page</a>. <br>
+    <br>
+        Somewhere in that page has mentioned that the official version of uisp tool which I installed doesn't work with MIB510 programmer boards. The modified version for TinyOS should be used according to it. So, I apt-get removed the installed uisp package and downloaded the TinyOS version of it from <a href="http://azadeha.at.ifi.uio.no/uisp.tar.gz">here</a>. To install it, issue the commands showed below.<br>
+<pre style="text-align:left"><span><span lang="en-US"># tar -xvzf uisp.tar.gz
+# cd uisp
+# ./bootstrap
+# ./configure
+# make
+# sudo make install</span></span></pre>Now, the development environment is ready. <br>
+<br>
+<u><b>Setting up the hardware</b></u><br>
+<br>
+<div class="separator" style="text-align:center"><a href="http://www.youtube.com/v/CoJgQfRkqa4&amp;fs=1&amp;source=uds" rel="noopener noreferrer">Open original embedded media</a></div>I found this video useful to understand how to setup the hardware platform for programming a MicaZ mote. Follow the steps written below.<br>
+<br>
+1. Put the <span><span><span lang="en-US">mib510</span></span></span> programmer board's power switch in off position.<br>
+<br>
+2. Plug power to the <span><span><span lang="en-US">mib510</span></span></span> programmer board. The a green LED lights now.<br>
+Keep the power button off position. <br>
+<br>
+3. Put a MicaZ mote switched off and plug it onto the mib510 programmer board. <br>
+<br>
+4. Connect the mib510 programmer board to the PC with the provided serial to USB cable.<br>
+Now hardware is ready for our task.<br>
+<br>
+<u><b>Compiling and writing tikiriDB to MicaZ</b></u><br>
+<br>
+Now I hope you have the source codes of both TikiriDB and Contiki OS. This <a href="../03/tikiridb-compiling-running-and.html">article</a> which I have written some time back may be helpful to understand something about TikiriDB. Follow these steps for compilation.<br>
+<br>
+1. From a terminal goto test app directory of tikiridb source code and issue the command,<br>
+<i> make TARGET=micaz test-app.upload PORT=/dev/ttyUSB0</i><br>
+<br>
+If every things fine, the mote in the programmer board will get programmed with the compiled code of Contiki with the TikiriDB application.<br>
+<br>
+2.  From above way, burn 2 or more motes with tikiridb. Then keep one mote  on the mib510 programmer board. Switch that mote and all the other motes  on.<br>
+But the mib510 programmer board must remain switched off. <br>
+<br>
+2. From another termianl goto serial forwarder directory and issue command,<br>
+<i>./sf -s /dev/ttyUSB1 -b 115200 -p 10000</i><br>
+<br>
+3. From another terminal goto tikirisql directory and issue command,<br>
+<i>./tikirisql -H localhost -P 10000</i><br>
+<br>
+Now TikiriDB is running. You can put queries in the terminal prompt of the third instruction above and get data.</div></div></article><nav class="pager" aria-label="Post navigation"><a href="contiki-operating-system.html">Newer post</a><a href="sending-e-mails-with-php.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

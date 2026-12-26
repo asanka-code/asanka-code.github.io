@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src https: http: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2014/06/transferring-images-through-websockets.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Transferring images through WebSockets as text with Base64 | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2014">2014</a></p><article><h1>Transferring images through WebSockets as text with Base64</h1><p class="date"><time datetime="2014-06-27">27 June 2014</time> · <a href="https://recolog.blogspot.com/2014/06/transferring-images-through-websockets.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<div style="text-align:justify">
+While communicating through WebSockets, there are various kinds of data we might transfer between servers and clients. These data can be mainly classified into two categories as text data and binary data. When we are sending some strings of messages which can be printed in textual format as it is, they are text data. We have to deal with binary data when we have things such as files, multimedia, etc to be transferred between WebSocket clients and servers. The focus of this blog post is to share some information which I explored recently. Its about transferring some binary data through WebSockets however not as binary data but instead as textual data. How exactly we do such a thing. This is where Base64 encoding/decoding fits in.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Base64 is a way to encode binary data as ASCII text strings so that we can transfer them through channels which are specifically designed to transfer texts. For example, a WebSocket client can take an image file, encode it in Base64 and transfer it as a text stream through a WebSocket to a server. The server can decode the text stream and regenerate the binary patterns that resembles the image file at server side. That is the scenario which I will show with example codes in this article. I will leave the further readings about Base64 up to interested parties. There are lot of on-line articles to read about it and a good place to understand it simply is this <a href="http://en.wikipedia.org/wiki/Base64" target="_blank" rel="noopener noreferrer">Wikipedia</a> article.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Now it's time to try some example codes. This example assumes that you have installed and tried <a href="http://autobahn.ws/" target="_blank" rel="noopener noreferrer">Autobahn</a> WebSocket library in your Linux box already. If not, checkout <a href="playing-with-websockets.html" target="_blank" rel="noopener noreferrer">this</a> article which I wrote a couple of weeks back. Once you have settled everything with Autobahn installation and tried the echo client / server example, we are ready to begin this exploration. We need three things to try a file transferring scenario between a server and a client through a WebSocket. Those are, a client program, a server program and a file to be transferred. We will write the server and client programs in Python language using the Autobahn Python library. The source codes shown below can also be downloaded from <a href="https://github.com/asanka-code/websocket-base64-data-transfer" target="_blank" rel="noopener noreferrer">GitHub</a>.</div>
+<div style="text-align:justify">
+<br>
+<b><u>Client program code ( client.py )</u></b><br>
+<br>
+<div>
+<table><tbody>
+<tr><td><pre> 1
+ 2
+ 3
+ 4
+ 5
+ 6
+ 7
+ 8
+ 9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54</pre>
+</td><td><pre><span style="font-weight:bold">from</span> <span style="font-weight:bold">autobahn.twisted.websocket</span> <span style="font-weight:bold">import</span> WebSocketClientProtocol, \
+                                       WebSocketClientFactory
+
+<span># import the base64 module</span>
+<span style="font-weight:bold">import</span> <span style="font-weight:bold">base64</span>
+
+<span style="font-weight:bold">class</span> <span style="font-weight:bold">MyClientProtocol</span>(WebSocketClientProtocol):
+
+   <span style="font-weight:bold">def</span> <span style="font-weight:bold">onConnect</span>(<span>self</span>, response):
+      <span style="font-weight:bold">print</span>(<span>"Server connected: {0}"</span><span>.</span>format(response<span>.</span>peer))
+
+   <span style="font-weight:bold">def</span> <span style="font-weight:bold">onOpen</span>(<span>self</span>):
+      <span style="font-weight:bold">print</span>(<span>"WebSocket connection open."</span>)
+
+      <span style="font-weight:bold">def</span> <span style="font-weight:bold">hello</span>():
+
+         <span># opening the image file and encoding in base64</span>
+         <span style="font-weight:bold">with</span> <span>open</span>(<span>"image.jpg"</span>, <span>"rb"</span>) <span style="font-weight:bold">as</span> image_file:
+            encoded_string <span>=</span> base64<span>.</span>b64encode(image_file<span>.</span>read())
+
+         <span># printing the size of the encoded image which is sent</span>
+         <span style="font-weight:bold">print</span>(<span>"Encoded size of the sent image: {0} bytes"</span><span>.</span>format(<span>len</span>(encoded_string)))
+
+         <span># sending the encoded image</span>
+         <span>self</span><span>.</span>sendMessage(encoded_string<span>.</span>encode(<span>'utf8'</span>))
+
+      hello()
+
+   <span style="font-weight:bold">def</span> <span style="font-weight:bold">onMessage</span>(<span>self</span>, payload, isBinary):
+      <span style="font-weight:bold">if</span> isBinary:
+         <span style="font-weight:bold">print</span>(<span>"Binary message received: {0} bytes"</span><span>.</span>format(<span>len</span>(payload)))
+      <span style="font-weight:bold">else</span>:
+         <span># printing the size of the encoded image which is received</span>
+         <span style="font-weight:bold">print</span>(<span>"Encoded size of the received image: {0} bytes"</span><span>.</span>format(<span>len</span>(payload)))
+
+   <span style="font-weight:bold">def</span> <span style="font-weight:bold">onClose</span>(<span>self</span>, wasClean, code, reason):
+      <span style="font-weight:bold">print</span>(<span>"WebSocket connection closed: {0}"</span><span>.</span>format(reason))
+
+
+
+<span style="font-weight:bold">if</span> __name__ <span>==</span> <span>'__main__'</span>:
+
+   <span style="font-weight:bold">import</span> <span style="font-weight:bold">sys</span>
+
+   <span style="font-weight:bold">from</span> <span style="font-weight:bold">twisted.python</span> <span style="font-weight:bold">import</span> log
+   <span style="font-weight:bold">from</span> <span style="font-weight:bold">twisted.internet</span> <span style="font-weight:bold">import</span> reactor
+
+   log<span>.</span>startLogging(sys<span>.</span>stdout)
+
+   factory <span>=</span> WebSocketClientFactory(<span>"ws://localhost:9000"</span>, debug <span>=</span> <span>False</span>)
+   factory<span>.</span>protocol <span>=</span> MyClientProtocol
+
+   reactor<span>.</span>connectTCP(<span>"127.0.0.1"</span>, <span style="font-weight:bold">9000</span>, factory)
+   reactor<span>.</span>run()
+</pre>
+</td></tr>
+</tbody></table>
+</div>
+<br>
+<br>
+<u><b>Server program code ( server.py )</b></u><br>
+<br>
+<div>
+<table><tbody>
+<tr><td><pre> 1
+ 2
+ 3
+ 4
+ 5
+ 6
+ 7
+ 8
+ 9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46</pre>
+</td><td><pre><span style="font-weight:bold">from</span> <span style="font-weight:bold">autobahn.twisted.websocket</span> <span style="font-weight:bold">import</span> WebSocketServerProtocol, \
+                                       WebSocketServerFactory
+
+<span># import the base64 module</span>
+<span style="font-weight:bold">import</span> <span style="font-weight:bold">base64</span>
+
+<span style="font-weight:bold">class</span> <span style="font-weight:bold">MyServerProtocol</span>(WebSocketServerProtocol):
+
+   <span style="font-weight:bold">def</span> <span style="font-weight:bold">onConnect</span>(<span>self</span>, request):
+      <span style="font-weight:bold">print</span>(<span>"Client connecting: {0}"</span><span>.</span>format(request<span>.</span>peer))
+
+   <span style="font-weight:bold">def</span> <span style="font-weight:bold">onOpen</span>(<span>self</span>):
+      <span style="font-weight:bold">print</span>(<span>"WebSocket connection open."</span>)
+
+   <span style="font-weight:bold">def</span> <span style="font-weight:bold">onMessage</span>(<span>self</span>, payload, isBinary):
+      <span style="font-weight:bold">if</span> isBinary:
+         <span style="font-weight:bold">print</span>(<span>"Binary message received: {0} bytes"</span><span>.</span>format(<span>len</span>(payload)))
+      <span style="font-weight:bold">else</span>:
+         <span style="font-weight:bold">print</span>(<span>"Text message received, saving to a file"</span>)         
+
+         <span># decode the image and save locally</span>
+         <span style="font-weight:bold">with</span> <span>open</span>(<span>"image_received.jpg"</span>, <span>"wb"</span>) <span style="font-weight:bold">as</span> image_file:
+            image_file<span>.</span>write(base64<span>.</span>b64decode(payload))
+
+      <span># echo back message verbatim</span>
+      <span>self</span><span>.</span>sendMessage(payload, isBinary)
+
+   <span style="font-weight:bold">def</span> <span style="font-weight:bold">onClose</span>(<span>self</span>, wasClean, code, reason):
+      <span style="font-weight:bold">print</span>(<span>"WebSocket connection closed: {0}"</span><span>.</span>format(reason))
+
+
+
+<span style="font-weight:bold">if</span> __name__ <span>==</span> <span>'__main__'</span>:
+
+   <span style="font-weight:bold">import</span> <span style="font-weight:bold">sys</span>
+
+   <span style="font-weight:bold">from</span> <span style="font-weight:bold">twisted.python</span> <span style="font-weight:bold">import</span> log
+   <span style="font-weight:bold">from</span> <span style="font-weight:bold">twisted.internet</span> <span style="font-weight:bold">import</span> reactor
+
+   log<span>.</span>startLogging(sys<span>.</span>stdout)
+
+   factory <span>=</span> WebSocketServerFactory(<span>"ws://localhost:9000"</span>, debug <span>=</span> <span>False</span>)
+   factory<span>.</span>protocol <span>=</span> MyServerProtocol
+
+   reactor<span>.</span>listenTCP(<span style="font-weight:bold">9000</span>, factory)
+   reactor<span>.</span>run()
+</pre>
+</td></tr>
+</tbody></table>
+</div>
+<br>
+As you can see from the client program code, we need to have the <i><b>image.jpg</b></i> file which is supposed to be transferred from the client, in the same directory as <i><b>client.py</b></i> file. Let's run the programs and see how they work. Open two terminals and run the server and client programs in those two separate terminals. Server will create a new image file named as <b><i>image_received.jpg</i></b> based on the data stream it received through the WebSocket.<br>
+<br>
+<b><span>python server.py</span></b><br>
+<b><span><br></span></b>
+<b><span>python client.py</span></b><br>
+<br>
+This simple example demonstrate how we can transmit binary data such as image files through WebSockets as textual data. Even though we are allowed to transmit binary data through WebSockets as it is, there can be practical scenarios where we have to restrict the communication to text only. In such situations, Base64 can play a great role to assist us on encoding and decoding binary data with textual data.<br>
+<br>
+<div style="text-align:center">
+<i>~***********~</i></div>
+</div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="../07/shoot-flurry.html">Newer post</a><a href="my-contact-with-carl-sagan.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

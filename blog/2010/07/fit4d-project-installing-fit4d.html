@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src https: http: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2010/07/fit4d-project-installing-fit4d.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Installing Forensic Investigation Toolkit (FIT4D) | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2010">2010</a></p><article><h1>Installing Forensic Investigation Toolkit (FIT4D)</h1><p class="date"><time datetime="2010-07-26">26 July 2010</time> · <a href="https://recolog.blogspot.com/2010/07/fit4d-project-installing-fit4d.html">Original on Blogspot</a></p><div class="entry"><div>To install FIT4D forensic investigation toolkit in Linux we need some extra tools which are necessary for the proper operation of FIT4D. Therefore first you have to install the following tools,<br>
+<br>
+<span style="font-style:italic">sudo apt-get install sleuthkit<br>
+sudo apt-get install ddrescue<br>
+sudo apt-get install foremost<br>
+</span><br>
+<br>
+Then if you haven't installed apache2 server with php5 and the mysql database server, you have to install them also. To do them give the command,<br>
+<br>
+<span style="font-style:italic">sudo apt-get install apache2 php5-mysql libapache2-mod-php5 mysql-server</span><br>
+<br>
+When the installation proceeds it asks to set a password for the mysql root user. I set the password as "root" because in the FIT4D installation it asks for the root users password of the mysql database.   <br>
+After setting this environment which is necessary to install FIT4D I have to check in the php.ini file whether,<br>
+<br>
+<span style="font-style:italic">register_globals="off"</span><br>
+<br>
+is set to "off" as above. Then I copied the FIT4D source folder to the www directory of the apache2 server. In that source directory goto ~/www/FIT4D/config folder. If there is a install.lock file, delete it. Then start your apache2 server and mysql database server by issuing the commands,<br>
+<br>
+<span style="font-style:italic">sudo service mysql start<br>
+sudo service apache2 start</span> <br>
+<br>
+Now open your web browser(tested for firefox) and goto <span style="font-style:italic">http://localhost/fit4d/</span>. <br>
+<br>
+Fill the information asked in the form, and click the button "configure". Now you can login to the system and go around. <br>
+However according to the source codes of FIT4D I've got, the database (named as "ptk") which is created by the installation process is not complete enough. Therefore I had to run an extra SQL script which is given to me in addition to FIT4D source. There's another thing to do. The tools we've install at the beginning are going to be used by the FIT4D system. Therefore the FIT4D system should be given permission to run those tools. To do it, I added an entry to the sudoers file in <span style="font-style:italic">/etc/</span> directory. To change the sudoers file you should use the command,<br>
+<br>
+<span style="font-style:italic">sudo visudo</span> <br>
+<br>
+in terminal. When the file is opened, I entered the following text to the end of it.<br>
+<br>
+<span style="font-style:italic">www-data ALL=NOPASSWD: ALL</span><br>
+<br>
+ok, now according to the specification we've completed the installation.</div></div></article><nav class="pager" aria-label="Post navigation"><a href="../08/fit4d-project-adding-php-progress-bar.html">Newer post</a><a href="../06/prevent-apache2-from-starting-at-boot.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2016/07/ip-over-tcp.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>IP over TCP | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2016">2016</a></p><article><h1>IP over TCP</h1><p class="date"><time datetime="2016-07-07">7 July 2016</time> · <a href="https://recolog.blogspot.com/2016/07/ip-over-tcp.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<div style="text-align:justify">
+In a <a href="../06/tuntap-devices-on-linux.html" target="_blank" rel="noopener noreferrer">previous post</a>, I wrote about how to create virtual network interfaces on Linux by using TUN interface facility. We created a simple use program which opened the file descriptors of the TUN interface from the back-end so that any packet directed to the TUN interface will be read by the back-end program through the file descriptor. Similarly, we can write to the file descriptor from the back-end program so that any application listening to the TUN network interface will receive it.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+In this article, I'm demonstrating a simple setup based on TUN network interfaces which we can use to deliver our IP packets from one host to another inside a TCP socket connection. This is a simple but an interesting system to demonstrate that we can capture IP packets and then deliver them through any medium we want including TCP sockets. In this particular example, since we are using TCP sockets, we need two programs; a TCP server and a TCP client to run on the two hosts. As IP packets what we are actually sending are ICMP payloads so we should have named this post as <i>ICMP over TCP</i> to be more precise. Let's start the description.</div>
+<div style="text-align:justify">
+<br></div>
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:center"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/362ef050e3eb09b7296a2e6d.png"><img src="../../assets/images/362ef050e3eb09b7296a2e6d.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="400" height="190" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">High-level overview of the setup</td></tr>
+</tbody></table>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+1. First of all, obtain the required source files from the following git repository.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b><span>git clone https://github.com/asanka-code/tun-tcp-socket.git</span></b> </div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+2. In the first computer, run following commands to setup a TUN interface called asa0,</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b><span>sudo ip tuntap add dev asa0 mode tun<br>sudo ip addr add 10.0.1.1/24 dev asa0<br>sudo ip link set dev asa0 up<br>sudo ip addr show</span></b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+3. In the second computer, run following commands to setup a TUN interface called asa0,</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b><span>sudo ip tuntap add dev asa0 mode tun<br>sudo ip addr add 10.0.1.2/24 dev asa0<br>sudo ip link set dev asa0 up<br>sudo ip addr show</span></b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+4. Compile and run TUN controller program which is also a TCP server on host 2,</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b><span>gcc tun-server.c -o tun-server<br>./tun-server</span></b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+5. Compile and run TUN controller program which is also a TCP client on host 1,</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<span><b>gcc tun-client.c -o tun-client<br>./tun-client</b></span></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+6. Ping from host 1 to host 2 where our ping packets will be delivered through the TCP client and TCP server in the TCP socket connection (connection x),</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<span><b>ping -I 10.0.1.1 10.0.1.2</b></span></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+If everything is properly setup. We should be able to see the ping responses from the remote host.</div>
+<div style="text-align:justify">
+<br></div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="python-and-sqlite-beautiful-combination.html">Newer post</a><a href="../06/installing-oracle-express-11g-using.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

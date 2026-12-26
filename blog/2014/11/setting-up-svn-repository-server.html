@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src https: http: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2014/11/setting-up-svn-repository-server.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Setting Up an SVN Repository Server | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2014">2014</a></p><article><h1>Setting Up an SVN Repository Server</h1><p class="date"><time datetime="2014-11-20">20 November 2014</time> · <a href="https://recolog.blogspot.com/2014/11/setting-up-svn-repository-server.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<div style="text-align:justify">
+More than 4 years ago, I wrote a <a href="../../2010/04/php-tsql-project-how-to-use-svn-for.html" target="_blank" rel="noopener noreferrer">blog post</a> about setting up an SVN (subversion) client in an Ubuntu system because I had to use the version control  system maintained by the lab for research project works. After such a long time period, finally a week ago I had to install an SVN server in a newly settled server for the lab. Keeping  the tradition, I'm writing down the steps of this installation for the benefit of me in the future and also for the rest of the world.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+First of all, we should login to the sever where we need to configure SVN server using SSH. Then we can follow the command sequence given below.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+# installing svn application</div>
+<div style="text-align:justify">
+<b><span>apt-get install subversion</span></b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+# template for a project repository directory structure<br><span><b>mkdir /var/svn/<br>mkdir /var/svn/tmpproject<br>mkdir /var/svn/tmpproject/branches<br>mkdir /var/svn/tmpproject/tags<br>mkdir /var/svn/tmpproject/trunk</b></span></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+# creating a real project repository and copy the template content into it<br><b><span>svnadmin create /var/svn/myproject --fs-type fsfs<br>svn import /var/svn/tmpproject file:///var/svn/myproject -m "initial import"</span></b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+# add new users to the system to be a client of the repository<br><span><b>adduser asanka<br>adduser chamath</b></span><br><br># starting svnserve deamen. Not necessary if users access with SSH I think.<br><span><b>svnserve -d</b></span></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Now we are done at the server side. We should logout from the server and now check whether we can access the repository from the client side. There are various  ways of providing user access to an SVN repository but in my configuration, I'm only allowing the users who have a  user account in the server to access the repository. Follow the  given command sequence to access the SVN repository in the server.</div>
+<div style="text-align:justify">
+</div>
+<div style="text-align:justify">
+ </div>
+<div style="text-align:justify">
+</div>
+<div style="text-align:justify">
+</div>
+<div style="text-align:justify">
+</div>
+<div style="text-align:justify">
+</div>
+<div style="text-align:justify">
+</div>
+<div style="text-align:justify">
+</div>
+<div style="text-align:justify">
+<span><b>svn co svn+ssh://chamath@192.248.xxx.xxx/var/svn/temproject/<br>svn add some_file.txt<br>svn commit trunk/ --message "My initial messsage"</b></span></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+In this way, we can start using our newly initialized SVN repository server. I'm not sure whether  I missed any important step because I compiled these steps after trying various other ways. In case I have missed something, please be kind to point out :-)</div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="a-new-home-for-score-group.html">Newer post</a><a href="removing-shortcuts-from-gnome-classic.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

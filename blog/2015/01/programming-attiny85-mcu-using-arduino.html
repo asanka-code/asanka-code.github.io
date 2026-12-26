@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2015/01/programming-attiny85-mcu-using-arduino.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Programming ATtiny85 MCU using Arduino as ISP | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2015">2015</a></p><article><h1>Programming ATtiny85 MCU using Arduino as ISP</h1><p class="date"><time datetime="2015-01-15">15 January 2015</time> · <a href="https://recolog.blogspot.com/2015/01/programming-attiny85-mcu-using-arduino.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<div class="separator" style="text-align:center">
+<a href="../../assets/images/6552623a6f7e6d751871e8be.jpg"><img src="../../assets/images/6552623a6f7e6d751871e8be.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="320" height="240" border="0"></a></div>
+<div style="text-align:justify">
+I was in need of learning how to program ATtiny microcontrollers and more specifically <b>ATtiny85</b> for a project work using <b>Arduino IDE</b>. There are different programmer boards available to program ATtiny85 chips in the market. Among those different methods, one nice way of doing it is using an Arduino board as an ISP (in-system programming) device. After doing some searches on the web, I tried it yesterday. I'm writing down the steps I followed to program an ATtiny85 chip with a simple LED blink program using Arduino as ISP. I tried it  on an <b>Ubuntu 12.04 LTS</b> system and used an <b>Arduino Uno</b> board as the supporting hardware for the ISP programming task.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:center">
+<b>Turn the Arduino board into an ISP programmer:</b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+(1) I used Arduino IDE 1.0.5 version since 1.0 version which I had initially didn't work as I expected. Arduino IDE 1.0.5 version can be downloaded from the <a href="https://code.google.com/p/arduino/downloads/list" target="_blank" rel="noopener noreferrer">link</a> and start it.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+(2)  Open the ArduinoISP program from the Examples and program it into an Arduino Uno board. Now our Arduino Uno board is ready as an ISP programmer.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:center">
+<b>Programming ATtiny using Arduino board:</b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+(1) Download the master branch of this <b>attiny</b> project as a ZIP file from GitHub which is available in <a href="https://github.com/damellis/attiny/" target="_blank" rel="noopener noreferrer">this link</a>. I forked it for my future use which is available in <a href="https://github.com/asanka-code/attiny" target="_blank" rel="noopener noreferrer">this link</a>.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+(2) Create a new directory called <b>hardware</b> inside my <b>sketchbook</b> directory inside home directory.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+(3) Unzip the downloaded <b>attiny</b> project ZIP file and copy the <b>attiny</b> directory into the <b>hardware</b> directory which we just created inside <b>sketchbook</b>.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+(4) Start Arduino IDE and goto the <b>Tool-&gt;Board</b> menu where we should see the ATtiny chips now appear as boards.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+(5) Connect Arduino Uno board with the ATtiny85 chip through a breadboard as shown in the following figure. We need a 10uF capacitor in addition to the breadboard and jumper wires to complete this task. Pay close attention to the correct pin connectivity.</div>
+<div style="text-align:justify">
+<br></div>
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:center"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/d159f724bb300f105b37fd37.png"><img src="../../assets/images/d159f724bb300f105b37fd37.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="320" height="302" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">(Image source: <a href="http://highlowtech.org/?p=1706">http://highlowtech.org/?p=1706</a>)</td></tr>
+</tbody></table>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+(6) Open the Blink example which is available in the Arduino IDE and change the blinking pin from 13 to 0. Select the ATtiny85 board and Arduino as ISP options from the Tools menu. Now program the Blink application. When we say Pin 0 in Arduino IDE, what we actually mean is the physical pin 5 on ATtiny85 MCU. Refer to the following figure to understand the pin numbering convention between Arduino boards and ATtiny85 MCUs.<br>
+<br>
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:center"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/c782b85ce3c58bb687009e85.png"><img src="../../assets/images/c782b85ce3c58bb687009e85.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="400" height="281" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">Click on image to enlarge. (image source: <a href="http://www.pighixxx.com/">http://www.pighixxx.com/</a>)</td></tr>
+</tbody></table>
+<br>
+(7) After  programming the Blink application, connect an LED in series with a resister (I used a 1kΩ resister) between the ATtiny85 MCU's physical pin 5 and GND to see it blinking by the program running on ATtiny85 chip.<br>
+<br>
+References:<br>
+[1] <a href="http://highlowtech.org/?p=1706">http://highlowtech.org/?p=1706</a><br>
+[2] <a href="http://highlowtech.org/?p=1695">http://highlowtech.org/?p=1695</a><br>
+[3]<a href="http://www.instructables.com/id/Program-an-ATtiny-with-Arduino/?ALLSTEPS"> http://www.instructables.com/id/Program-an-ATtiny-with-Arduino/?ALLSTEPS</a><br>
+<br></div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="using-attiny85-with-nrf24l01-for.html">Newer post</a><a href="reading-rfid-tags-with-arduino.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

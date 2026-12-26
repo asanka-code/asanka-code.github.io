@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src https: http: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2018/03/ssim-to-measure-image-similarity.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>SSIM to Measure Image Similarity | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2018">2018</a></p><article><h1>SSIM to Measure Image Similarity</h1><p class="date"><time datetime="2018-03-19">19 March 2018</time> · <a href="https://recolog.blogspot.com/2018/03/ssim-to-measure-image-similarity.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<div style="text-align:justify">
+There are situations where we need to measure the similarity between two images. For example, when we have an original image and few other images with lower quality, we might need to identify when one is mostly similar to the original image. Bit-wise comparison of the image pixels is not applicable in this kind of scenarios. We need something more sophisticated. <a href="https://en.wikipedia.org/wiki/Structural_similarity" target="_blank" rel="noopener noreferrer">Structural similarity index (SSIM)</a> is such a method. It provides a value between 1 and 0 when comparing two images. If two images are exactly similar the SSIM becomes 1. If they are totally different, SSIM becomes 0.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Following Python program implements SSIM to compare between to images. Since we need some extra python libraries for this code to run, we should install following libraries on Ubuntu Linux.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b><span>sudo apt install python-skimage</span></b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b><span>sudo apt install python-opencv</span></b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+SSIM calculation code is as follows.</div>
+<div style="text-align:justify">
+<br></div>
+<br>
+<div>
+<table><tbody>
+<tr><td><pre> 1
+ 2
+ 3
+ 4
+ 5
+ 6
+ 7
+ 8
+ 9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19</pre>
+</td><td><pre><span style="font-weight:bold">from</span> <span style="font-weight:bold">skimage.measure</span> <span style="font-weight:bold">import</span> structural_similarity <span style="font-weight:bold">as</span> ssim
+<span style="font-weight:bold">import</span> <span style="font-weight:bold">cv2</span>
+
+<span style="font-weight:bold">print</span>(<span>"Reading files..."</span>)
+first <span>=</span> cv2<span>.</span>imread(<span>"image1.png"</span>)
+second <span>=</span> cv2<span>.</span>imread(<span>"image2.png"</span>)
+
+<span style="font-weight:bold">print</span>(<span>"Resizing files..."</span>)
+first <span>=</span> cv2<span>.</span>resize(first, (<span style="font-weight:bold">2576</span>,<span style="font-weight:bold">1125</span>))
+second <span>=</span> cv2<span>.</span>resize(second, (<span style="font-weight:bold">2576</span>,<span style="font-weight:bold">1125</span>))
+
+<span style="font-weight:bold">print</span>(<span>"Converting files to grayscale..."</span>)
+first <span>=</span> cv2<span>.</span>cvtColor(first, cv2<span>.</span>COLOR_BGR2GRAY)
+second <span>=</span> cv2<span>.</span>cvtColor(second, cv2<span>.</span>COLOR_BGR2GRAY)
+
+<span style="font-weight:bold">print</span>(<span>"Calculating SSIM value..."</span>)
+s <span>=</span> ssim(first, second)
+
+<span style="font-weight:bold">print</span>(<span>"first vs second"</span>, s)
+</pre>
+</td></tr>
+</tbody></table>
+</div>
+<div style="text-align:justify">
+</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:center">
+~*******************~ </div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<br></div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="../04/installing-setihome-on-ubuntu-1604-lts.html">Newer post</a><a href="merging-video-files-on-linux-terminal.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

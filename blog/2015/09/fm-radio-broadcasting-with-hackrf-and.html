@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2015/09/fm-radio-broadcasting-with-hackrf-and.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>FM Radio Broadcasting with HackRF and GNURadio | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2015">2015</a></p><article><h1>FM Radio Broadcasting with HackRF and GNURadio</h1><p class="date"><time datetime="2015-09-07">7 September 2015</time> · <a href="https://recolog.blogspot.com/2015/09/fm-radio-broadcasting-with-hackrf-and.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<div style="text-align:justify">
+Here's a flow graph which can be used for broadcasting some content of a Wav  file over FM radio frequencies. The original flow graph is from <a href="http://leetupload.com/blagosphere/index.php/2014/03/11/x-gon-give-it-to-ya-transmitting-fm-radio-over-the-air-waves/" target="_blank" rel="noopener noreferrer">here</a> but it created a lot of missing block errors. So I had to edit it a little bit to make something my own which can be downloaded from <a href="https://gist.github.com/asanka-code/599d6541622e8f4ed5f3" target="_blank" rel="noopener noreferrer">here</a>. Since it requires a <b>Wav</b> file, I generated it from a <b>MP3</b> song file using a tool called Sox as follows.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b><span>sudo apt-get install sox</span></b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b><span>sudo apt-get install libsox-fmt-mp3</span></b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b><span>sox phillip-phillips-home.mp3 -b 16 phillip-phillips-home.wav</span></b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Here's how the flow graph looks in GNURadio Companion tool.</div>
+<div style="text-align:justify">
+<br></div>
+<div class="separator" style="text-align:center">
+<a href="../../assets/images/f4f92b5ba9695c03fda8ee56.png" style="margin-left:1em"><img src="../../assets/images/f4f92b5ba9695c03fda8ee56.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="400" height="210" border="0"></a></div>
+<div style="text-align:justify">
+<br></div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="debugging-digital-circuits-with-logic.html">Newer post</a><a href="gqrx-for-quick-sdr-jobs.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2015/06/hands-on-gnuradio-companion.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Hands-on GNURadio Companion | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2015">2015</a></p><article><h1>Hands-on GNURadio Companion</h1><p class="date"><time datetime="2015-06-02">2 June 2015</time> · <a href="https://recolog.blogspot.com/2015/06/hands-on-gnuradio-companion.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<div style="text-align:justify">
+As I mentioned in my previous article, I started to explore a whole new field of software defined radios (SDRs) which I came across about a month ago. Initially it started as a requirement of learning digital signal processing (DSP) which is definitely important in my research works. While going through DSP stuff, I came across this wonderful world of SDRs and now I'm taking baby steps into the SDR world. When using SDR hardware tools, the knowledge of SDR software such as GNURadio is inevitable. <a href="https://gnuradio.org/redmine/projects/gnuradio" target="_blank" rel="noopener noreferrer">GNURadio</a> is an opensource software defined radio tool set that is being widely used by the people in this domain. The purpose of this article is to note down some of the basic stuff I learned today about using GNURadio to process signals.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Before everything, we need GNURadio software environment up and running in my system. To avoid the installation hassles, I prefer booting my system using a USB drive with a live Linux image which are readily available from <a href="https://gnuradio.org/redmine/projects/gnuradio/wiki/GNURadioLiveDVD" target="_blank" rel="noopener noreferrer">here</a>. GNURadio software tools are pre-installed in such Linux images to make our lives easier. After booting the system with GNURadio, we can launch GNURadio Companion (GRC) tool which provide facility to visually create flow graphs that consists of different blocks. These blocks can be either signal sources, signal sink or signal processing components. An important thing to check after starting GRC for the first time is double-clicking on the 'Options' block and going to the 'General Options' field which should be set to 'WX GUI'. Setting it to some other thing from the drop down list can cause various run-time problems which I had to learn in the hard way. After setting this option, we are ready to start our adventure.</div>
+<div style="text-align:justify">
+<br></div>
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:center"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/d6883d6a80395911d8ce2955.png"><img src="../../assets/images/d6883d6a80395911d8ce2955.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="400" height="145" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">Figure - 1</td></tr>
+</tbody></table>
+<div style="text-align:justify">
+<br></div>
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:center"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/d5e4f1a0cc5035c583c81f69.png"><img src="../../assets/images/d5e4f1a0cc5035c583c81f69.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="320" height="240" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">Figure - 2</td></tr>
+</tbody></table>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+As our first exercise, we generate a signal and visualize it with various plots available in GNURadio. Drag and drop the relevant components from right-hand side list and create a flow graph like the one shown in <i>Figure-1</i>. This flow graph can be downloaded from <a href="https://gist.github.com/asanka-code/371e92ce0e54bf44eeac" target="_blank" rel="noopener noreferrer">here</a> too. <i><b>Signal Source</b></i> block is used to generate the signal we want. Double-click on it and see how its settings are placed. The task of the <i><b>throttle</b></i> block is to control the rate of samples flowing through the flow graph. The last block in the flow graph <i><b>WX GUI Scope Sink</b></i> draws a graph which will show us the waveform of the generated signal. Clicking on the play button on the tool bar cause the flow graph to be compiled and generate a python script. Then this python script will start to run automatically. The resulting Scope plot window is shown in <i>Figure-2</i></div>
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:center"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/3ecccb41da82c130746de92a.png"><img src="../../assets/images/3ecccb41da82c130746de92a.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="400" height="156" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">Figure - 3</td></tr>
+</tbody></table>
+<div style="text-align:justify">
+<br></div>
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:center"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/90019b70c01171cc40d6d01e.png"><img src="../../assets/images/90019b70c01171cc40d6d01e.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="320" height="204" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">Figure - 4</td></tr>
+</tbody></table>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+After looking at the waveform, now let's draw an FFT plot for the signals generated using <i><b>Signal Source</b></i>. For that, we should delete the previous sink and add a <i><b>WX GUI FFT Sink</b></i> block. This new flow graph is shown in <i>Figure-3 </i>and the source file for this new flow graph can be found <a href="https://gist.github.com/asanka-code/7036ede617ad2b351da5" target="_blank" rel="noopener noreferrer">here</a>. It is important to double-click on this FFT block and look at how it's configurations are made in order to make it work. When we run this flow graph,  the FFT block will show up which has frequency in it's x-axis as shown in <i>figure-4</i>. Y-axis of the graph shows the power of each frequency component in dB units. As our signal source is set to 1kHz, FFT plot shows a peak at that frequency.</div>
+<div style="text-align:justify">
+<br></div>
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:center"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/4f64d8bc713816906263ccec.png"><img src="../../assets/images/4f64d8bc713816906263ccec.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="400" height="138" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">Figure - 5</td></tr>
+</tbody></table>
+<div style="text-align:justify">
+<br></div>
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:center"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/615457a47216f1e53889bec3.png"><img src="../../assets/images/615457a47216f1e53889bec3.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="400" height="210" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">Figure - 6</td></tr>
+</tbody></table>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Now we explored two types of plots to visualize our signals from the source block. It's time to learn another kind of plot that is <b><i>WX GUI Waterfall Sink</i></b> block. It works like a spectrogram showing the power variation of various frequency components over time. Remove the previous sink block and add such a sink block in to the place as shown in <i>figure-5</i>. A configuration file for such a flow graph can be found <a href="https://gist.github.com/asanka-code/a80a50c56bd29b825672" target="_blank" rel="noopener noreferrer">here</a>. When we run this flow graph, it shows a beautiful plot which update over time as depicted in <i>figure-6</i>. Among all the other plot types, I like these Waterfall plots so much since it provides a lot of information about the signals being watched.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<br></div>
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:center"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/5400d0b8e0b6970a23f5167e.png"><img src="../../assets/images/5400d0b8e0b6970a23f5167e.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="400" height="170" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">Figure - 7</td></tr>
+</tbody></table>
+<div style="text-align:justify">
+<br></div>
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:center"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/95f45eff61e241fa4d378c77.png"><img src="../../assets/images/95f45eff61e241fa4d378c77.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="400" height="260" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">Figure - 8</td></tr>
+</tbody></table>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+As the last thing I share in this article, let's look at how we can dynamically adjust a specific parameter in the flow graph while it is running. For this purpose, we need to employ a <i><b>WX GUI Slider</b></i> block. For the <i>ID</i> field of this block, we put a name <i>freq2</i> and then in the signal source block, we should set frequency field to <i>freq2</i> variable. Such a setting is shown in <i>figure-7</i> and a suitable configuration file for such a flow graph can be found in <a href="https://gist.github.com/asanka-code/b5b1b6510f2f58e19e81" target="_blank" rel="noopener noreferrer">here</a>. When we run this flow graph, we get a waterfall plot together with a slider which can be adjusted to change the frequency of the signals generated from the source block as shown in figure-8. </div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+That's all for this first article about using GNURadio. I will write a few more articles with various other things I learn in GNURadio territory. Cheers!!</div>
+<div style="text-align:justify">
+<br></div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="signals-against-noise-in-gnuradio.html">Newer post</a><a href="../05/expeditions-with-software-defined.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

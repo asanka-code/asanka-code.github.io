@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src https: http: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2017/09/upgrading-octave-to-latest-version-on.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Upgrading Octave to the Latest Version on Ubuntu | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2017">2017</a></p><article><h1>Upgrading Octave to the Latest Version on Ubuntu</h1><p class="date"><time datetime="2017-09-29">29 September 2017</time> · <a href="https://recolog.blogspot.com/2017/09/upgrading-octave-to-latest-version-on.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<div style="text-align:justify">
+These days, I'm following the machine learning course in Coursera conducted by Andrew Ng. In this course, the most important thing is the exercises. Since I'm on Linux platform with an Ubuntu 16.04 version, I installed Octave for this work as follows.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<span><b>sudo apt-get update</b></span></div>
+<div style="text-align:justify">
+<span><b>sudo apt-get install octave</b></span></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+The latest Octave version on Ubuntu 16.04 repositories is 4.0.0. However, while working on the exercise of this course, I realized that this version has some problems which make it unsuitable to use with the sample Octave scripts provided in the course. The advice was to use a higher version of Octave than 4. In order to do that, we have to add a new PPA to the system as follows.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+sudo add-apt-repository ppa:octave/stable<br>sudo apt-get update</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Now, let's remove the whole previous Octave version and install from the beginning with the new PPA.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<span><b>sudo apt-get remove octave</b></span></div>
+<div style="text-align:justify">
+<span><b>sudo apt-get autoremove</b></span></div>
+<div style="text-align:justify">
+<span><b>sudo apt-get update</b></span></div>
+<div style="text-align:justify">
+<span><b>sudo apt-get upgrade</b></span></div>
+<div style="text-align:justify">
+<span><b>sudo apt-get install octave</b></span></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Now, the version we get is the latest version in the new PPA. You can check it by first starting Octave and typing "version" on the prompt. The version I got was Octave 4.2.1.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b>References:</b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+[1] <a href="https://launchpad.net/~octave/+archive/ubuntu/stable">https://launchpad.net/~octave/+archive/ubuntu/stable</a></div>
+<div style="text-align:justify">
+<br></div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="../10/1-notes-on-machine-learning-linear.html">Newer post</a><a href="ai-and-future-by-margaret-boden.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

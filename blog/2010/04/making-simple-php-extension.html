@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src https: http: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2010/04/making-simple-php-extension.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Creating a simple php extension | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2010">2010</a></p><article><h1>Creating a simple php extension</h1><p class="date"><time datetime="2010-04-03">3 April 2010</time> · <a href="https://recolog.blogspot.com/2010/04/making-simple-php-extension.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">(This article assumes that you have installed apache2,php and all the other development tools in your machine. To do those things there's an <a href="php-tsql-project-initial-installations.html">article</a> with all the instructions)<br>
+<br>
+To make a php extension we can use the mechanism provided in the php source code which is the shell script named ext_skel. First download the latest php source code and find the ext_skel shell script in the ext directory in source code.<br>
+<br>
+1. Give this command from the terminal in ext directory.<br>
+<br>
+./ext_skel --extname=TikiriDB<br>
+<br>
+Now a directory will be created in ext called TikiriDB. Then we can use that extension skeliton to build our module.<br>
+<br>
+2. Go to the TikiriDB directory. Open the file TikiriDB.c file and add the line PHP_FE(tikiri_print, NULL) in appropriate location to see like,<br>
+<br>
+const zend_function_entry TikiriDB_functions[] = {<br>
+<br>
+PHP_FE(confirm_TikiriDB_compiled, NULL)<br>
+<br>
+PHP_FE(tikiri_print, NULL)<br>
+<br>
+{NULL, NULL, NULL} /* Must be the last line in TikiriDB_functions[] */<br>
+<br>
+};<br>
+<br>
+There's another thing which should be added to the same file. Add the code below at the end of the file.<br>
+<br>
+PHP_FUNCTION(tikiri_print){<br>
+<br>
+char *text = NULL;<br>
+<br>
+/* count the number of arguments passed */<br>
+<br>
+int argc = ZEND_NUM_ARGS();<br>
+<br>
+int text_len;<br>
+<br>
+/* TSRMLS_CC boils down to ", tsrm_ls" where tsrm_ls is a resource handler.<br>
+<br>
+You don't need to worry about this, it is used to make it thread safe */<br>
+<br>
+if (zend_parse_parameters(argc TSRMLS_CC, "s", &amp;text, &amp;text_len) == FAILURE) {<br>
+<br>
+php_error_doc_ref(NULL TSRMLS_CC, E_ERROR, "Invalid Parameters");<br>
+<br>
+return;<br>
+<br>
+} /* Copy the value from the passed string, create a new one and return it */<br>
+<br>
+RETURN_STRING(text, 1);<br>
+<br>
+}<br>
+<br>
+3. Now open the file php_TikiriDB.h. Add the line PHP_FUNCTION(tikiri_print); to the appropriate location to be like this.<br>
+<br>
+PHP_MINIT_FUNCTION(TikiriDB);<br>
+PHP_MSHUTDOWN_FUNCTION(TikiriDB);<br>
+PHP_RINIT_FUNCTION(TikiriDB);<br>
+PHP_RSHUTDOWN_FUNCTION(TikiriDB);<br>
+PHP_MINFO_FUNCTION(TikiriDB);<br>
+PHP_FUNCTION(confirm_TikiriDB_compiled);<br>
+PHP_FUNCTION(tikiri_print);<br>
+<br>
+4. Open the file config.m4 and remove the comments remain the following part uncommented.<br>
+<br>
+PHP_ARG_ENABLE(TikiriDB, whether to enable TikiriDB support,<br>
+<br>
+[ --enable-TikiriDB Enable TikiriDB support])<br>
+<br>
+5. Now give this command inside the TikiriDB directory,<br>
+<br>
+phpize<br>
+<br>
+./configure --enable-TikiriDB<br>
+<br>
+make<br>
+<br>
+6. Now in the TikiriDB directory open the file Makefile and in the EXTENSION_DIR attribute give the path to the extension directory of your installed php.<br>
+<br>
+eg- If your extensions are in the directory /usr/local/include/php/ext set the path as,<br>
+<br>
+EXTENSION_DIR = /usr/local/include/php/ext<br>
+<br>
+7. Now give this command inside the TikiriDB directory,<br>
+<br>
+make install<br>
+<br>
+8. The extension is now installed. Open your php.ini file and make sure the extension_dir attribute is set to the same path.<br>
+<br>
+Add an entry to it as,<br>
+<br>
+extension=TikiriDB.so<br>
+<br>
+9. Now in your apache servers htdocs directory put a file named testing.php and put the content below in that folder.<br>
+<br>
+$string = tikiri_print("Hello World");<br>
+echo $string;<br>
+<br>
+10. Start your apache server and access the file testing.php from the web browser. The function tikiri_print returns the string given to it.<br>
+<br>
+If you want to change the functions defined in the module several time and test again and again, you have to repeat the steps,<br>
+<br>
+<span style="font-style:italic"><br>
+/usr/local/bin/phpize  <br>
+./configure --enable-TikiriDB<br>
+make</span><br>
+<br>
+Copy the new TikiriDB.so file in the modules folder of the TikiriDB folder to the extension directory of the installed php's extension directory overwriting the old TikiriDB.so file.</div></div></div></article><nav class="pager" aria-label="Post navigation"><a href="php-tsql-project-now-tsql-module-talks.html">Newer post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

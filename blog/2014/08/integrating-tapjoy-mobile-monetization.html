@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src https: http: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2014/08/integrating-tapjoy-mobile-monetization.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Integrating Tapjoy mobile monetization SDK with an Android app | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2014">2014</a></p><article><h1>Integrating Tapjoy mobile monetization SDK with an Android app</h1><p class="date"><time datetime="2014-08-09">9 August 2014</time> · <a href="https://recolog.blogspot.com/2014/08/integrating-tapjoy-mobile-monetization.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<div style="text-align:justify">
+Recently I tried some coding on integrating <a href="http://home.tapjoy.com/" target="_blank" rel="noopener noreferrer">Tapjoy</a> SDK into an Android application. Even though there are good documentations on how to do this, I decided to write the basic steps on my own words for future use. In this article, I only write down about how to put the relevant JAR files and configurations in an Android app to make an initial connection with Tapjoy back-end. The rest of the things are remaining for me to be explored in the future.  As the fist step, we create an account <a href="https://dashboard.tapjoy.com/" target="_blank" rel="noopener noreferrer">here</a> to get access to the Tabjoy dashboard. After getting logged in to the dashboard, we need to create a new app from there. Select the platform as Android and put a name for our application. Application state is 'note live' yet. Note down the app ID and app secret key which we need in the next step. You will notice that the "Integrated?" filed in the dashboard is currently set to 'No'.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Download the Tapjoy SDK for Android from <a href="http://tech.tapjoy.com/product-overview/tapjoy-sdks/sdk" target="_blank" rel="noopener noreferrer">here</a> and unzip the file. What we will really use from this SDK is the <b>tapjoyconnectlibrary.jar</b> file located in the Library folder in the SDK. Even though Tapjoy SDK comes with Google Play Services Library, I didn't use that since I already had integrated Google Play Services Library in my Android app. What we need to do now is copying the above mentioned JAR file into the '<b>libs</b>' folder in the Android project in Eclipse. Right-click on the project and goto the Properties folder. In the 'Java build path' section, goto the 'Libraries' tab and we should choose 'Add External Jars' to browse and select the newly added JAR file. Put the check mark for the same library from the 'Order and Export' tab. Now, putting references to the JAR file done. What we need now is configuring our Android app to connect and use Tapjoy.<br>
+</div>
+<div style="text-align:justify">
+Add the following lines to the <b>AndroidManifest.xml</b> file.<br>
+<br>
+Permissions:<br>
+<br>
+<br>
+<div>
+<table><tbody>
+<tr><td><pre>1
+2
+3
+4</pre>
+</td><td><pre><span>&lt;uses-permission</span> <span>android:name=</span><span>"android.permission.INTERNET"</span> <span>/&gt;</span>
+    <span>&lt;uses-permission</span> <span>android:name=</span><span>"android.permission.ACCESS_NETWORK_STATE"</span> <span>/&gt;</span>
+ <span>&lt;uses-permission</span> <span>android:name=</span><span>"android.permission.ACCESS_WIFI_STATE"</span> <span>/&gt;</span>          
+    <span>&lt;uses-permission</span> <span>android:name=</span><span>"android.permission.READ_PHONE_STATE"</span> <span>/&gt;</span>
+</pre>
+</td></tr>
+</tbody></table>
+</div>
+<br>
+Activity details: </div>
+<br>
+<div>
+<table><tbody>
+<tr><td><pre> 1
+ 2
+ 3
+ 4
+ 5
+ 6
+ 7
+ 8
+ 9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20</pre>
+</td><td><pre>  <span>&lt;activity</span>
+      <span>android:name=</span><span>"com.tapjoy.TJCOffersWebView"</span>
+          <span>android:configChanges=</span><span>"orientation|keyboardHidden|screenSize"</span> <span>/&gt;</span>
+  <span>&lt;activity</span>
+      <span>    android:name=</span><span>"com.tapjoy.TapjoyFullScreenAdWebView"</span>
+      <span>    android:configChanges=</span><span>"orientation|keyboardHidden|screenSize"</span> <span>/&gt;</span>
+  <span>&lt;activity</span>
+      <span>    android:name=</span><span>"com.tapjoy.TapjoyVideoView"</span>
+      <span>    android:configChanges=</span><span>"orientation|keyboardHidden|screenSize"</span> <span>/&gt;</span>
+  <span>&lt;activity</span>
+      <span>    android:name=</span><span>"com.tapjoy.TJAdUnitView"</span>
+      <span>    android:configChanges=</span><span>"orientation|keyboardHidden|screenSize"</span>
+      <span>    android:theme=</span><span>"@android:style/Theme.Translucent.NoTitleBar.Fullscreen"</span>
+      <span>    android:hardwareAccelerated=</span><span>"true"</span> <span>/&gt;</span>
+  <span>&lt;activity</span>
+      <span>    android:name=</span><span>"com.tapjoy.mraid.view.ActionHandler"</span>
+      <span>    android:configChanges=</span><span>"orientation|keyboardHidden|screenSize"</span> <span>/&gt;</span>
+  <span>&lt;activity</span>
+      <span>    android:name=</span><span>"com.tapjoy.mraid.view.Browser"</span>
+      <span>    android:configChanges=</span><span>"orientation|keyboardHidden|screenSize"</span> <span>/&gt;</span>
+</pre>
+</td></tr>
+</tbody></table>
+</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Add the following lines to the <b>proguard.cfg</b> file if we have it in the Android project.<br>
+<br>
+<div>
+<table><tbody>
+<tr><td><pre> 1
+ 2
+ 3
+ 4
+ 5
+ 6
+ 7
+ 8
+ 9
+10
+11
+12
+13
+14
+15
+16</pre>
+</td><td><pre><span>-</span>keep <span style="font-weight:bold">class</span> com<span>.</span>tapjoy<span>.**</span> { <span>*</span>; }
+<span>-</span>keepattributes <span style="font-weight:bold">JavascriptInterface</span>
+<span>-</span>keep <span style="font-weight:bold">class</span> <span>*</span> extends java<span>.</span>util<span>.</span><span style="font-weight:bold">ListResourceBundle</span> {
+ protected <span style="font-weight:bold">Object[][]</span> getContents<span>()</span>;
+}
+<span>-</span>keep public <span style="font-weight:bold">class</span> com<span>.</span>google<span>.</span>android<span>.</span>gms<span>.</span>common<span>.</span>internal<span>.</span>safeparcel<span>.</span><span style="font-weight:bold">SafeParcelable</span> {
+    public static final <span>***</span> <span style="font-weight:bold">NULL</span>;
+}
+<span>-</span>keepnames <span>@</span>com<span>.</span>google<span>.</span>android<span>.</span>gms<span>.</span>common<span>.</span>annotation<span>.</span><span style="font-weight:bold">KeepName</span> <span style="font-weight:bold">class</span> <span>*</span>
+<span>-</span>keepclassmembernames <span style="font-weight:bold">class</span> <span>*</span> {
+ <span>@</span>com<span>.</span>google<span>.</span>android<span>.</span>gms<span>.</span>common<span>.</span>annotation<span>.</span><span style="font-weight:bold">KeepName</span> <span>*</span>;
+}
+<span>-</span>keepnames <span style="font-weight:bold">class</span> <span>*</span> implements android<span>.</span>os<span>.</span><span style="font-weight:bold">Parcelable</span> {
+ public static final <span>**</span> <span style="font-weight:bold">CREATOR</span>;
+}
+<span>-</span>keep <span style="font-weight:bold">class</span> com<span>.</span>google<span>.</span>android<span>.</span>gms<span>.</span>ads<span>.</span>identifier<span>.**</span> { <span>*</span>; }
+</pre>
+</td></tr>
+</tbody></table>
+</div>
+<br>
+Now open the main activity of the Android project and add the following import and other statements in the relevant locations.<br>
+<br>
+<div>
+<table><tbody>
+<tr><td><pre>1</pre>
+</td><td><pre><span style="font-weight:bold">import</span> <span style="font-weight:bold">com.tapjoy.TapjoyConnect</span><span>;</span>
+</pre>
+</td></tr>
+</tbody></table>
+</div>
+<br>
+Inside the onCreate() function: (app ID and app secret key should be obtained from the Tapjoy dashboard)<br>
+<br>
+<div>
+<table><tbody>
+<tr><td><pre>1
+2
+3</pre>
+</td><td><pre>String appID <span>=</span> <span>"xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"</span><span>;</span>
+String secretKey <span>=</span> <span>"xxxxxxxxxxxxxxxxxxxxx"</span><span>;</span>
+TapjoyConnect<span>.</span><span>requestTapjoyConnect</span><span>(</span><span style="font-weight:bold">this</span><span>,</span> appID<span>,</span> secretKey<span>);</span>
+</pre>
+</td></tr>
+</tbody></table>
+</div>
+<br>
+Inside onPause() funtion:<br>
+<br>
+<br>
+<div>
+<table><tbody>
+<tr><td><pre>1
+2</pre>
+</td><td><pre><span>// Inform the Tapjoy SDK that the app has paused.  </span>
+TapjoyConnect<span>.</span><span>getTapjoyConnectInstance</span><span>().</span><span>appPause</span><span>();</span>
+</pre>
+</td></tr>
+</tbody></table>
+</div>
+<br>
+Now its time to build the project and run. After running the app on an Android device, we will notice that 'Integrated?' field in the Tapjoy dashboard becomes 'Yes' which means we have done the initial integration successfully.<br>
+</div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="hands-on-antelpe-database-on-contiki.html">Newer post</a><a href="a-meal-for-elderly-house.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

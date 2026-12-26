@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2014/08/hands-on-antelpe-database-on-contiki.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Hands on Antelpe database on Contiki | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2014">2014</a></p><article><h1>Hands on Antelpe database on Contiki</h1><p class="date"><time datetime="2014-08-14">14 August 2014</time> · <a href="https://recolog.blogspot.com/2014/08/hands-on-antelpe-database-on-contiki.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<div style="text-align:justify">
+Contiki operating system for small low powered devices such as sensor nodes introduced many features of the resource-rich world to the resource constrained world. Among many of those things, in the year 2011, they included a small database management system to run on sensor nodes which is called 'Antelope'. When we download Contiki OS, we receive Antelope with it. Until today, I didn't get a chance to tryout Antelope. Here is a little note on the basics.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+I assume that the reader has <a href="http://sourceforge.net/projects/contiki/" target="_blank" rel="noopener noreferrer">downloaded Contiki-2.7</a>, installed <a href="../../2011/10/tmote-sky-sensor-boards.html" target="_blank" rel="noopener noreferrer">Tmote Sky tool chain</a> and configured Cooja simulator. With this setup, we can try different examples in <b>contiki-2.7/examples</b> directory such as <b>hello-world</b> example. An Antelope example can be found in <b>contiki-2.7/examples/antelope/netdb</b>. In this example, there is a client program and a server program. The client program provides a serial interface to the user to enter different queries. Once a query is received, client program transmit the query to the Antelope server program running on a particular node in the network. A saved simulation is available here named as <b>netdb.csc</b> in the same directory. By running this saved simulation, client program starts running in the node id 51 and the server starts running on all the other nodes. However, the client program is configured to send queries only to the server program instance running in node id 4.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+We can try the example as follows. Start the Cooja simulator by typing '<b>ant run</b>' in the directory <b>contiki-2.7/tools/cooja</b>. From the file menu in the Cooja simulator, <b>File-&gt;Open simulation-&gt;Browse</b> and select the simulation file <b>/contiki-2.7/examples/antelope/netdb</b>. The interface of Cooja will be like the the following.</div>
+<div style="text-align:justify">
+<br></div>
+<div class="separator" style="text-align:center">
+<a href="../../assets/images/fb8a103e11f296a4d0ce2d15.png" style="margin-left:1em"><img src="../../assets/images/fb8a103e11f296a4d0ce2d15.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="400" height="276" border="0"></a></div>
+<div class="separator" style="text-align:justify">
+<br></div>
+<div class="separator" style="text-align:justify">
+Mote interface viewer is providing the facility to send some text strings to the node id 51 through its serial port. Mote output interface together with a filter will show the output of the mote id 4. Start the simulation from the simulation controller and then we can enter different queries to the serial interface and see the response from the Antelope database on mote 4. Given below are some sample queries we can enter in the interface to play with the database and the responses received from node id 4.</div>
+<div class="separator" style="text-align:justify">
+<br></div>
+<div class="separator" style="text-align:justify">
+<b><span><span>Rime started with address 51.0<br>MAC 33:00:00:00:00:00:00:00 Contiki 2.7 started. Node id is set to 51.<br>CSMA nullrdc, channel check rate 128 Hz, radio channel 16<br>Starting 'NetDB'<br>NetDB client<br>&gt; create relation foobar;<br>865 Transmitting query "create relation foobar;" to node 4<br>1077 Reply received from 4.0 (2 hops): OK<br>&gt; create attribute id domain int in foobar;<br>3079 Transmitting query "create attribute id domain int in foobar;" to node 4<br>3085 Reply received from 4.0 (2 hops): OK<br>&gt; insert (23) into foobar;<br>4101 Transmitting query "insert (23) into foobar;" to node 4<br>4106 Reply received from 4.0 (2 hops): OK<br>&gt; insert (12) into foobar;<br>4785 Transmitting query "insert (12) into foobar;" to node 4<br>4790 Reply received from 4.0 (2 hops): OK<br>&gt; insert (79) into foobar;<br>5481 Transmitting query "insert (79) into foobar;" to node 4<br>5486 Reply received from 4.0 (2 hops): OK<br>&gt; insert (38) into foobar;<br>6655 Transmitting query "insert (38) into foobar;" to node 4<br>6660 Reply received from 4.0 (2 hops): OK<br>&gt; select max(id) from foobar;<br>7815 Transmitting query "select max(id) from foobar;" to node 4<br>7825 Reply received from 4.0 (2 hops): [relation = db-result, attributes = (id)]<br>Row 1:79<br>7827 Reply received from 4.0 (2 hops): [1 tuples returned; 5 tuples processed]<br>OK</span></span></b></div>
+<div class="separator" style="text-align:justify">
+<br></div>
+<div class="separator" style="text-align:justify">
+I think I need to study <b>netdb-client.c</b> and <b>netdb-server.c</b> if I want to do something serious in a WSN application with Antelope.</div>
+<div class="separator" style="text-align:justify">
+<br></div>
+<div class="separator" style="text-align:justify">
+References:</div>
+<div class="separator" style="text-align:justify">
+(1) <a href="http://comments.gmane.org/gmane.os.contiki.devel/14051">http://comments.gmane.org/gmane.os.contiki.devel/14051</a></div>
+<div class="separator" style="text-align:justify">
+(2) <a href="http://dunkels.com/adam/tsiftes11database.pdf">http://dunkels.com/adam/tsiftes11database.pdf</a></div>
+<div class="separator" style="text-align:justify">
+<br></div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="making-presentations-with-latex.html">Newer post</a><a href="integrating-tapjoy-mobile-monetization.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

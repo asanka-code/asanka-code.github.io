@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src https: http: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2016/12/usage-of-nmcli-command.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Usage of NMCLI command | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2016">2016</a></p><article><h1>Usage of NMCLI command</h1><p class="date"><time datetime="2016-12-18">18 December 2016</time> · <a href="https://recolog.blogspot.com/2016/12/usage-of-nmcli-command.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<div style="text-align:justify">
+nmcli is a useful commandline tool on linux based systems to deal with the Network Manager without using GUI. In this post, I'm leaving some of my short notes about using it for connecting to WiFi networks.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Quickly check whether we are connected to the network using any<br>available device<br><br><span><b># nmcli device status</b></span><br><br>check all the currently available connections<br><br><b><span># nmcli connection show</span></b><br><br>turn off and on wifi<br><br><span><b># nmcli radio wifi off<br># nmcli radio wifi on</b></span><br><br>rescan for the available wifi networks<br><br><b><span># nmcli device wifi rescan</span></b><br><br>list all the available wifi networks<br><br><span><b># nmcli device wifi list</b></span><br><br>connect to a specific wifi network identified by ESSID ('eduroam' in this example)<br><br><b><span># nmcli connection up eduroam</span></b><br><br>delete an existing connection from the network manager<br><br><b><span>#nmcli connection delete 3Com</span></b><br><br>connect to a wifi network<br><br><span><b># nmcli device wifi connect 3Com password '1234'</b></span><br><br>adding a new connection information<br><br><b><span># nmcli connection add type wifi con-name Asanka-WiFi ifname wlp1s0 ssid eduroam</span></b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<span>That's it!</span><br></div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="listening-to-giants-once-again.html">Newer post</a><a href="audio-recoring-from-linux-shell.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

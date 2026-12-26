@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src https: http: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2010/08/php-tsql-project-linking-external.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Linking C libraries to php extensions | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2010">2010</a></p><article><h1>Linking C libraries to php extensions</h1><p class="date"><time datetime="2010-08-24">24 August 2010</time> · <a href="https://recolog.blogspot.com/2010/08/php-tsql-project-linking-external.html">Original on Blogspot</a></p><div class="entry"><div>After learning to create a simple php module it took a long time for me to understand the correct way of porting an existing C library to to a php module. Sometimes I thought it may be impossible for me. After all I have managed to understand the correct way of doing it. If you need to learn about creating a simple php module, follow this <a href="../04/making-simple-php-extension.html">article</a>. So, here's the procedure I followed to build the php module which is linked to a C library.<br>
+<br>
+1) First step is creating a simple C library to link to a php module. So, write and save the following source files.<br>
+<br>
+Here's the "asanka.c" file,<br>
+<span style="font-style:italic"><br>
+#include&lt;stdio.h&gt;<br>
+#include "asanka.h"<br>
+<br>
+void setValue(int a){<br>
+value = a;<br>
+} <br>
+<br>
+int getValue(){<br>
+return value;<br>
+}<br>
+<br>
+void increment(){<br>
+value = value + 1;<br>
+}<br>
+<br>
+void decrement(){<br>
+value = value - 1;<br>
+}</span><br>
+<br>
+Here's the "asanka.h" file,<br>
+<span style="font-style:italic"><br>
+#include&lt;stdio.h&gt;<br>
+<br>
+int value;<br>
+<br>
+void setValue(int a);<br>
+<br>
+int getValue();<br>
+<br>
+void increment();<br>
+<br>
+void decrement();</span><br>
+<br>
+Now create the C library called "libasanka.a" by giving the command,<br>
+<br>
+<span style="font-style:italic">gcc -c asanka.c<br>
+ar -cr libasanka.a asanka.o</span><br>
+<br>
+Ok, now we have the library. Create a directory in some place, lets's say in your home directory as the "library". Inside that directory, create two directories as "lib" and "include". Put the library file "libasanka.a" into the "lib" directory and "asanka.h" file to the "include" directory. So, now the paths to both should be,<br>
+<br>
+<span style="font-style:italic">/home/username/library/include/asanka.h <br>
+/home/username/library/lib/libasanka.a</span><br>
+<br>
+There's a reason for giving the path's of the files. We have to give the path when we create the php module.<br>
+<br>
+2) Now it's time to create the php module. Goto ext directory of the php source and give the command in the terminal,<br>
+<span style="font-style:italic"><br>
+./ext_skel --extname=asanka</span><br>
+<br>
+3) Now go into the newly created directory "asanka" inside the ext directory and open the auto generated file "asanka.c" (this is not the file we created). Add the following entries in the appropriated places,<br>
+<span style="font-style:italic"><br>
+PHP_FE(asanka_setValue, NULL)<br>
+PHP_FE(asanka_getValue, NULL)<br>
+PHP_FE(asanka_increment, NULL)<br>
+PHP_FE(asanka_decrement, NULL)</span> <br>
+<br>
+Add the following entries also in the appropriate place in the file,<br>
+<br>
+<span style="font-style:italic">PHP_FUNCTION(asanka_setValue)<br>
+{<br>
+int locValue;<br>
+int argc = ZEND_NUM_ARGS(); <br>
+<br>
+if (zend_parse_parameters(argc TSRMLS_CC, "l", &amp;locValue) == FAILURE) {<br>
+php_error_doc_ref(NULL TSRMLS_CC, E_ERROR, "Invalid Parameters");<br>
+return;<br>
+} <br>
+<br>
+setValue(locValue);<br>
+}<br>
+<br>
+PHP_FUNCTION(asanka_getValue)<br>
+{<br>
+int locValue;<br>
+locValue = getValue();<br>
+RETURN_LONG(locValue);<br>
+}<br>
+<br>
+PHP_FUNCTION(asanka_increment)<br>
+{<br>
+increment();<br>
+}<br>
+<br>
+PHP_FUNCTION(asanka_decrement)<br>
+{<br>
+decrement();<br>
+}</span><br>
+<br>
+4) Now open the file "php_asanka.h" in the same directory and add the following to it,<br>
+<span style="font-style:italic"><br>
+PHP_FUNCTION(asanka_setValue);<br>
+PHP_FUNCTION(asanka_getValue);<br>
+PHP_FUNCTION(asanka_increment);<br>
+PHP_FUNCTION(asanka_decrement);</span><br>
+<br>
+<br>
+5) Open the config.m4 file and add change it's content to be match with the following code,<br>
+<br>
+<span style="font-style:italic">dnl $Id$<br>
+dnl config.m4 for extension asanka<br>
+<br>
+dnl Comments in this file start with the string 'dnl'.<br>
+dnl Remove where necessary. This file will not work<br>
+dnl without editing.<br>
+<br>
+dnl If your extension references something external, use with:<br>
+<br>
+PHP_ARG_WITH(asanka, for asanka support,<br>
+[  --with-asanka[=DIR]             Include asanka support])<br>
+<br>
+dnl Otherwise use enable:<br>
+<br>
+dnl PHP_ARG_ENABLE(asanka, whether to enable asanka support,<br>
+dnl Make sure that the comment is aligned:<br>
+dnl [  --enable-asanka           Enable asanka support])<br>
+<br>
+if test "$PHP_ASANKA" != "no"; then<br>
+dnl Write more examples of tests here...<br>
+<br>
+dnl # --with-asanka -&gt; check with-path<br>
+dnl SEARCH_PATH="/usr/local /usr"     # you might want to change this<br>
+dnl SEARCH_FOR="/include/asanka.h"  # you most likely want to change this<br>
+if test -r $PHP_ASANKA/lib/libasanka.a; then # path given as parameter<br>
+ASANKA_DIR=$PHP_ASANKA<br>
+else # search default path list<br>
+AC_MSG_CHECKING([for asanka files in default path])<br>
+for i in /usr/local /usr; do<br>
+if test -r $i/lib/libasanka.a; then<br>
+ASANKA_DIR=$i<br>
+AC_MSG_RESULT(found in $i)<br>
+fi<br>
+done<br>
+fi<br>
+dnl<br>
+if test -z "$ASANKA_DIR"; then<br>
+AC_MSG_RESULT([not found])<br>
+AC_MSG_ERROR([Please reinstall the libasanka distribution - asanka.h should be &lt;asanka-dir&gt;/include and libasanka.a should be in &lt;asanka-dir&gt;/lib])<br>
+fi<br>
+<br>
+dnl # --with-asanka -&gt; add include path<br>
+PHP_ADD_INCLUDE($ASANKA_DIR/include)<br>
+<br>
+dnl # --with-asanka -&gt; check for lib and symbol presence<br>
+LIBNAME=asanka # you may want to change this<br>
+LIBSYMBOL=getValue # you most likely want to change this <br>
+<br>
+PHP_CHECK_LIBRARY($LIBNAME,$LIBSYMBOL,<br>
+[<br>
+PHP_ADD_LIBRARY_WITH_PATH($LIBNAME, $ASANKA_DIR/lib, ASANKA_SHARED_LIBADD)<br>
+AC_DEFINE(HAVE_ASANKALIB,1,[ ])<br>
+],[<br>
+AC_MSG_ERROR([wrong asanka lib version or lib not found])<br>
+],[<br>
+-L$ASANKA_DIR/lib -lm<br>
+])<br>
+dnl<br>
+PHP_SUBST(ASANKA_SHARED_LIBADD)<br>
+<br>
+PHP_NEW_EXTENSION(asanka, asanka.c, $ext_shared)<br>
+fi</span><br>
+<br>
+6) Now run the following commands in terminal inside the "asanka" directory,<br>
+<span style="font-style:italic"><br>
+/usr/local/bin/phpize<br>
+<br>
+./configure --with-asanka=/home/username/library/<br>
+<br>
+sudo make</span><br>
+<br>
+7) Now our new module is ready. You can find it in the "modules" directory inside the "asanka" directory. Copy that "asanka.so" shared object to the extensions directory of your installed php. If you don't know the path to the extensions directory, look at the phpinfo() page. <br>
+<br>
+8) After placing "asanka.so" into the extensions directory, next thing is editing the php.ini file. Open it and add an entry as follows in the appropriate place,<br>
+<br>
+<span style="font-style:italic">extension=asanka.so</span><br>
+<br>
+9) Now every things ok. Write a php file with the following content and place it in the "htdocs" directory of the apache server,<br>
+<br>
+<span style="font-style:italic">asanka_setValue(10);<br>
+asanka_increment();<br>
+asanka_increment();<br>
+echo asanka_getValue();</span><br>
+<br>
+Check whether your web browser displays the correct output. If you see number 12, then your C library works correctly with the php module.</div></div></article><nav class="pager" aria-label="Post navigation"><a href="../10/asking-for-password-for-null-gnome.html">Newer post</a><a href="fundamental-issue-in-integration-of-php.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

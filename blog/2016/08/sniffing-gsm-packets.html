@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src https: http: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2016/08/sniffing-gsm-packets.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Sniffing GSM Packets using HackRF or RTL-SDR | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2016">2016</a></p><article><h1>Sniffing GSM Packets using HackRF or RTL-SDR</h1><p class="date"><time datetime="2016-08-05">5 August 2016</time> · <a href="https://recolog.blogspot.com/2016/08/sniffing-gsm-packets.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<div style="text-align:justify">
+These are the steps I followed to capture GSM packets using a HackRF SDR device or an RTL-SDR dongle and view it on Wireshark protocol analyzer. <br>
+<br>
+(1) Download the following Ubuntu live iso image which contains GNURadio pre-configured. Then, prepare a live USB stick using this image. I used Ubuntu startup disk creator for this purpose. This is where we start.<br>
+<br>
+<a href="http://s3-dist.gnuradio.org/ubuntu-14.04.3-desktop-amd64-gnuradio-3.7.9.iso">s3-dist.gnuradio.org/ubuntu-14.04.3-desktop-amd64-gnuradio-3.7.9.iso</a><br>
+<br>
+(2) When your live USB stick is ready, boot the laptop with it. Then let's install some packags as follows.<br>
+<span><b><br>sudo apt-get install git cmake libboost-all-dev libcppunit-dev swig doxygen liblog4cpp5-dev python-scipy</b></span><br>
+</div>
+<div style="text-align:justify">
+(3) Now we should download the source code, build locally and install one important module called gr-gsm which has all the necessary tools to capture the GSM packets using HackRF and then directing it to Wireshark with a proper format.<br>
+<b><span><br>cd Downloads<br>git clone https://github.com/ptrkrysik/gr-gsm.git<br>cd gr-gsm<br>mkdir build<br>cd build<br>cmake ..<br>make<br>sudo make install<br>sudo ldconfig</span></b><br>
+<br>
+<br>
+(4) Open the file <b><span>~/.gnuradio/config.conf</span></b> and append following two lines to the end of it. In order to edit and save the file, I didn't need root permission.<br>
+<br>
+<span><b>[grc]<br>local_blocks_path=/usr/local/share/gnuradio/grc/blocks</b></span><br>
+<br>
+(5)  Now, let's install another important package. If you are going to use HackRF for this purpose, you need to install <b>kalibrate-hackrf</b> while if you are going to use RTL-SDR dongle, you need to install <b>kalibrate-rtl</b>.<br>
+<br>
+<u>Installing kalibrate-hackrf:</u><br>
+<br>
+<b><span>cd Downloads<br>git clone https://github.com/scateu/kalibrate-hackrf.git<br>cd kalibrate-hackrf<br>./bootstrap<br>./configure<br>make<br>sudo make install</span></b><br>
+<br>
+<u>Installing kalibrate-rtl:</u><br>
+<br>
+<span><b>sudo apt-get install librtlsdr-dev</b></span><br>
+<br>
+<span><b>git clone https://github.com/steve-m/kalibrate-rtl<br>cd kalibrate-rtl<br>./boostrap<br>./configure</b></span><br>
+<span><b>make</b></span> <br>
+<br>
+(6) Now let's run calibrate tool and scan the frequency range for GSM networks.<br>
+<br>
+For HackRF device: <br>
+<br>
+<span><b>cd kalibrate-hackrf/src<br>./kal -s GSM900 -g 40 -l 40</b></span><br>
+<br>
+For RTL-SDR device:<br>
+<br>
+<span><b>cd kalibrate-rtl/src</b></span><br>
+<b><span>./kal -s GSM900 -g 40 </span></b><br>
+<br>
+Now we have to wait a while until this tool discovers and lists down all the frequency channels used by GSM networks in the area. We will refer to the data we found here later.<br>
+<br>
+(7) Install Wireshark if you haven't done yet.<br>
+<b><span><br>sudo apt-get install wireshark</span></b><br>
+<br>
+(8) Go to the place where we downloaded gr-gsm. Then open the given GRC script using Gnuradio Companion tool. Update the gain value to 40. Now run the GRC script. We will get a new window where we can select the GSM channel frequency we need to sniff.<br>
+<span><b><br>cd Downloads/gr-gsm/apps<br>sudo gnuradio-companion gr-gsmlivemon.grc</b></span><br>
+<br>
+<br>
+(9) While the above tool is running, open a new terminal and enter the following command to run Wireshark with the appropriate filters.<br>
+<br>
+<b><span>sudo wireshark -k -Y 'gsmtap &amp;&amp; !icmp' -i lo</span></b><br>
+<br>
+Now we should see a subset of GSM packets from GSM networks are appearing in Wireshark window.<br>
+<br>
+<b>References:</b><br>
+<br>
+<b>[1]</b> <a href="http://dilsdomain.blogspot.sg/2016/01/install-requirements-for-gsm-band.html">http://dilsdomain.blogspot.sg/2016/01/install-requirements-for-gsm-band.html</a><b><br>[2]</b> <a href="https://dilsdomain.blogspot.com/2016/01/sniffing-gsm-traffic-with-hackrf.html">http://dilsdomain.blogspot.com/2016/01/sniffing-gsm-traffic-with-hackrf.html</a><br>
+<b>[3]</b> <a href="https://z4ziggy.wordpress.com/2015/05/17/sniffing-gsm-traffic-with-hackrf/">https://z4ziggy.wordpress.com/2015/05/17/sniffing-gsm-traffic-with-hackrf/</a></div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="preparing-latex-documents-in-sinhala.html">Newer post</a><a href="../07/python-and-sqlite-beautiful-combination.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

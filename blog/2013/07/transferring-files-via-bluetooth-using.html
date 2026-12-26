@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src https: http: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2013/07/transferring-files-via-bluetooth-using.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Transferring files via bluetooth using python scripts | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2013">2013</a></p><article><h1>Transferring files via bluetooth using python scripts</h1><p class="date"><time datetime="2013-07-08">8 July 2013</time> · <a href="https://recolog.blogspot.com/2013/07/transferring-files-via-bluetooth-using.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<div style="text-align:justify">
+In a <a href="http://recolog.blogspot.kr/2013/06/bluetooth-programming-on-linux.html" target="_blank" rel="noopener noreferrer">previous post</a>, I wrote about bluetooth programming using python. A library called BlueZ is used for that. We can do various things including client-server programs using that library. However, today I had a requirement to send or receive a file from a python script via bluetooth. As usual I started to search through the web until I find some way. Finally I came through a solution. A python library called <i><b>lightblue</b></i> can be used for this task. So, I'm writing down the basics I learned today about file transferring via bluetooth.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+First of all, we need to download the lightblue library from the website <a href="http://lightblue.sourceforge.net/">http://lightblue.sourceforge.net/</a>. It's scary to see the notice "<i>This project is no longer maintained</i>" in the website but thankfully it worked for me. I'm running Ubuntu 12.04 in my machine. Download the file "lightblue-0.4.tar.gz" and uncompress it. Now move into it from the terminal. We need to install some packages before installing the library. Issue the following commands for that purpose.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b><span><i>sudo apt-get install libopenobex1-dev<br>sudo apt-get install bluez<br>sudo apt-get install python-bluez libbluetooth-dev python-dev</i></span></b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Now, issue the following command to install the downloaded library.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<span><i><b>sudo python setup.py install</b></i></span></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+</div>
+<div style="text-align:justify">
+If everything goes fine, we can start programming. Save the following program as <i><b>lightblue_test.py</b></i> in your machine. The variable "target_name" should contain the name of the bluetooth device we are going to connect to. "file_to_send" variable should contain the path to the file which we are going to send. </div>
+<div style="text-align:justify">
+<br></div>
+<pre style="text-align:left"><code>1:  import bluetooth  
+2:  import lightblue  
+3:    
+4:  # we should know  
+5:  target_name = "SHV-E210K"  
+6:  file_to_send = "/home/asanka/Downloads/20130621_151742.jpg"  
+7:    
+8:  # we don't know yet  
+9:  obex_port = None                 
+10:  target_address = None  
+11:    
+12:  print "searching for nearby devices..."  
+13:  nearby_devices = bluetooth.discover_devices()  
+14:    
+15:  for bdaddr in nearby_devices:  
+16:    print bluetooth.lookup_name( bdaddr )  
+17:    if target_name == bluetooth.lookup_name( bdaddr ):  
+18:       print "found the target device!"  
+19:      target_address = bdaddr  
+20:      break  
+21:    
+22:  print "searching for the object push service..."  
+23:  services = lightblue.findservices(target_address)  
+24:  for service in services:  
+25:       if service[2] == "OBEX Object Push":  
+26:            obex_port = service[1]       
+27:            print "OK, service '", service[2], "' is in port", service[1], "!"  
+28:            break  
+29:    
+30:  print "sending a file..."  
+31:  try:  
+32:       lightblue.obex.sendfile( target_address, service[1], file_to_send )  
+33:       print "completed!\n"  
+34:  except:  
+35:       print "an error occurred while sending file\n"  
+</code></pre>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Before running this program, we need to pair the two devices. For example since I'm going to send a file from my linux PC to an Android smart-phone, I paired the PC and Android phone first. Then issue the following command to run the script.<br>
+<br>
+<span><b><i>python lightblue_test.py</i></b></span><br>
+<br>
+Some of the basic examples are available in the <a href="http://lightblue.sourceforge.net/" target="_blank" rel="noopener noreferrer"><b><i>lightblue</i></b> library website</a>. I referred some other websites which are listed below to solve some issues I faced during this work.<br>
+<br>
+<a href="http://bayo.opadeyi.net/2009/08/bluetooth-file-transfer-with-pybluez.html">http://bayo.opadeyi.net/2009/08/bluetooth-file-transfer-with-pybluez.html</a><br>
+<br>
+<a href="https://code.google.com/p/bluespam/">https://code.google.com/p/bluespam/</a><br>
+<br>
+<a href="https://groups.google.com/forum/#!msg/pybluez/XrPgYLeDej4/2Uf8za3oM4cJ">https://groups.google.com/forum/#!msg/pybluez/XrPgYLeDej4/2Uf8za3oM4cJ</a></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+I didn't move into try file receiving functionality, however I hope it is also working properly. So far, this is all I know about file transferring via bluetooth using python.</div>
+<div style="text-align:justify">
+<br></div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="algorithms-in-ieee-latex-paper.html">Newer post</a><a href="../06/using-rtimer-in-contiki-for-more.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

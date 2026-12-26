@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2016/10/running-simple-c-program-with-linux.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Running a simple C program with Linux kernel | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2016">2016</a></p><article><h1>Running a simple C program with Linux kernel</h1><p class="date"><time datetime="2016-10-20">20 October 2016</time> · <a href="https://recolog.blogspot.com/2016/10/running-simple-c-program-with-linux.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<div style="text-align:justify">
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:center"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/df7a79dfe8f76dadb1c1543d.png"><img src="../../assets/images/df7a79dfe8f76dadb1c1543d.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="400" height="235" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">HelloWorld program as the init process</td></tr>
+</tbody></table>
+In this post, I'm writing down the steps I followed to compile Linux kernel and run it with a simple C program I wrote. First of all, we need to get some packages. I tried this on a 64-bit Ubuntu 16.04 machine.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b><span>sudo apt-get update</span></b><br>
+<b><span>sudo apt-get install build-essentials libncurses5-dev libncursesw5-dev</span></b><br>
+<b><span>sudo apt-get install gcc-multilib</span></b><br>
+<b><span>sudo apt-get install qemu</span></b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+After installing the required packages, let's create a directory for our working environment and then continue the rest there.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b><span>mkdir mylinux</span></b><br>
+<b><span>cd mylinux</span></b><br>
+<b><span>vim init.c</span></b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Inside the newly created C source file, insert the following code which will print the text "Hello World!" once compiled and run.</div>
+<br>
+<div>
+<pre><span style="font-style:italic">#include &lt;stdio.h&gt;</span>
+ 
+<span style="font-weight:bold">void</span> <span>main</span><span style="font-weight:bold">()</span> <span style="font-weight:bold">{</span>
+  <span>printf</span><span style="font-weight:bold">(</span><span>"Hello World!\n"</span><span style="font-weight:bold">);</span>
+  <span style="font-weight:bold">while</span><span style="font-weight:bold">(</span><span style="font-weight:bold">1</span><span style="font-weight:bold">);</span>
+<span style="font-weight:bold">}</span>
+</pre>
+</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Now, run the following commands to compile the program and create a ram disk which will be used by the Linux kernel later. The selection of the file name <b><span>init.c</span></b> is special here because that is the name of the first process created by Linux kernel after booting up.<br>
+<br>
+<b><span>gcc -static init.c -o init<br>echo init|cpio -o --format=newc &gt; initramfs</span></b><br>
+<br>
+It's time to get the source code of the Linux kernel. Download it into the directory we created previously and build it by following the commands shown below.<br>
+<br>
+<b><span>wget https://cdn.kernel.org/pub/linux/kernel/v4.x/linux-4.8.1.tar.xz<br>tar xvJf linux-4.8.1.tar.xz<br>cd linux-4.8.1/<br>make defconfig<br>make</span></b><br><br>
+The above operation will take a significant time since the Linux kernel is a huge source code base which need to be compiled one by one and brought together to build the executable monolithic image. After the build process completed, you should be able to find the compiled kernel image in the following location.<br>
+<br>
+<b><span>linux-4.8.1/arch/x86_64/boot/bzImage</span></b><br>
+<br>
+Now, let's run our program with the Linux kernel image on QEMU emulator using the following command.<br>
+<br>
+<span><b>qemu-system-x86_64 -kernel linux-4.8.1/arch/x86_64/boot/bzImage -initrd initramfs -append "console=tty1"</b></span><br>
+<br>
+You should be able to see that the Linux kernel boots up and then it runs our init program at the end. Our program prints the "Hello World!" message and then hangs inside the infinite loop.<br>
+<br></div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="emulating-networks-using-core-network.html">Newer post</a><a href="an-ariticle-in-apnic-blog.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

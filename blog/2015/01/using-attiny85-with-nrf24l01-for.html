@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2015/01/using-attiny85-with-nrf24l01-for.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Using ATtiny85 With nRF24L01+ For Wireless Communication | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2015">2015</a></p><article><h1>Using ATtiny85 With nRF24L01+ For Wireless Communication</h1><p class="date"><time datetime="2015-01-18">18 January 2015</time> · <a href="https://recolog.blogspot.com/2015/01/using-attiny85-with-nrf24l01-for.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<div style="text-align:justify">
+After learning to program ATtiny85 MCUs using Arduino as ISP, next thing I wanted to try was how to use them with nRF24L01+ wireless modules. I found some libraries which facilitate it and after successfully trying it, I decided to write the steps down here.</div>
+<div style="text-align:justify">
+<br><b>Setting up software for Arduino IDE:</b><br><br>(1) Download the codes from the GitHub project <a href="https://github.com/stanleyseow/arduino-nrf24l01">https://github.com/stanleyseow/arduino-nrf24l01</a>. I forked it into my account for my own future use which can be found in <a href="https://github.com/asanka-code/arduino-nrf24l01">https://github.com/asanka-code/arduino-nrf24l01</a>.<br><br>(2) Extract the downloaded ZIP file and copy the two directories "<b>Mirf</b>" and "<b>SPI85</b>" into the libraries directory inside your <b>sketchbook</b> directory inside <b>home</b> directory.<br><br>(3) Download the "attiny" directory from the <a href="https://github.com/asanka-code/attiny" target="_blank" rel="noopener noreferrer">following project</a> into the "<b>hardware</b>" directory of the <b>sketchbook </b>directory. It contains the board definitions for ATtiny85 and other ATtiny MCUs. This is a fork from the high-low-tech guys <a href="https://github.com/damellis/attiny" target="_blank" rel="noopener noreferrer">ATtiny library</a>.<br><br>Now our software setup is ready. We are going to setup an ATtiny85 chip with an nRF24L01+ module to 
+behave like a client program which send packets continuously into 
+another device which is an Arduino Uno board with an nRF24L01+ module.<br><br><b>Setting up ATtiny85 with nRF24L01+:</b></div>
+<div style="text-align:justify">
+<br>(1)  Follow the steps in my previous article which can be  found in <a href="programming-attiny85-mcu-using-arduino.html" target="_blank" rel="noopener noreferrer">this link</a> and<br>setup ATtiny85 chip together with Arduino Uno board as the ISP programmer. Plug this Arduino board into the computer.<br><br>(2) Open the Arduno IDE (I used version 1.0.5) and open the example program<br>"<b>attiny85_counter_example</b>" which is available inside  out newly copied "<b>Mirf</b>" directory. Program it into the ATtiny85 chip.<br><br>(3) Remove the ATtiny85 chip from the above programming setup and set it up<br>with another Arduino board and nRF24L01+ module as shown. Pin connectivity between nRF24L01+ module and ATtiny85 chip should go as below.</div>
+<div style="text-align:justify">
+<b><br></b></div>
+<div style="text-align:justify">
+<b>MISO -&gt; PB0<br>MOSI -&gt; PB1<br>SCK -&gt; PB2<br>CE -&gt; PB4<br>CSN -&gt; PB3</b><br><br>VCC pin of the nRF24L01 module should be provided with 3.3v while the VCC<br>pin of the ATtiny85 module should be provided with 5v. Both can be achieved<br>by connecting them with the appropriate pins in an Arduino board. Both GND<br>pins also should be grounded properly. </div>
+<div style="text-align:justify">
+<br></div>
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:center"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/50cbd51e1da5c1b66d7d008a.jpg"><img src="../../assets/images/50cbd51e1da5c1b66d7d008a.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="400" height="300" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">ATtiny85 with nRF24L01+ powered by an Arduino board</td></tr>
+</tbody></table>
+<div style="text-align:justify">
+This ATtiny85 MCU is now ready for communication. It can be powered up by an<br>Arduino board.<br><br><b>Setting up Arduino Uno with nRF24L01+:</b><br><br>(1) Plug a new Arduino Uno board with the computer.<br><br>(2) Start Arduino IDE again and open the example program "<b>ping_server</b>" inside "<b>Mirf</b>" directory. Program it into the Arduino Uno board.<br><br>(3) Connect an nRF24L01 module with this Arduino board according to the pin<br>connectivity details given below.<b> </b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b>MISO -&gt; 12<br>MOSI -&gt; 11<br>SCK -&gt; 13<br>CE -&gt; 8<br>CSN -&gt; 7<br>GND -&gt; GND<br>VCC -&gt; 3V3</b><br><br>This Arduino Uno board is also now ready for communication.<b> </b></div>
+<div style="text-align:justify">
+<br></div>
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:center"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/dba36f5e5d49b009e201b126.jpg"><img src="../../assets/images/dba36f5e5d49b009e201b126.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="400" height="300" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">Arduino Uno board connected with nRF24L01+</td></tr>
+</tbody></table>
+<div style="text-align:justify">
+<b>Running the setups:</b><br><br>Now, supply power to both setup, Arduino server and ATtiny85 client. Open the<br>serial monitor of the Arduino server side using Arduino IDE and check for any information on a baud rate of 9600. You will see that the server is receiving data from the client as the figure shown below. What happens is our ATtiny85 chip continuously send packets which are received and retransmitted by the Arduino Uno board as a reply.</div>
+<div style="text-align:justify">
+<br></div>
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:center"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/5032b1eaac488ca71fdf9043.png"><img src="../../assets/images/5032b1eaac488ca71fdf9043.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="400" height="225" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">Output of the serial monitor at the server side</td></tr>
+</tbody></table>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+</div>
+<div style="text-align:justify">
+</div>
+<div style="text-align:justify">
+</div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="../02/sampling-rssi-values-in-24ghz-spectrum.html">Newer post</a><a href="programming-attiny85-mcu-using-arduino.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

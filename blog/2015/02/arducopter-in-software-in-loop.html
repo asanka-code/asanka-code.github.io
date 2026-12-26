@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2015/02/arducopter-in-software-in-loop.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>ArduCopter in Software-in-the-loop (SITL) | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2015">2015</a></p><article><h1>ArduCopter in Software-in-the-loop (SITL)</h1><p class="date"><time datetime="2015-02-17">17 February 2015</time> · <a href="https://recolog.blogspot.com/2015/02/arducopter-in-software-in-loop.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<div class="separator" style="text-align:center">
+<a href="../../assets/images/825d51018ad4bdcf5ae3b3f8.png"><img src="../../assets/images/825d51018ad4bdcf5ae3b3f8.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="320" height="256" border="0"></a></div>
+<div style="text-align:justify">
+While working on some MAVLink communication application related to ArduCopter, I was in need of communicating with the ArduCopter flight controller through it's USB cable. However, this approach is sometimes hard since it require us to have a dedicated flight controller for these experiments. Initially I was using the ArduCopter flight controller which is mounted on our ArduCopter but it is not practical to use it all the time in my work. So, I switched into run ArduCopter firmware on top of Linux by compiling it as a native application and run with the process called software-in-the-loop (SITL). In this article, I'm writing down the steps I followed to get ArduCoper running as SITL. I did all these things on a computer running Ubuntu 12.04 LTS.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b>(1)</b> First of all, let's get the ArduPilot source code. It's hosted in GitHub and therefore we can get the code using the following command.<br>
+<br>
+<b><span>git clone git://github.com/diydrones/ardupilot.git</span></b><br>
+<br>
+Then, we also should download the source code of a flight simulator called <a href="http://jsbsim.sourceforge.net/" target="_blank" rel="noopener noreferrer">JSBSIM</a>.<br>
+<br>
+<b><span>git clone git://github.com/tridge/jsbsim.git</span></b><br>
+<br>
+<b>(2)</b> Now, let's install some packages.<br>
+<br>
+<b><span>sudo apt-get install libtool automake autoconf libexpat1-dev</span></b></div>
+<div style="text-align:justify">
+<b><span><br>sudo apt-get install python-matplotlib python-serial python-wxgtk2.8 python-lxml<br> </span></b></div>
+<div style="text-align:justify">
+<b><span>sudo apt-get install python-scipy python-opencv ccache gawk git python-pip python-pexpect<br> </span></b></div>
+<div style="text-align:justify">
+<b><span>sudo pip install pymavlink MAVProxy</span></b><br>
+<br>
+<b>(3)</b> Set some paths by running the following commands in your terminal and then reload your <b>.bashrc</b> file. When, you run these commands, make sure that the paths are correct according the location of your downloaded <b>ArduPilot</b> and <b>JSBSim</b> source codes.<br>
+<br>
+<b><span>export PATH=$PATH:$HOME/ardupilot/Tools/autotest</span></b></div>
+<div style="text-align:justify">
+<b><span><br>export PATH=$PATH:$HOME/jsbsim/src</span></b></div>
+<div style="text-align:justify">
+<b><span><br>export PATH=/usr/lib/ccache:$PATH<br> </span></b></div>
+<div style="text-align:justify">
+<b><span>. ~/.bashrc</span></b><br>
+<br>
+<br>
+<b>(4)</b> Now move into the downloaded JSBSim source code directory and run the following command to build it.<br>
+<br>
+<b><span>cd jsbsim</span></b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b><span>./autogen.sh<br> </span></b></div>
+<div style="text-align:justify">
+<b><span>make</span></b><br>
+<br>
+<b>(5)</b> It's time to start ArduCopter on the SITL mode. Run the following command from the terminal. It will start ArduCopter and will popup some windows with different information. One of the most important windows of them is the 'Map' window which shows the location of the quadcopter in a map. <br>
+<br>
+<b><span>sim_vehicle.sh -v ArduCopter --console --map --aircraft test</span></b><br>
+<br>
+In case you see an error in the 'Console' window saying '<b>APM: PreArm: RC not calibrated</b>', you have to enter the following command in the Ardupilot prompt.<br>
+<br>
+<span><b>param set ARMING_CHECK 0</b></span><br>
+<br>
+Now, let's arm the quadcopter using following command.<br>
+<br>
+<b><span>arm throttle</span></b><br>
+<br>
+Let's load some waypoints to instruct the quadcopter to fly through them. Insert the following command which provides the path to a waypoint file inside ArduCopter source code. Make sure the path is correct.<br>
+<br>
+<b><span>wp load Tools/autotest/ArduPlane-Missions/CMAC-toff-loop.txt</span></b><br>
+<br>
+Quadcopter will not immediately start flying through the waypoints. To make it go, we have to switch it to the 'auto' mode and give some RC input using the following commands.<br>
+<br>
+<b><span>auto</span></b></div>
+<div style="text-align:justify">
+<b><span><br>rc 3 1500</span></b><br>
+<br>
+Now, you should notice that the quadcopter is flying through the provided waypoing in the 'Map' window. To stop this flying loop, we have to switch back to the stabilize mode and then give a land command.<br>
+<br>
+<span><b>stabilize<br>LAND</b></span><br>
+<br>
+That's it! :) However, if you feel like it's better to have simulated flights on your own starting location, you have to do, something little more. Just open the file '<b>ardupilot/Tools/autotests/locations.txt</b>' and a line like the following. The name given is something you like to call that place. First and second parameters are the latitude and longitude of the location. Third parameter is the altitude above sea level while the fourth parameter is the heading  direction which can be a value between 0 and 359.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<span><b>UCSC=6.902052468326728,79.86113727092743,10.84,0</b></span></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Now, when you start the simulation you can give the place name as a parameter to start from there as follows.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b><span>sim_vehicle.sh -L UCSC -v ArduCopter --console --map --aircraft test</span></b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Following figure shows the architecture of ArduCopter when running in the SITL  mode.</div>
+<div style="text-align:justify">
+<br></div>
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:center"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/824c970bf679382cec46fdef.png"><img src="../../assets/images/824c970bf679382cec46fdef.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="400" height="282" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">Source: http://dev.ardupilot.com</td></tr>
+</tbody></table>
+<div style="text-align:justify">
+</div>
+<div style="text-align:justify">
+</div>
+<div style="text-align:justify">
+</div>
+<div style="text-align:justify">
+<br>
+<b>References:</b><br>
+<br>
+[1] <a href="http://dev.ardupilot.com/wiki/setting-up-sitl-on-linux/">http://dev.ardupilot.com/wiki/setting-up-sitl-on-linux/</a> </div>
+<div style="text-align:justify">
+[2] <a href="https://groups.google.com/forum/#!topic/drones-discuss/FmloPLIPpyY">https://groups.google.com/forum/#!topic/drones-discuss/FmloPLIPpyY</a><br>
+[3] <a href="https://github.com/tridge/MAVProxy/issues/11">https://github.com/tridge/MAVProxy/issues/11</a></div>
+<div style="text-align:justify">
+[4] <a href="http://www.rcgroups.com/forums/showthread.php?t=2190616">http://www.rcgroups.com/forums/showthread.php?t=2190616</a></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<br></div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="../03/plotting-wifi-signal-strength-variation.html">Newer post</a><a href="flying-dreams.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2015/10/programming-esp8266-esp07-modules.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Programming ESP8266-ESP07 modules | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2015">2015</a></p><article><h1>Programming ESP8266-ESP07 modules</h1><p class="date"><time datetime="2015-10-20">20 October 2015</time> · <a href="https://recolog.blogspot.com/2015/10/programming-esp8266-esp07-modules.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<div style="text-align:justify">
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:left"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/13b22e352a8377108e83d1fa.jpg"><img src="../../assets/images/13b22e352a8377108e83d1fa.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="320" height="240" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">ESP8266-ESP07 module on the breadboard</td></tr>
+</tbody></table>
+We recently bought few of the cheap ESP8266-ESP07 modules from the market and wanted to try them. Initially, we had a huge challenge trying to understand how to program them following different tutorial and resources. Somehow finally we found the way. Since this is a completely new thing for many people, I decided to write the steps clearly for everybody's purpose. Here we go.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+(1) Download and install Arduino 1.6.5 version (go to build directory and type 'ant run').</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+(2) Start the Arduino IDE and then open the preferences menu. There's a text field for Additional Board Manager. Enter the following string in this field.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<a href="http://arduino.esp8266.com/stable/package_esp8266com_index.json">http://arduino.esp8266.com/stable/package_esp8266com_index.json</a></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+(3) Now open the Board Manager from Tools-&gt;Board menu, search for esp8266 platform and install it.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+(4) Now, go to the Tools-&gt;Board menu and select "Generic ESP8266 Module". Settings related to this board from the Tools menu should be configured as follows.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Flash Frequency: 40MHz</div>
+<div style="text-align:justify">
+CPU Frequency: 80MHz</div>
+<div style="text-align:justify">
+Upload Using: Serial</div>
+<div style="text-align:justify">
+Upload Speed: 115200</div>
+<div style="text-align:justify">
+Flash Mode: QIO</div>
+<div style="text-align:justify">
+Flash Size: 1M (512K SPIFFS)</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Now our Arduino IDE is ready.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+(5) Connect the ESP8266-ESP07 module with the USB-FDTI module as shown below.</div>
+<div style="text-align:justify">
+<br></div>
+
+
+<br>
+<table style="text-align:justify">
+  <tbody>
+<tr>
+    <th>ESP8266-ESP07</th>
+    <th>FDTI programmer</th>
+  </tr>
+<tr>
+    <td>Tx</td>
+    <td>Rx</td>
+  </tr>
+<tr>
+    <td>Rx</td>
+    <td>Tx</td>
+  </tr>
+<tr>
+    <td>GND</td>
+    <td>GND</td>
+  </tr>
+<tr>
+    <td>GPIO15</td>
+    <td>GND</td>
+  </tr>
+<tr>
+    <td>GPIO0</td>
+    <td>GND</td>
+  </tr>
+<tr>
+    <td>VCC</td>
+    <td>5V *</td>
+  </tr>
+<tr>
+    <td>CH_PD (EN)</td>
+    <td>5V *</td>
+  </tr>
+</tbody></table>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+* = connect two diodes to drop the voltage to 3.3v</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+(6) Connect the USB-FDTI module to a USB port of the PC where we run the Arduino IDE. From File menu go to <b>Examples-&gt;ESP8266WiFi-&gt;WiFiAccessPoint</b> sketch. Change the access point name given in the code to whatever we want.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Now, we can directory program it to the ESP8266 module but before clicking the Upload button of the Arduino IDE, disconnect the VCC supply from the module and connect again. Then only we can program it. Otherwise, it will throw an error. While the code is uploading, blue LED of the ESP8266 module will blink.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+(7) After the code is completed uploading, remove the GPIO0 pin from the GND connection. Then disconnect and reconnect the VCC of ESP8266-ESP07 from the FDTI VCC supply. Now, we can check whether the access point is up and running.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Open a Linux terminal and issue the following command which will list the ESSIDs of the access points in the vicinity together with their signal strengths.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<span><b>sudo iwlist wlan0 scanning | grep -e "ESSID:" -e "Signal level"</b></span></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+In this list, we should be able to see our new access point created by the ESP8266 module.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+(8) If we get connected to this access point using the correct password, then we can open a web browser and enter the IP address <b>http://192.168.4.1/</b> in the address bar. It should return a HTTP response saying <b>"You are connected"</b>.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b>References:</b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b>[1]</b><a href="https://www.youtube.com/watch?v=8J7zflVO8K0">https://www.youtube.com/watch?v=8J7zflVO8K0</a></div>
+<div style="text-align:justify">
+<b>[2]</b><a href="https://github.com/esp8266/Arduino#minimal-hardware-setup-for-bootloading-and-usage">https://github.com/esp8266/Arduino#minimal-hardware-setup-for-bootloading-and-usage</a></div>
+<div style="text-align:justify">
+<br></div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="3d-printer-in-score-lab.html">Newer post</a><a href="../09/debugging-digital-circuits-with-logic.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

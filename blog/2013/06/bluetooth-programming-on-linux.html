@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2013/06/bluetooth-programming-on-linux.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Bluetooth Programming On Linux | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2013">2013</a></p><article><h1>Bluetooth Programming On Linux</h1><p class="date"><time datetime="2013-06-15">15 June 2013</time> · <a href="https://recolog.blogspot.com/2013/06/bluetooth-programming-on-linux.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<div class="separator" style="text-align:center">
+<a href="../../assets/images/5601133126287d534dc8d4a5.jpg"><img src="../../assets/images/5601133126287d534dc8d4a5.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="200" height="200" border="0"></a></div>
+<br>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Sometimes we need to write programs that run on a PC and communicate with an external bluetooth capable device such as a smartphone. In such cases we need some good programming library which provide the necessary capabilities to access bluetooth hardware components in our PC easily. While looking for a good programming library for this task I came across a library called <a href="http://www.bluez.org/" target="_blank" rel="noopener noreferrer">Bluez</a>. It seems it has been widely used for Bluetooth programming in linux based environments. So, I decided to take a look at it.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+I tried it on a Ubuntu 12.04 system connected with a USB Bluetooth adaptor. First thing is to install the necessary packages. Give following commands to install those packages.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b><span><i>sudo apt-get install bluez<br>sudo apt-get install python-bluez</i></span></b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+After these library packages completes the installation, we will first check whether our hardware setup works. Connect the bluetooth adaptor to the USB port and turn On bluetooth. I had some problems with the default bluetooth manager that comes with Ubuntu 12.04 as I mentioned in my <a href="http://recolog.blogspot.kr/2013/06/problem-of-sending-files-from-android.html" target="_blank" rel="noopener noreferrer">previous post</a>. Therefore I use Blueman bluetooth manager to turn on/off and do anything with bluetooth on my PC.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+After turning bluetooth ON, first I checked whether every thing's fine by pairing my PC with a smartphone and sending and receiving some files. Then it's time to check our Bluez libray. Put the following code in the text editor and save as <b>bluez_test.py</b> somewhere in the file system.</div>
+<br>
+<pre style="text-align:left"><code>1:  import bluetooth  
+2:  target_name = "SHV-E210K"  
+3:  target_address = None  
+4:  nearby_devices = bluetooth.discover_devices()  
+5:  for bdaddr in nearby_devices:  
+6:    print bluetooth.lookup_name( bdaddr )  
+7:    if target_name == bluetooth.lookup_name( bdaddr ):  
+8:      target_address = bdaddr  
+9:      break  
+10:  if target_address is not None:  
+11:    print "found target bluetooth device with address ", target_address  
+12:  else:  
+13:    print "could not find target bluetooth device nearby"  
+</code></pre>
+<br>
+<div style="text-align:justify">
+Please note that the target name variable is set to the name of the external bluetooth device we are going to connect. "SHV-E210K" was the name of my smartphone for bluetooth connection. According to the program, it print the names of available Bluetooth 
+devices around and check whether our target device is available.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Now go to the location of the file from terminal and issue following command to run the python program.  </div>
+<br>
+<b>sudo python bluez_test.py</b><br>
+<br>
+<div class="separator" style="text-align:center">
+<a href="../../assets/images/3f7d493e661cfede29e5a031.png"><img src="../../assets/images/3f7d493e661cfede29e5a031.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="640" height="243" border="0"></a></div>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<div style="text-align:justify">
+If every thing is fine, it should print that target device is found just like the one shown above. That means simply our Bluez library is capable of accessing the Bluetooth adaptor and using it. Following link will be a good reference for learning to use Bluez library.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Reference:</div>
+<div style="text-align:justify">
+[1] <a href="http://people.csail.mit.edu/albert/bluez-intro/index.html">http://people.csail.mit.edu/albert/bluez-intro/index.html</a></div>
+<div style="text-align:justify">
+</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Enjoy with Bluetooth  programming on Linux! :)</div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="using-rtimer-in-contiki-for-more.html">Newer post</a><a href="problem-of-sending-files-from-android.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

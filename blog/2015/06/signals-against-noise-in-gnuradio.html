@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2015/06/signals-against-noise-in-gnuradio.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Signals against Noise in GNURadio | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2015">2015</a></p><article><h1>Signals against Noise in GNURadio</h1><p class="date"><time datetime="2015-06-02">2 June 2015</time> · <a href="https://recolog.blogspot.com/2015/06/signals-against-noise-in-gnuradio.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:center"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/1f02d981a17e76d1a90b99d3.png"><img src="../../assets/images/1f02d981a17e76d1a90b99d3.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="400" height="211" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">Figure - 1</td></tr>
+</tbody></table>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+In this article, I'm hoping to share a few more things I learned in GNURadio. To begin with, let's see what happens when a signal coming from a one source is mixed with another signal from another source. In particular, I'm adding a good signal with a noise generated from a noise source. Build the flow graph shown in figure-1 in GNURadio Companion (GRC) and it if needed, it's configuration file can be found <a href="https://gist.github.com/asanka-code/c821558e660d41e6edda" target="_blank" rel="noopener noreferrer">here</a>. You should notice that this time we are using three sliders, one to adjust the signal frequency, the second and third to adjust signal and noise amplitude. Our noise source is configured to generate some Gaussian noise in particular. We have plugged in a Waterfall sink and also an FFT sink. As you may have noticed in the flow graph, the FFT sink has become grey colored that means we have disabled that plot temporarily. We can enable and disable various blocks in the flow graph on the go. A block can be temporarily disconnected from the flow graph by right-click on the block and selecting 'disable' or 'enable' option. This option becomes handy where we need to try different parts of a flow graph without deleting the excess components which we may need later.</div>
+<div style="text-align:justify">
+<br></div>
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:center"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/4712fba8bb27768b03c6613d.png"><img src="../../assets/images/4712fba8bb27768b03c6613d.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="400" height="292" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">Figure - 2</td></tr>
+</tbody></table>
+<div style="text-align:justify">
+<br></div>
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:center"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/6b2019ccd5246a8263a1f274.png"><img src="../../assets/images/6b2019ccd5246a8263a1f274.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="400" height="256" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">Figure - 3</td></tr>
+</tbody></table>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Running the flow graph with Waterfall sink and FFT sink separately results in plots shown in <i>figure-2</i> and <i>figure-3</i>. Our three sliders will appear on top of the plots in each time. It is interesting to see how the increase of noise amplitude increases the noise floor making it's hard to find the signal. In <i>figure-2</i>, we can see a peak on top of the noise floor which is the signal. Similarly in <i>figure-3</i>, we can see a bright line which represent the signal. In this example, we had to enable and disable the two plots in order to view them separately. If we set them to display at the same time, sometimes the size of our screen may not be enough and most parts of the GUI windows will go out of the visible screen space. But, we have a solution for this which I explain in the next step.</div>
+<div style="text-align:justify">
+<br></div>
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:center"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/ee77b42c7c58c47d947d241b.png"><img src="../../assets/images/ee77b42c7c58c47d947d241b.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="400" height="238" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">Figure - 4</td></tr>
+</tbody></table>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+In order to easily view different GUI components such as FFT, Scope and Waterfall plots, we can arrange them into tabs in the window. For this purpose, first we should add a block called <i><b>WX GUI Nootebook</b></i>. Let's say we have to GUI plots currently in the flow graph which are a Waterfall Sink and an FFT sink. Double-click on the <i><b>WX GUI Notebook</b></i> block and in the 'Labels' field, add the content as <b>['Waterfall','FFT']</b>. Set the <i>ID</i> field as <i>Notebook</i>. Now, double-click on the <i><b>WX GUI Waterfall Sink</b></i> block and in it's <i>Notebook</i> field, add the line <i>notebook,0</i>. Similarly, open the <i><b>WX GUI FFT Sink</b></i> block and in the <i>Notebook</i> field, add the line <i>notebook,1</i>. An example flow graph is shown in <i>figure-4</i> and it's configuration file can be found <a href="https://gist.github.com/asanka-code/bc7e7cfddbe695789272" target="_blank" rel="noopener noreferrer">here</a>. Now, when we run the flow graph, we should be able to view the plots separately on different tabs as shown in <i>figure-5</i>. This is more convenient than displaying GUI components separately.</div>
+<div style="text-align:justify">
+<br></div>
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:center"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/6543f6e27ad16b2c551c5651.png"><img src="../../assets/images/6543f6e27ad16b2c551c5651.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="400" height="248" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">Figure - 5</td></tr>
+</tbody></table>
+<div style="text-align:justify">
+That's it!</div>
+<div style="text-align:justify">
+<br></div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="audio-signals-in-gnuradio.html">Newer post</a><a href="hands-on-gnuradio-companion.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

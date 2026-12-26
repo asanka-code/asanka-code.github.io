@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2013/03/system-programming-from-exciting-world.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>System Programming: From Exciting World of Linux to (exciting ??) World of Windows | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2013">2013</a></p><article><h1>System Programming: From Exciting World of Linux to (exciting ??) World of Windows</h1><p class="date"><time datetime="2013-03-20">20 March 2013</time> · <a href="https://recolog.blogspot.com/2013/03/system-programming-from-exciting-world.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+I was a Linux lover for a long time and used to do everything on Linux in my university academic works and research works back in Sri Lanka. However after moving to my new university, things changed so rapidly. Our research group is working mostly on Windows platform and therefore it is better for me to work on Windows just like others. In this way it's easier to work together.<br>
+<div>
+<br></div>
+<div class="separator" style="text-align:center">
+<a href="../../assets/images/6e73f0705200c82a27deaf65.jpg" style="margin-left:1em"><img src="../../assets/images/6e73f0705200c82a27deaf65.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="320" height="123" border="0"></a></div>
+<div>
+<br></div>
+<div>
+So, now I'm running on Windows 7. Initially it wasn't easy for me to adapt but now I'm feeling comfortable on Windows. In this very first semester there is a course on System Programming on Windows. Well, I have done so much system programming on Linux but Windows is new to me. So, I decided to take the course and see.</div>
+<div>
+<br></div>
+<div>
+In this course we are using the same C compiler which comes bundled with MS Visual Studio but without using the high-level application frameworks we are writing codes directly using Windows API. This way we get the understanding about the internal architecture and functionality of Windows OS.</div>
+<div>
+<br></div>
+<div>
+Here's how we create a new copy of a file using Windows API. Of course I have used some standard C library functions (i.e- printf() ) inside the code but if we want we can write those functionality also using much lower Windows API.</div>
+<div>
+<br>
+<pre style="text-align:left"><code>1:  /* Basic cp file copy program                */  
+2:  /* cpW file1 file2: Copy file1 to file2           */  
+3:  #include &lt;windows.h&gt; /* Always required for Windows */  
+4:  #include &lt;stdio.h&gt;  
+5:  #define BUF_SIZE 256 /* Increase for faster copy */  
+6:  int main(int argc, LPTSTR argv [])  
+7:  {  
+8:       HANDLE hIn, hOut; /* Input and output handles */  
+9:       DWORD nIn, nOut; /* Number bytes transferred */  
+10:       CHAR Buffer[BUF_SIZE];  
+11:       if (argc != 3) {  
+12:            printf ("Usage: cp file1 file2\n");  
+13:            return 1;  
+14:  }  
+15:  /* Create handles for reading and writing. Many     */  
+16:  /*     default values are used                */  
+17:  hIn = CreateFile (argv[1], GENERIC_READ, 0, NULL,  
+18:       OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, NULL);  
+19:  if (hIn == INVALID_HANDLE_VALUE) {  
+20:       printf ("Cannot open input file\n");  
+21:       return 2;  
+22:  }  
+23:  hOut = CreateFile (argv[2], GENERIC_WRITE, 0, NULL,  
+24:       CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL);  
+25:  if (hOut == INVALID_HANDLE_VALUE) {  
+26:       printf ("Cannot open output file\n");  
+27:       return 3;  
+28:  }  
+29:  /*     Input and output file handles are open.     */  
+30:  /*     Copy file. Note end-of-file detection      */  
+31:  while (ReadFile (hIn, Buffer, BUF_SIZE,     &amp;nIn, NULL) &amp;&amp; nIn &gt; 0)  
+32:       WriteFile (hOut, Buffer, nIn, &amp;nOut, NULL);  
+33:  /*     Deallocate resources, such as open handles */  
+34:       CloseHandle (hIn); CloseHandle (hOut);  
+35:       return 0;  
+36:  }  
+</code></pre>
+<br>
+Save this file as <b>cpW.c</b> in somewhere in your home directory. Additionally create a text file (eg- <b>file1.txt</b>) in the same place with some content. Open the Visual Studio command prompt and go to the place where these files are saved. Issue the following command to compile the program.<br>
+<br>
+<b>              <span> cl cpW.c</span></b><br>
+<br>
+Now there should be a file as <b>cpW.exe</b> in that directory. You can use that executable to create a new copy of our text file. Let's do that by using following way.<br>
+<br>
+<b>              <span> cpW file1.txt </span></b><b><span>file2.txt</span></b><br>
+<br>
+Now you will find the new text file <b>file2.txt</b> in the same directory with the same content of the first file. This is the very first program I had to write using Windows API. More interesting things will come ahead of time.<br>
+<br>
+I will write those new things I learn on Windows API in the future.<br>
+<div>
+<br></div>
+<br>
+<br></div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="the-ns-3-simulator.html">Newer post</a><a href="towards-intelligent-transportation.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

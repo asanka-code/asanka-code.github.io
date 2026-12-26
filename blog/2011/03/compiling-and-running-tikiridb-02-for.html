@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src https: http: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2011/03/compiling-and-running-tikiridb-02-for.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Compiling and running tikiridb-0.2 for Cooja Simulator | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2011">2011</a></p><article><h1>Compiling and running tikiridb-0.2 for Cooja Simulator</h1><p class="date"><time datetime="2011-03-21">21 March 2011</time> · <a href="https://recolog.blogspot.com/2011/03/compiling-and-running-tikiridb-02-for.html">Original on Blogspot</a></p><div class="entry"><div>Cooja is a network simulator that comes with the Contiki operating system. When we're working on sensor network applications that runs with Contiki operating system we always have to compile, run and check whether it works. For this purpose it's not a good idea to burn the application and OS to real hardware motes over and over again because the re-writability of the memory modules of the hardware may be limited. Therefore it's a good idea to use Cooja simulator as a pre-testing tool of our application programs. Here I write down the way to compile tikiridb to run on cooja simulator.<br>
+<br>
+<br>
+    We begin from downloading tikiridb 0.2 version from <a href="http://score.ucsc.lk/">http://score.ucsc.lk</a> and the daily snapshot code of the contiki from <a href="http://www.sics.se/contiki/">http://www.sics.se/contiki/</a>. We create a new directory somewhere in our Ubuntu machine and put the two downloaded source directories ("0.2" and "contiki-2.x") in that directory side by side. Now it's time to follow a sequence of instructions to reach our goal.<br>
+<br>
+1) Open the file "0.2/node/platform-modified/cooja/packetizer-arch.c" and put this function to the end of it.<br>
+<br>
+    void packetizer_arch_writeb(unsigned char c) {<br>
+        rs232_send(c);<br>
+    }<br>
+<br>
+2) Copy the "serial_forwarder" directory in "0.2/cooja/plugins/" to the "contiki-2.x/tools/cooja/apps/" directory.<br>
+<br>
+3) open file "contiki-2.x/tools/cooja/build.xml",<br>
+    1. As a child element of , add the following<br>
+          &lt;ant antfile="build.xml" dir="apps/serial_forwarder" target="clean" inheritAll="false"/&gt;   <br>
+<br>
+    2. As a child element of  add the following <br>
+         &lt;ant antfile="build.xml" dir="apps/serial_forwarder" target="jar" inheritAll="false"/&gt;<br>
+<br>
+4) open file "contiki-2.x/tools/cooja/config/external_tools_linux.config" and  replace the variable "DEFAULT_PROJECTDIRS" with,<br>
+    DEFAULT_PROJECTDIRS = [CONTIKI_DIR]/tools/cooja/apps/mrm;[CONTIKI_DIR]/tools/cooja/apps/mspsim;[CONTIKI_DIR]/tools/cooja/apps/avrora;[CONTIKI_DIR]/tools/cooja/apps/serial_forwarder<br>
+<br>
+5) Install additional packages that are needed to compile tikirisql(TikiriDB client).<br>
+   In the terminal type: <br>
+   # apt-get install flex bison<br>
+<br>
+6) Compile tikirisql client<br>
+   In the terminal type:<br>
+   # cd 0.2/gateway/tikirisql<br>
+   # make<br>
+<br>
+7) Open the file "0.2/test-apps/Makefile" with your favorite <br>
+   text editor and set the path to Contiki directory appropriately.<br>
+<br>
+8) Go to "contiki-2.x/tools/cooja" directory and type,<br>
+    ant clean<br>
+    ant run<br>
+   This will open the cooja simulator. Close it.<br>
+<br>
+9) Go to the directory "0.2/test-apps" and issue the command,<br>
+    make test-app.cooja TARGET=cooja<br>
+<br>
+10) Now our cooja simulator will start and get ready to run tikiridb. In the GUI of the opened cooja, we should follow the precedure as follows. In the dialog box for create new simulation, click "Create button". In the next create mote type window, click "Compile". when it's done click on "Create". Now in the add motes window enter 2 for number of motes and then click "Create and add" button.Now in the "simulation visualizer" window, right click on a mote and "open mote plugin for contiki" &amp;gt;&amp;gt; serial forwarder. Then in the serial forwarder window, keep the default port value it has and click "start". Then in the control panel, click "start". A simulation error window will come. Close it and goto the menu bar,<br>
+        file &amp;gt;&amp;gt; reload simulation &amp;gt;&amp;gt; keep random seeds. Now the serial forwader will be running. Start the control panel also.<br>
+<br>
+11) Go to the directory "0.2/gateway/tikirisql" and issue the command, <br>
+    ./tikirisql -H localhost -P 25601<br>
+   when you issue an sql query in the prompt and if it hangs without printing the data, there should be something wrong. Check whether the motes in the simulation are in within each others radio range. If not, drag them to closer.</div></div></article><nav class="pager" aria-label="Post navigation"><a href="its-about-msb430-sensor-mote.html">Newer post</a><a href="tikiridb-compiling-running-and.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

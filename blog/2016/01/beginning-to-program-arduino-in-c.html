@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src https: http: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2016/01/beginning-to-program-arduino-in-c.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Beginning to Program Arduino in C | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2016">2016</a></p><article><h1>Beginning to Program Arduino in C</h1><p class="date"><time datetime="2016-01-19">19 January 2016</time> · <a href="https://recolog.blogspot.com/2016/01/beginning-to-program-arduino-in-c.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<div style="text-align:justify">
+To write to a pin, we have to set that pin as an output pin. Then only we can write digital 1 or 0 to that pin. Suppose we need to set the value of Pin 5 in Port B to digital 1. This is how we do it.<br>
+<br>
+We need to import this header to have all the necessary macros<br>
+<b><span>#include &lt;avr/io.h&gt;</span></b><br>
+<br>
+Now we have to set the correct pin as an output pin. Whether a pin of a port is set to input or output is decided by the values in "Data Direction Register" of the particular port. The data direction register for the PortB is DDRB. So, to set the pin 5 of PortB as output, we have to set the corresponding pin in DDRB register to logic high. We do that in the following way.<br>
+<br>
+<b><span>DDRB |= _BV(DDB5);</span></b><br>
+<br>
+DDB5 is a macro which gives a byte where the bit that corresponds to PortB Pin5 is set to 1 while the other bits are 0. So, by making the above operation, we are setting the corresponding bit in DDRB register to 1 while making all the other bits to 0. It notify the system that PortB Pin5 is now an output pin.<br>
+<br>
+Tt's time to set the desired output value to the PortB Pin5. If we want to set it to<br>
+1, here's how we do it.<br>
+<br>
+<b><span>PORTB |= _BV(PORTB5);</span></b><br>
+<br>
+PORTB5 macro gives us a byte where the bit corresponds to Pin5 is set to 1 while all the other bits are 0. Therefore, the above operation sets the correct bit of the PORTB register to 1 making it's output value to 1.<br>
+<br>
+Similarly, we can set the output value of the PortB Pin5 to 0 by doing the following operation.<br>
+<br>
+<span><b>PORTB &amp;= ~_BV(PORTB5);</b></span><br>
+<br>
+Using the above techniques, we write a LED blink application for Arduino as follows.<br>
+<br>
+<div>
+<table><tbody>
+<tr><td><pre> 1
+ 2
+ 3
+ 4
+ 5
+ 6
+ 7
+ 8
+ 9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20</pre>
+</td><td><pre><span>#include &lt;avr/io.h&gt;</span>
+<span>#include &lt;util/delay.h&gt;</span>
+
+<span>#define BLINK_DELAY_MS 1000</span>
+
+<span style="font-weight:bold">int</span> <span style="font-weight:bold">main</span> (<span style="font-weight:bold">void</span>)
+{
+ <span>/* set pin 5 of PORTB for output*/</span>
+ DDRB <span>|=</span> _BV(DDB5);
+
+ <span style="font-weight:bold">while</span>(<span style="font-weight:bold">1</span>) {
+  <span>/* set pin 5 high to turn led on */</span>
+  PORTB <span>|=</span> _BV(PORTB5);
+  _delay_ms(BLINK_DELAY_MS);
+
+  <span>/* set pin 5 low to turn led off */</span>
+  PORTB <span>&amp;=</span> <span>~</span>_BV(PORTB5);
+  _delay_ms(BLINK_DELAY_MS);
+ }
+}
+</pre>
+</td></tr>
+</tbody></table>
+</div>
+<br>
+We can have a Makefile with the following content to compile and write the above C program into an Arduino Uno board.<br>
+<br>
+<div>
+<table><tbody>
+<tr><td><pre>1
+2
+3
+4
+5</pre>
+</td><td><pre><span style="font-weight:bold">all</span><span>:</span>
+ avr-gcc -Os -DF_CPU<span>=</span>16000000UL -mmcu<span>=</span>atmega328p -c -o blink.o blink.c
+ avr-gcc -mmcu<span>=</span>atmega328p blink.o -o blink
+ avr-objcopy -O ihex -R .eeprom blink blink.hex
+ avrdude -F -V -c arduino -p ATMEGA328P -P /dev/ttyACM0 -b 115200 -U flash:w:blink.hex
+</pre>
+</td></tr>
+</tbody></table>
+</div>
+<br>
+<b>References:</b><br>
+<br>
+<b>[1]</b><a href="https://balau82.wordpress.com/2011/03/29/programming-arduino-uno-in-pure-c/"> https://balau82.wordpress.com/2011/03/29/programming-arduino-uno-in-pure-c/</a><br>
+<br>
+<b>[2]</b><a href="https://iamsuhasm.wordpress.com/tutsproj/avr-gcc-tutorial/"> https://iamsuhasm.wordpress.com/tutsproj/avr-gcc-tutorial/</a><br>
+<br></div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="../02/installing-and-running-xv6-operating.html">Newer post</a><a href="using-adxl335-accelerometer-with-arduino.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

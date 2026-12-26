@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2014/10/matplotlib-for-plottiing-data-in.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>MatPlotLib for plottiing data in technical documents | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2014">2014</a></p><article><h1>MatPlotLib for plottiing data in technical documents</h1><p class="date"><time datetime="2014-10-15">15 October 2014</time> · <a href="https://recolog.blogspot.com/2014/10/matplotlib-for-plottiing-data-in.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<div style="text-align:justify">
+Around two months ago, I came across an awesome tool which we can use to visualize data graphically using various plots. That is a python library called <a href="http://matplotlib.org/" target="_blank" rel="noopener noreferrer">MatPlotLib</a>. Until then, I was relying on <a href="http://www.gnuplot.info/" target="_blank" rel="noopener noreferrer">GnuPlot</a> for drawing graphs in technical documents which has it's own syntax. However I found MatPlotLib more useful because of the language it comes with. As a Python fan, this is what I was waiting for. Moreover, I think different graphs we draw using MatPlotLib are much more beautiful and attractive than the graphs in GnuPlot.<br>
+<br>
+We can easily install MatPlotLib on Ubuntu using the following command.<br>
+<br>
+<b><span>sudo apt-get install python-matplotlib</span></b><br>
+<br>
+After the installation, we can start plotting data straightaway. Following two<br>
+sample python scripts are for drawing a graph and a pie chart. Open your favorite text editor and put the following contents in two files. Save those two files with two names as <b>graph.py</b> and <b>pie_chart.py</b> since they are python scripts. Now, just run those python scripts and it will come up with graphs in a new window. We can save those graphs into different file formats using the save button in this new window.<br>
+<br>
+<u><b>graph.py file</b></u> </div>
+<div style="text-align:justify">
+<br></div>
+<br>
+<div>
+<table><tbody>
+<tr><td><pre> 1
+ 2
+ 3
+ 4
+ 5
+ 6
+ 7
+ 8
+ 9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19</pre>
+</td><td><pre><span style="font-weight:bold">import</span> <span style="font-weight:bold">matplotlib.pyplot</span> <span style="font-weight:bold">as</span> <span style="font-weight:bold">plt</span>
+<span style="font-weight:bold">import</span> <span style="font-weight:bold">numpy</span> <span style="font-weight:bold">as</span> <span style="font-weight:bold">np</span>
+
+x <span>=</span> np<span>.</span>arange(<span style="font-weight:bold">10</span>)
+plt<span>.</span>plot(x, x, linestyle<span>=</span><span>"dashed"</span>, marker<span>=</span><span>"o"</span>)
+plt<span>.</span>plot(x, <span style="font-weight:bold">2</span> <span>*</span> x, linestyle<span>=</span><span>"dashed"</span>, marker<span>=</span><span>"o"</span>)
+plt<span>.</span>plot(x, <span style="font-weight:bold">3</span> <span>*</span> x, linestyle<span>=</span><span>"dashed"</span>, marker<span>=</span><span>"o"</span>)
+plt<span>.</span>plot(x, <span style="font-weight:bold">4</span> <span>*</span> x, linestyle<span>=</span><span>"dashed"</span>, marker<span>=</span><span>"o"</span>)
+
+plt<span>.</span>legend([<span>'y = x'</span>, <span>'y = 2x'</span>, <span>'y = 3x'</span>, <span>'y = 4x'</span>], loc<span>=</span><span>'upper left'</span>)
+
+<span>#labels</span>
+plt<span>.</span>xlabel(<span>"this is X"</span>)
+plt<span>.</span>ylabel(<span>"this is Y"</span>)
+
+<span>#title</span>
+plt<span>.</span>title(<span>"Simple plot"</span>)
+
+plt<span>.</span>show()
+</pre>
+</td></tr>
+</tbody></table>
+</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:center"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/ff1e3687dde9d5d61508527f.jpg"><img src="../../assets/images/ff1e3687dde9d5d61508527f.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="400" height="301" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center"><br></td></tr>
+</tbody></table>
+<u><b>pie_chart.py file</b></u> <br>
+<br>
+<br>
+<div>
+<table><tbody>
+<tr><td><pre> 1
+ 2
+ 3
+ 4
+ 5
+ 6
+ 7
+ 8
+ 9
+10
+11
+12
+13
+14</pre>
+</td><td><pre><span style="font-weight:bold">import</span> <span style="font-weight:bold">matplotlib.pyplot</span> <span style="font-weight:bold">as</span> <span style="font-weight:bold">plt</span>
+
+<span># The slices will be ordered and plotted counter-clockwise.</span>
+labels <span>=</span> [<span>'Frogs'</span>, <span>'Hogs'</span>, <span>'Dogs'</span>, <span>'Logs'</span>]
+sizes <span>=</span> [<span style="font-weight:bold">15</span>, <span style="font-weight:bold">30</span>, <span style="font-weight:bold">45</span>, <span style="font-weight:bold">10</span>]
+colors <span>=</span> [<span>'yellowgreen'</span>, <span>'gold'</span>, <span>'lightskyblue'</span>, <span>'lightcoral'</span>]
+explode <span>=</span> (<span style="font-weight:bold">0</span>, <span style="font-weight:bold">0.1</span>, <span style="font-weight:bold">0</span>, <span style="font-weight:bold">0</span>) <span># only "explode" the 2nd slice (i.e. 'Hogs')</span>
+
+plt<span>.</span>pie(sizes, explode<span>=</span>explode, labels<span>=</span>labels, colors<span>=</span>colors, autopct<span>=</span><span>'</span><span>%1.1f%%</span><span>'</span>, shadow<span>=</span><span>True</span>)
+
+<span># Set aspect ratio to be equal so that pie is drawn as a circle.</span>
+plt<span>.</span>axis(<span>'equal'</span>)
+
+plt<span>.</span>show()
+</pre>
+</td></tr>
+</tbody></table>
+</div>
+<br>
+<div class="separator" style="text-align:center">
+<a href="../../assets/images/b2cddbdc89dd222b5f08edfc.jpg" style="margin-left:1em"><img src="../../assets/images/b2cddbdc89dd222b5f08edfc.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="400" height="301" border="0"></a></div>
+<br>
+<br>
+Here is an excellent <a href="http://matplotlib.org/gallery.html" target="_blank" rel="noopener noreferrer">gallery</a> with so many examples. Happy plotting! :)</div>
+<div style="text-align:justify">
+<br></div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="messing-up-with-java-installation-on.html">Newer post</a><a href="three-visitors-to-wasn-lab.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

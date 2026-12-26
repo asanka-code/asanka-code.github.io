@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2011/12/installing-tinyos-in-ubuntu-1010.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Installing TinyOS in Ubuntu 10.10 | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2011">2011</a></p><article><h1>Installing TinyOS in Ubuntu 10.10</h1><p class="date"><time datetime="2011-12-07">7 December 2011</time> · <a href="https://recolog.blogspot.com/2011/12/installing-tinyos-in-ubuntu-1010.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<div class="separator" style="text-align:center">
+<a href="../../assets/images/8c264d72df8060ab7563322c.jpg"><img src="../../assets/images/8c264d72df8060ab7563322c.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="320" height="122" border="0"></a></div>
+<br>
+<br>
+<br>
+Even though almost all the works I was doing in sensor networks are implemented using Contiki OS, recently I had to install TinyOS and play with it as a course work. Therefore for the first time I used TinyOS and it seems OK. Even though NesC is a little bit painful than pure C used in Contiki, I think I can adapt to it.<br>
+<br>
+I thought to write down the steps I followed to install TinyOS in my machine before my memory get overwritten by something new. There are different variations of TinyOS available and its installation is little bit complicated. This is the way I did as I was instructed. Here I have set up the required tool chains for AVR micro-controller based platforms. There may be different packages required to compile for different other platforms.<br>
+<br>
+1) There are some repositories we have to put in our sources.list file to install TinyOS. Therefore add the two lines shown below to the sources.list file (/etc/apt/sources.list) of your Ubuntu system.<br>
+<br>
+<div id="internal-source-marker_0.6339161794328518" dir="ltr" style="text-align:justify">
+<b><span><span style="font-style:italic">deb </span><a href="http://tinyos.stanford.edu/tinyos/dists/ubntu"><span style="font-style:italic">http://tinyos.stanford.edu/tinyos/dists/ubuntu</span></a><span style="font-style:italic"> hardy main</span></span></b></div>
+<div dir="ltr" style="text-align:justify">
+<b><span><span style="font-style:italic">deb </span><a href="http://hinrg.cs.jhu.edu/tinyos"><span style="font-style:italic">http://hinrg.cs.jhu.edu/tinyos</span></a></span></b><span style="font-style:italic"><b><span> <span>oneiric main</span></span></b> </span></div>
+<br>
+<br>
+<br>
+<br>
+2) If you don't have synaptic package manager in your system, now it's better to install it before going further,<br>
+<br>
+<b><i>sudo apt-get update</i></b> <br>
+<b><i>sudo apt-get install synaptic</i></b>  <br>
+<br>
+3) Now in the terminal issue the following command to install TinyOS, (this step may take some time)<br>
+<br>
+<b><i>sudo apt-get install tinyos-2.1.1</i></b><br>
+<br>
+4) The next step is to install <b>avr-libc</b> package. But there's problem. When you follow the previous step, some of the tools comes with <b>avr-libc</b> gets installed an therefore some package inconsistency problems may occur. Therefore its better to remove those unnecessary additional packages came with TunyOS installation.<br>
+<br>
+<i><b>sudo apt-get remove avr-binutils-tinyos avr-gcc-tinyos</b></i><br>
+<br>
+5) Now lets install <b>avr-libc</b> package,<br>
+<br>
+<i><b>sudo apt-get install avr-libc</b></i><br>
+<br>
+6) Now open .bashrc file of your home directory and add the following line.<br>
+To open the file,<br>
+<br>
+<i><b> sudo gedit .bashrc</b></i><br>
+<br>
+Add the following line to the end of that file, save and close.<br>
+<br>
+<i><b>source /opt/tinyos-2.1.1/tinyos.sh</b></i><br>
+<br>
+7) Now python-dev package is required. So, we install it by issuing the command,<br>
+<br>
+<i><b>sudo apt-get install python-dev</b></i><br>
+<br>
+8) Python version of the system is written in a configuration file of TinyOS. Therefore we have to edit it to make it have the current python version. To find it enter the following in the terminal,<br>
+<br>
+<i><b>python --version</b></i><br>
+<br>
+There we can see the version of python. Open the configuration file by issuing the following command,<br>
+<br>
+<i><b>sudo gedit /opt/tinyos-2.1.1/support/make/sim.extra</b></i><br>
+<br>
+<br>
+There's a line in that file which starts as <b>PYTHON_VERSION</b>. Change it to have the correct python version in your system.<br>
+<br>
+<br>
+<br>
+Now we have installed TinyOS in our system. I will write a separate post about burning an example TinyOS application to a mote.<br>
+<br>
+<br></div></div></div></article><nav class="pager" aria-label="Post navigation"><a href="using-example-blick-application-in.html">Newer post</a><a href="../11/system-proxy-problem-in-ubuntu-1110.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

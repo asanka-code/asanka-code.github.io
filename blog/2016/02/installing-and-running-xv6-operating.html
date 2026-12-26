@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2016/02/installing-and-running-xv6-operating.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Installing and Running xv6 Operating System | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2016">2016</a></p><article><h1>Installing and Running xv6 Operating System</h1><p class="date"><time datetime="2016-02-21">21 February 2016</time> · <a href="https://recolog.blogspot.com/2016/02/installing-and-running-xv6-operating.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:left"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/c3822cca227f9469961367ca.png"><img src="../../assets/images/c3822cca227f9469961367ca.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="320" height="188" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">xv6 running on QEMU</td></tr>
+</tbody></table>
+<div style="text-align:justify">
+When learning advanced concepts of operating systems, it is interesting to look at the source code of a real operating system. However unfortunately, most of the open source operating system source codes are so huge and it is not an easy job to read the code and understand how certain things are implemented. In a situation like that, it is important to have something much smaller in size while providing all the necessary ingredients of a real operating system.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b>xv6</b> is an operating system developed by MIT for the exact same purpose. It is an implementation of the Unix version 6 using ANSI C language for x86 platforms. It is a great resource for learning operating systems and many universities all over the world have already used it in their courses. Here's how we run xv6 operating system on a QEMU virtual machine simply on top of a <b>64-bit Ubuntu 14.04 LTS</b> machine.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+First of all, we have to install some tools and packages on our Ubuntu Linux system as follows.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<span><b>sudo apt-get update<br>sudo apt-get install build-essential<br>sudo apt-get install gcc-multilib<br>sudo apt-get install qemu<br>sudo apt-get install git</b></span></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Now, let's download the source code of the xv6 operating system. MIT provided an official git repository to download the source code. However, I have cloned it into a my own repository on Github from where I will get it.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b><span>git clone https://github.com/asanka-code/xv6.git<br>cd xv6</span></b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+After moving into the directory with the source code, we need to make an important entry inside the Makefile. Therefore, find the line which has the QEMU command and update it to make it look like as follows.</div>
+<div style="text-align:justify">
+<b><span><br></span></b></div>
+<div style="text-align:justify">
+<b><span>QEMU = qemu-system-x86_64</span></b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Time to compile and run xv6 system on QEMU emulator.</div>
+<div style="text-align:justify">
+<b><span><br></span></b></div>
+<div style="text-align:justify">
+<b><span>make<br>make qemu</span></b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+This will startup a window with QEMU emulator and will start the shell prompt of xv6 operating system. </div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b>References:</b><br>
+<br>
+[1] Frans Kaashoek. <i>6.828 <a href="http://ocw.mit.edu/courses/electrical-engineering-and-computer-science/6-828-operating-system-engineering-fall-2012/" target="_blank" rel="noopener noreferrer">Operating System Engineering</a>, Fall 2012</i>. (Massachusetts Institute of Technology: MIT OpenCourseWare), <a href="http://ocw.mit.edu/courses/electrical-engineering-and-computer-science/6-828-operating-system-engineering-fall-2012" target="_blank" rel="noopener noreferrer">http://ocw.mit.edu</a> (Accessed 22 Feb, 2016). License: <a href="http://creativecommons.org/licenses/by-nc-sa/4.0/">Creative Commons BY-NC-SA</a><br>
+<br>
+[2] <a href="http://janfan.github.io/english-blog/english/2014/06/17/how-i-learn-os.html">http://janfan.github.io/english-blog/english/2014/06/17/how-i-learn-os.html</a><br>
+<br></div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="setting-up-mininet-network-emulator.html">Newer post</a><a href="../01/beginning-to-program-arduino-in-c.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

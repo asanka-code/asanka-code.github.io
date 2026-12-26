@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src https: http: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2020/04/encrypting-files-using-gnupg.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Encrypting Files Using GnuPG | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2020">2020</a></p><article><h1>Encrypting Files Using GnuPG</h1><p class="date"><time datetime="2020-04-21">21 April 2020</time> · <a href="https://recolog.blogspot.com/2020/04/encrypting-files-using-gnupg.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+This post shows how to use GnuPG to encrypt and decrypt files on a Linux environment.<br>
+<br>
+1. If you haven't created your GnuPG key pair yet, you can use the following commands to create them and view their details.<br>
+<br>
+Create a pair of GnuPG keys using the following command.<br>
+<br>
+<span><b>gpg --gen-key</b></span><br>
+<br>
+The keys and their relevant information are stored in .gnupg directory under your home directory. You can view the public keys in your keyring using the following command.<br>
+<br>
+<span><b>gpg --list-key</b></span><br>
+<br>
+You can view the private keys using the following command.<br>
+<br>
+<span><b>gpg --list-secret-keys</b></span><br>
+<br>
+2. Encrypting a file called "private-file.txt" can be done as follows. We can either specify a new name for the encrypted file or GnuPG will automatically name the new file by appending .gpg extension to the name of the plaintext file.<br>
+<br>
+<span><b>gpg --encrypt --recipient your.email@gdomain.com private-file.txt</b></span><br>
+<br>
+<b><span>gpg --output encrypted.gpg --encrypt --recipient your.email@gdomain.com private-file.txt</span></b><br>
+<br>
+3. Decrypting a file called "private-file.txt.gpg" can be done as follows. Similar to the previous case, we can either specify a name for the decrypted file or leave it to the default.<br>
+<br>
+<b><span>gpg --output private-file.txt --decrypt private-file.txt.gpg </span></b><br>
+<br>
+<span><b>gpg --decrypt encrypted.gpg &gt; private-file.txt</b></span><br>
+<br>
+4. Encrypting all the files in a directory can be done as follows.<br>
+<br>
+<b><span>gpg --encrypt-files --recipient </span></b><b><span><span><b>your.email@gdomain.com</b></span> /path/to/the/directory/*</span></b><br>
+<br>
+5. Decrypting all the .gpg files in a particular directory can be done as follows.<br>
+<br>
+<span><b>gpg --decrypt-files /path/to/the/directory/*.gpg</b></span><br>
+<br>
+<b>Resources: </b><br>
+<br>
+1. <a href="https://blog.ghostinthemachines.com/2015/03/01/how-to-use-gpg-command-line/">https://blog.ghostinthemachines.com/2015/03/01/how-to-use-gpg-command-line/</a><br>
+<br>
+2. <a href="https://www.gnupg.org/gph/en/manual.pdf">https://www.gnupg.org/gph/en/manual.pdf</a><br>
+<br>
+<div style="text-align:center">
+~*************~</div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="../../2021/03/enabling-hibernation-in-ubuntu-2004-lts.html">Newer post</a><a href="sending-secure-emails-with-openpgp.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

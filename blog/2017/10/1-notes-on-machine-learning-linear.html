@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2017/10/1-notes-on-machine-learning-linear.html"><link rel="stylesheet" href="../../assets/recolog.css"><script defer src="../../assets/math-config.js"></script><script defer src="../../assets/mathjax/es5/tex-chtml-full.js"></script><title>1. Notes on Machine Learning: Linear Regression | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2017">2017</a></p><article><h1>1. Notes on Machine Learning: Linear Regression</h1><p class="date"><time datetime="2017-10-05">5 October 2017</time> · <a href="https://recolog.blogspot.com/2017/10/1-notes-on-machine-learning-linear.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+
+
+<br>
+<div dir="ltr" style="text-align:left">
+Machine Learning is a hot topic these days since various kinds of applications rely on Machine Learning algorithms to get things done. While learning this topic, I will be writing my own notes about it as article serious in this blog for my own future reference. The contents might be highly abstract as this is not a tutorial aimed at somebody to learn Machine Learning by reading these notes.<br>
+<div dir="ltr" style="text-align:left">
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b>Definition:</b></div>
+<div style="text-align:justify">
+</div>
+<div style="text-align:justify">
+<br>
+According to the definition of <a href="https://en.wikipedia.org/wiki/Tom_M._Mitchell">Tom Mitchell</a>, Machine Learning is defined as  "<i>A computer program is said to learn from experience E with respect to some class of tasks T and performance measure P if its performance at tasks in T, as measured by P, improves with experience E.</i>" Basically, we are enabling computers to do things without explicitly programming them to do it.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b>Categories of Machine Learning:</b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+There are two broad categories of Machine Learning algorithms. The first is <i>Supervised Learning</i> and the second is <i>Unsupervised Learning</i>. There are various sub categorizations under these categories which can be illustrated as follows.</div>
+<div style="text-align:justify">
+<br></div>
+<div class="separator" style="text-align:center">
+<a href="../../assets/images/80ac45bfe4202df83c922b8e.jpg" style="margin-left:1em"><img src="../../assets/images/80ac45bfe4202df83c922b8e.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="311" height="320" border="0"></a></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b>Machine Learning Models:</b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+A model is a function (ie. hypothesis) \( h(x) \) which provides the output value \( y \) for a given input values \( x \)<i>, </i>based on previously given leaning dataset \( X \) and output set \( Y \). The input values \( x \)<i> </i>are called <i>features</i>. A hypothesis function in Linear Regression with one feature would look like the following.<br>
+$$ h(x) = \theta_{0} x_{0} + \theta_{1} x_{1} $$</div>
+<div style="text-align:justify">
+The first feature \( x_{0} \) is always set to 1 while the second feature \( x_{1} \) is actually the feature used in this model. The parameters \( \theta_{0} \) and \( \theta_{1} \) are the weight of the features to the final output and therefore, they are the values we are looking for in order to build the linear regression model for a specific dataset. The reason why we have an extra feature in the beginning which is always set to 1 is that it is easy to perform vecterized calculations (using matrices based tools) when we have it in that way.<br>
+<br>
+<b>Cost Function:</b><br>
+<br>
+In order to measure the accuracy of a particular hypothesis function, we use another function called <i>cost function</i>. It is actually, a <i>squared mean error function</i> between the difference of predicted output value and the true output value of the hypothesis. By adjusting the values of the parameters \( \theta_{0} \) and \( \theta_{1} \) in the hypothesis, we can minimize the cost function and make the hypothesis more precise.<br>
+$$J(\theta_{0},\theta_{1}) = \frac{1}{2m} \sum_{i=0}^{m} (h_\theta(x_i) - y_i)^{2}$$<br>
+<br>
+<b>Gradient Descent:</b><br>
+<br>
+In this algorithm, what we are doing is keep adjusting the parameters \( \theta_{0} \) and \( \theta_{1} \) until the Cost Function evetually becomes the minimum it can get. That means, we found the most accurate Model for the training dataset distribution. So, in order to adjust the parameters \( \theta_{0} \) and \( \theta_{1} \), we perform the following step over and over again for \( \theta_{0} \) and \( \theta_{1} \). In this equation, \( j \) is 0 and 1 in two steps.<br>
+$$\theta_{j} = \theta_{j} - \alpha \frac{\partial }{\partial \theta_{j}} J(\theta_{0},\theta_{1})$$<br>
+<br></div>
+<div style="text-align:center">
+~*********~</div>
+</div>
+</div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="irelands-space-week-in-2017.html">Newer post</a><a href="../09/upgrading-octave-to-latest-version-on.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src https: http: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2015/01/interacting-with-arduino-serial-out.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Interacting With Arduino Serial Out From Linux Terminal | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2015">2015</a></p><article><h1>Interacting With Arduino Serial Out From Linux Terminal</h1><p class="date"><time datetime="2015-01-02">2 January 2015</time> · <a href="https://recolog.blogspot.com/2015/01/interacting-with-arduino-serial-out.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<div style="text-align:justify">
+While testing a wireless transceiver module which is connected to an Arduino Uni board, I had to interact with the program running on the Arduino board. For that, the standard way available is the serial monitor in Arduino IDE. However I'm not happy with this serial monitor utility. I wanted to interact with it from my Linux terminal. After trying different options, finally the method I selected is 'CU' tool.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+We can install it from the terminal using the following command.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b><span>sudo apt-get install cu</span></b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+After plugging the Arduino Uno board into the computer through USB cable, it was shown as <b><span>/dex/ttyACM1</span></b>. Since my program in Arduino board communicate in serial with a baud rate of 57600, I can start interacting with the serial port through terminal using following command.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b><span>cu -l /dev/ttyACM1 -s 57600</span></b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+The way to exit from this tool is a bit weird. We have to enter the following key combination on the terminal to exit from the tool.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<span><b>~.</b></span></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+I hope this tool will be useful to me in the future works which involves serial communication with Arduino boards.</div>
+<div style="text-align:justify">
+<br></div>
+<hr>
+<div style="text-align:justify">
+<b>Note (2015-07-09):</b><br>
+In case we need to log this output into a file while the output is displaying on the screen, we can use the following command.<br>
+<b><span>cu -l /dev/ttyACM0 -s 9600 2&gt;&amp;1 | tee mylog.txt</span></b><br>
+<br>
+<br></div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="a-visit-to-kandy.html">Newer post</a><a href="system-beep-for-ubuntu-1204-lts.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

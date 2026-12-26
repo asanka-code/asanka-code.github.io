@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2016/03/a-new-system-call-to-xv6.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>A New System Call to xv6 | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2016">2016</a></p><article><h1>A New System Call to xv6</h1><p class="date"><time datetime="2016-03-07">7 March 2016</time> · <a href="https://recolog.blogspot.com/2016/03/a-new-system-call-to-xv6.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<div style="text-align:justify">
+<div class="separator" style="text-align:center">
+<a href="../../assets/images/9b27093ad8a692c9b68d335d.png"><img src="../../assets/images/9b27093ad8a692c9b68d335d.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="320" height="252" border="0"></a></div>
+In our explorations with xv6 operating system, adding a new system call is one of the most important activities that helps us to learn the internal working of the system call handling functionality of the operating system. In this blog post, I'm going to implement a system call called <b><span>getyear</span></b> which will return <b><span>1975</span></b> from the kernel always. the Unix version 6 was released in that year. Even though this system call does not do any useful thing, it shows us the necessary places in the source code of xv6 which we have to touch in this kind of business.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+We start this work from <b><span>syscall.h</span></b> file where a number is assigned to every system call in this xv6 system. As you can see, there are 21 system calls already defined in this file. Let's go ahead and add the following line to reserver a system call number for our own system call.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b><span>#define SYS_getyear  22</span></b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Now we have to do some additional work in <span><b>syscall.c</b></span> file related to the line we added in the header file above. So, open the C file. There's an array of function pointers inside this file with the function prototype <span><b>static int (*syscalls[])(void)</b></span>. It uses the numbers of system calls defined above as indexes for a pointer to each system call function defined elsewhere. At the end of this function pointer array, let's add the following line.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<span><b>[SYS_getyear]   sys_getyear,</b></span></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+This means, when a system call occurred with the system call number 22, the function pointed by the function pointer <span><b>sys_getyear</b></span> will be called. So, we have to implement this function. However, this file is not the place we are going to implement it. We will just put the function prototype here inside this file. So, find the suitable place inside this file and add the following line. You can see that all the other 21 system call functions are defined similarly.</div>
+<div style="text-align:justify">
+<span><b><br></b></span></div>
+<div style="text-align:justify">
+<span><b>extern int sys_getyear(void);</b></span></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Now, let's implement this actual system call function. There are two files inside xv6 system where system calls are defined. <span><b>sysproc.c</b></span> and <span><b>sysfile.c</b></span> are those two places. If you open and check, you will see that many system calls related to file system are located in <span><b>sysfile.c </b></span>while the rest is in <span><b>sysproc.c</b></span>. So, to implement our system call, we use the file <span><b>sysproc.c</b></span>. Open it and add the following function implementation at the end of the file.</div>
+<div style="text-align:justify">
+<br></div>
+<br>
+<div>
+<table><tbody>
+<tr><td><pre>1
+2
+3
+4
+5
+6</pre>
+</td><td><pre><span>// return the year of which the Unix version 6 was released</span>
+<span style="font-weight:bold">int</span>
+<span style="font-weight:bold">sys_getyear</span>(<span style="font-weight:bold">void</span>)
+{
+    <span style="font-weight:bold">return</span> <span style="font-weight:bold">1975</span>;
+}
+</pre>
+</td></tr>
+</tbody></table>
+</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Now we have just two little files to edit and these files will contain the interface for our user program to access the system call. Open the file called usys.S and add a line line the below at the end.<br>
+<br></div>
+<div style="text-align:justify">
+<b><span>SYSCALL(getyear)</span></b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Then, open the file called user.h and add the following line. This is the function that the user program will be calling. As you know now, there's no such a function implemented in the system. Instead, a call to the below function from a user program will be simply mapped to the system call number 22 which is defined as <span><b>SYS_getyear</b></span> preprocessor directive. The system knows what exactly is this system call and how to handle it.<br>
+<br>
+<b><span>int getyear(void);</span></b><br>
+<br>
+Having done all the above stuff, our xv6 operating system now contains a new system call. Let's write a user program which will try to make that new system call to see whether the xv6 kernel respond to it. I have previously written about how to add a user program to xv6. Refer <a href="adding-user-program-to-xv6.html" target="_blank" rel="noopener noreferrer">this blog post</a> to achieve it. Following those steps, add a user program but the content of the program should be as follows.</div>
+<div style="text-align:justify">
+<br>
+<br>
+<div>
+<table><tbody>
+<tr><td><pre> 1
+ 2
+ 3
+ 4
+ 5
+ 6
+ 7
+ 8
+ 9
+10
+11
+12
+13</pre>
+</td><td><pre><span>// #Asanka:</span>
+<span>// A simple program which just print something on screen</span>
+
+<span>#include "types.h"</span>
+<span>#include "stat.h"</span>
+<span>#include "user.h"</span>
+
+<span style="font-weight:bold">int</span>
+<span style="font-weight:bold">main</span>(<span style="font-weight:bold">void</span>)
+{
+ printf(<span style="font-weight:bold">1</span>, <span>"Unix V6 was released in the year %d</span><span style="font-weight:bold">\n</span><span>"</span>, getyear());
+ exit();
+}
+</pre>
+</td></tr>
+</tbody></table>
+</div>
+<br>
+<br>
+After adding this user program properly into the xv6 source code directly and making the necessary changes in Makefile, we can attempt to compile and run it. So, issue the following commands inside the source code directory of xv6.<br>
+<br>
+<span><b>make clean</b></span><br>
+<span><b>make</b></span><br>
+<br>
+Now, start the xv6 system on QEMU and wait till it boots up to the shell prompt. There you can issue <span><b>ls</b></span> command to see whether your user program is available. If yes, just go ahead and run the program. It should give you an output like the one shown in the above picture if everything went smoothly.<br>
+<br>
+References:<br>
+<br>
+[1] <a href="http://www.fotiskoutoulakis.com/2014/04/28/introduction-to-xv6-adding-a-new-system-call.html">http://www.fotiskoutoulakis.com/2014/04/28/introduction-to-xv6-adding-a-new-system-call.html</a><br>
+<br>
+[2] <a href="http://moss.cs.iit.edu/cs450/assign01-xv6-syscall.html">http://moss.cs.iit.edu/cs450/assign01-xv6-syscall.html</a></div>
+<div style="text-align:justify">
+<br></div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="paging-architecture-in-xv6-operating.html">Newer post</a><a href="adding-user-program-to-xv6.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

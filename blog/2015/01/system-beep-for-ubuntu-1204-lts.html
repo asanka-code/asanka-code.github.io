@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src https: http: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2015/01/system-beep-for-ubuntu-1204-lts.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>System beep for Ubuntu 12.04 LTS | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2015">2015</a></p><article><h1>System beep for Ubuntu 12.04 LTS</h1><p class="date"><time datetime="2015-01-01">1 January 2015</time> · <a href="https://recolog.blogspot.com/2015/01/system-beep-for-ubuntu-1204-lts.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<div style="text-align:justify">
+In recent Ubuntu versions, I noticed that system beep sound in the  terminal is disabled due to some reason. I searched how to re-enable it but it seems not that  easy. Finally I found some workaround for this problem from <a href="https://jgrande.blogspot.com/2012/06/terminal-bell-in-ubuntu-1204.html" target="_blank" rel="noopener noreferrer">this link</a>. So, in this post, I'm just writing down the steps I followed to enable system beep. Open a terminal and enter following commands. </div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b><span>pactl upload-sample /usr/share/sounds/ubuntu/stereo/bell.ogg bell.ogg</span></b></div>
+<div style="text-align:justify">
+<b><span><br></span></b></div>
+<div style="text-align:justify">
+<b><span>pactl load-module module-x11-bell display=:0.0 sample=bell.ogg</span></b></div>
+<div style="text-align:justify">
+<b><span><br></span></b></div>
+<div style="text-align:justify">
+<b><span>xset b 100</span></b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Now, system beep should work. I can try it by entering following line in the terminal  and enter.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b><span>echo -e '\a'</span></b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Following content can be saved as a shell script and used to continuously play system beep.</div>
+<div style="text-align:justify">
+<br></div>
+<br>
+<div>
+<table><tbody>
+<tr><td><pre>1
+2
+3
+4
+5
+6
+7
+8</pre>
+</td><td><pre><span>#---------------------------------------------------------------------</span>
+<span style="font-weight:bold">while</span> <span>[</span> 1 <span>]</span>
+<span style="font-weight:bold">do</span>
+<span style="font-weight:bold">        </span><span>echo</span> <span>"Welcome $count times"</span>
+        <span>echo</span> -e <span>'\a'</span>
+        sleep 0.5s
+<span style="font-weight:bold">done</span>
+<span>#---------------------------------------------------------------------</span>
+</pre>
+</td></tr>
+</tbody></table>
+</div>
+<div style="text-align:justify">
+<br></div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="interacting-with-arduino-serial-out.html">Newer post</a><a href="../../2014/12/sending-messages-between-two-nrf24l01.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

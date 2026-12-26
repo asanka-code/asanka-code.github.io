@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src https: http: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2020/03/setting-up-hibernation-on-ubuntu-1804.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Setting up Hibernation on Ubuntu 18.04 LTS | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2020">2020</a></p><article><h1>Setting up Hibernation on Ubuntu 18.04 LTS</h1><p class="date"><time datetime="2020-03-31">31 March 2020</time> · <a href="https://recolog.blogspot.com/2020/03/setting-up-hibernation-on-ubuntu-1804.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+The ability to hibernate the computer when we are done for the day and get back to where we left next time was a useful feature we had in Ubuntu sometime back by default. However, unfortunately, recent Ubuntu versions does not offer this feature off-the-shelf. Recently, I wanted to get this feature into my laptop running Ubuntu 18.04 version and following are the steps I followed. <br><br><b>1. Creating a swap file</b><br>
+<br>
+My laptop has 8GB of RAM. Therefore, we need to have a swap space of at least the same size of RAM. Since I didn't want to allocate a partition partition, I created a swap file as follows.<b><span> </span></b><br>
+<br>
+<b><span>sudo fallocate -l 8G /swapfile2<br>sudo chmod 600 /swapfile2<br>sudo mkswap /swapfile2<br>sudo swapon /swapfile2</span></b><br>
+<br>
+Append the following line to <b>/etc/fstab</b> file in your system.<br>
+<br><b><span>/swapfile2 none swap sw 0 0</span></b><br><br><b>2. Enabling hibernation</b><br>
+<br>
+Check the UUID of the device where swapfile is located using the following command. The UUID is a very long number that you can see in the output.<br>
+<br><span><b>sudo findmnt -no SOURCE,UUID -T /swapfile2</b></span><br><br>Install the following tool.<br>
+<br><b><span>sudo apt install uswsusp</span></b><br><br>
+Run the following command. When prompted, go ahead without a valid swap space by giving 'yes' as the response and then select the device partition where the swap file exists (don't select the swap file itself).<br>
+<br><b><span>sudo dpkg-reconfigure -pmedium uswsusp</span></b><br><br>
+I'm not sure whether I ran the following command next. Probably I did.<br>
+<br><span><b>sudo update-initramfs -u</b></span><br><br><b>3. Enabling the resume from hibernation at next boot</b><br><br>We need to update the <b>/etc/default/grub</b> file as follows.<br>
+<br><b><span>GRUB_CMDLINE_LINUX_DEFAULT="quiet splash resume=UUID=&lt;swap uuid&gt;"</span></b><br><br>
+The following is how mine looks like after the modification.<br>
+<br><b><span>GRUB_CMDLINE_LINUX_DEFAULT="quiet splash resume=UUID=cda0136e-ffd9-4a0c-8657-a6511517aa71"</span></b><br><br><b>4. Testing hibernation</b><br><br>Run the following command to hibernate your computer. When you turn the computer on next time, it should resume the execution from where you left it when you run the following command.<br>
+<br><span><b>sudo pm-hibernate</b></span><br><br><b>References:</b><br><br>1. <a href="https://askubuntu.com/questions/6769/hibernate-and-resume-from-a-swap-file">https://askubuntu.com/questions/6769/hibernate-and-resume-from-a-swap-file</a><br><br>2. <a href="https://askubuntu.com/questions/548015/ubuntu-14-04-sudo-pm-hibernate-doesnt-work">https://askubuntu.com/questions/548015/ubuntu-14-04-sudo-pm-hibernate-doesnt-work</a><br>
+<br>
+<div style="text-align:center">
+~******************~</div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="../04/sending-secure-emails-with-openpgp.html">Newer post</a><a href="../../2019/01/sending-samples-to-python-from-grc.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

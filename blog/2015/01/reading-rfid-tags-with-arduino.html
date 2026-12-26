@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2015/01/reading-rfid-tags-with-arduino.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Reading RFID tags with Arduino | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2015">2015</a></p><article><h1>Reading RFID tags with Arduino</h1><p class="date"><time datetime="2015-01-09">9 January 2015</time> · <a href="https://recolog.blogspot.com/2015/01/reading-rfid-tags-with-arduino.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<div class="separator" style="text-align:center">
+<a href="../../assets/images/f24c6c6b374aac5fd9e86d3a.jpg"><img src="../../assets/images/f24c6c6b374aac5fd9e86d3a.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="320" height="240" border="0"></a></div>
+<div style="text-align:justify">
+Last night I tried a little thing, following the details provided in this <a href="https://maniacbug.wordpress.com/2011/10/09/125khz-rfid-module-rdm630/" target="_blank" rel="noopener noreferrer">link</a>. I received a simple RFID reader module which I wanted to try by connecting to an Arduino board. According to the details provided in the above link, I succeeded in reading a passive RFID tag details. For my future reference, I'm writing it down in this article. The RFID module I used for this task is RDM6300 which comes as a small PCB together with externally pluggable coil for the antenna. We have to connect this gadget with an Arduino board to be able to access it from our Arduino program. Pin connectivity details of the device is as follows.</div>
+<div style="text-align:justify">
+<br></div>
+<table><tbody>
+<tr><td>Arduino pin<strong> </strong> </td>
+<td> <strong>  </strong>RFID module pin<strong> </strong> </td>
+</tr>
+<tr>
+<td> 2 </td>
+<td> LED</td>
+</tr>
+<tr>
+<td> 6 </td>
+<td> TX</td>
+</tr>
+<tr>
+<td> +5V </td>
+<td> +5V</td>
+</tr>
+<tr>
+<td> GND </td>
+<td> GND</td></tr>
+</tbody></table>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Pins of the RFID module can be identified from the following diagram.</div>
+<div style="text-align:justify">
+<br></div>
+<div class="separator" style="text-align:center">
+<a href="../../assets/images/ac1a62720babfc6fb2e091cb.jpg" style="margin-left:1em"><img src="../../assets/images/ac1a62720babfc6fb2e091cb.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="400" height="381" border="0"></a></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+After connecting the RFID module to the Arduino board, we have to program the Arduino board with a special firmware which can read RFID tag details. In <a href="https://maniacbug.wordpress.com/2011/10/09/125khz-rfid-module-rdm630/" target="_blank" rel="noopener noreferrer">Maniacbug's blog post</a>, there are two programs provided where first one just print the raw data read from RFID tags while the second one prints the correct TAG ID after making some processing with checksum calculations. I forked his codes from GIST for my purposes which can be accessed from following links.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Program 1: <a href="https://gist.github.com/asanka-code/224f98951f5f73ceda25">https://gist.github.com/asanka-code/224f98951f5f73ceda25</a></div>
+<div style="text-align:justify">
+Program 2: <a href="https://gist.github.com/asanka-code/3b0f7bed5f9a17a6e5fd">https://gist.github.com/asanka-code/3b0f7bed5f9a17a6e5fd</a></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Running the second program resulted in the following output in my serial monitor which shows the tag ID correctly.</div>
+<div style="text-align:justify">
+<br></div>
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:center"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/d5f6955190cbf2512df23add.png"><img src="../../assets/images/d5f6955190cbf2512df23add.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="400" height="240" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">Serial monitor output when reading a tag.</td></tr>
+</tbody></table>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<br></div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="programming-attiny85-mcu-using-arduino.html">Newer post</a><a href="a-visit-to-kandy.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

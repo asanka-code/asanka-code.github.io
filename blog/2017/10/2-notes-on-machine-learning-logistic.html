@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2017/10/2-notes-on-machine-learning-logistic.html"><link rel="stylesheet" href="../../assets/recolog.css"><script defer src="../../assets/math-config.js"></script><script defer src="../../assets/mathjax/es5/tex-chtml-full.js"></script><title>2. Notes on Machine Learning: Logistic Regression | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2017">2017</a></p><article><h1>2. Notes on Machine Learning: Logistic Regression</h1><p class="date"><time datetime="2017-10-17">17 October 2017</time> · <a href="https://recolog.blogspot.com/2017/10/2-notes-on-machine-learning-logistic.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+
+
+<br>
+<div dir="ltr" style="text-align:left">
+<br>
+<div dir="ltr" style="text-align:left">
+<div style="text-align:justify">
+Unlike regression problems where our objective is to predect a scalar value for a given set of values in features, in classification problems our objective is to decide a discrete value from a limited set of choices. Therefore, we are not going to use Linear Regression in classification problems. Based on how many categories we have to classify our input, we have two types of problems; binary classification and multiclass classification.</div>
+<div style="text-align:justify">
+<br></div>
+<div class="separator" style="text-align:center">
+<a href="../../assets/images/308968ec09d2551535c09919.png" style="margin-left:1em"><img src="../../assets/images/308968ec09d2551535c09919.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" border="0"></a></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+In binary classification problems, there are only two possible outputs for the classifier; 0 or 1. Then as it is obvious, multi-class classification problems can have multiple output values such as 0, 1, 2, .. however there's a descete set of values, not infinite. When solving these classification problems, we develop machine learning models which can solve binary classification problems. When we have multiple classes in a problem, we use multiple binary classification models to check for each class.<br>
+<br>
+<b>Logistic Regression:</b><br>
+<br>
+In order to maintain the prediction output between 0 and 1, we are using a zigmoid/logistic function as the hypothesis function. Therefore, we call this technique, Logistic Regression. Hypothesis function of the logistic regression is as follows.<br>
+$$h_\theta (x)=\frac{1}{1+e^{-\theta^T x}}$$<br>
+The vectorized representation of this hypothesis would look like the following.<br>
+$$h=g(X\theta)$$<br>
+For any input value in \(x\), this logistic regression hypothesis function outputs a value between 0 and 1. If the value is closer to 1, we can consider it as a classification to the class 1. Similarly, if the value is closer to 0, we can consider the classification as 0. On the other hand, we can consider the output value between 0 and 1 as a percentage probability to classify as the class 1. For example, if we receive the output 0.6, it means there's a \(60\%\) probability for the input data to be classified to class 1. Similarly, if we receive the output as 0.3, it means there's a \(30\%\) probability for the input data to be classified to class 1.<br>
+<br>
+<b>Cost Function:</b><br>
+<br>
+The cost function of the logistic regression is different from the cost function of the linear regression. This cost function is designed in a way where if the logistic regression model makes a prediction with a \(100\%\) accuracy, it generates a zero cost penalty while if it maks aprediction with a \(0\%\) accuracy, it generates an infinite penalty value.<br>
+$$J(\theta)=-\frac{1}{m}\sum_{i=1}^{m} [y^i log(h_\theta(x^i)) + (1-y^i) log(1-h_\theta(x^i))]$$<br>
+A vectorized implementation of the cost function would look like the following.<br>
+$$J(\theta)=\frac{1}{m}(-y^Tlog(h) - (1-y^T)log(1-h))$$<br>
+<br>
+<b>Gradient Decent:</b><br>
+<br>
+In order to adjust the parameter vector \(\theta\) untill it fits properly to the training data set, we need to perform gradient decent algorithm. Following line has to be repeated for each \(j\) simultaneuously which represent the parameters \(\theta\). In this gradient decent algorithm, \(\alpha\) is the learning rate.<br>
+$$\theta_j=\theta_j - \frac{\alpha}{m}\sum_{i=1}^{m}(h_\theta(x^i) - y^i)x_j^i$$<br>
+A vectorized implementation of the gradient decent algorithm would look like the following.<br>
+$$\theta = \theta - \frac{\alpha}{m}X^T(g(X\theta) - y)$$<br>
+<br>
+<b>Multiclass Classification:</b><br>
+<br>
+The above technique works for classifying data into two classes. When we encounter a multiclass classification problem, we should train a logistic regression model for each class. For example, if there are 3 classes, we need three logistic regression models trained to distinguish between the targetted class and the others. In this way, we can solve  multiclass classification problems using logistic regression.<br>
+<br>
+<b>Overfitting and Underfitting:</b><br>
+<br>
+Overfitting and Underfitting are two problems which can occur in both Linear Regression and Logistic Regression algorithms. The former problem occurs when our model fits too accurately to the training data set so that in does not represent the general case properly. The latter issue occurs when our model does not even properly fit to the training data set.<br>
+<br>
+<i>Regularization</i> is a nice technique to solve the problem of overfitting. What happens there is we maintain the values of \(\theta\) parameter vector in a smaller range in order to stop the learning model curve from adjusting too agressively. This is achieved by adding extra weights to the cost function. It prevents the medel from overfitting to the training dataset. We can use this technique in both linear regression and logistic regression.<br>
+<br>
+<b>Regularized Linear Regression:</b><br>
+<br>
+The gradient decent algorithm for the linear regression after adding regularization looks like the following. The two steps has to be repeated in each step of the gradient decent. There, \(j\) stands for 1, 2, 3, .. which represent each \(\theta\) parameter in the hypothesis. \(\lambda\) is the regularization parameter.<br>
+$$\theta_0 = \theta_0 - \alpha \frac{1}{m} \sum_{i=1}^{m}(h_\theta(x^i) - y^i) x_0^i$$<br>
+$$\theta_j = \theta_j - \alpha [(\frac{1}{m} \sum_{i=1}^{m}(h_\theta(x^i) - y^i) x_j^i) + \frac{\lambda}{m} \theta_j]$$<br>
+<br>
+<b>Regularized Logistic Regression:</b><br>
+<br>
+The gradient decent algorithm for the logistic regression after adding regularization looks like the following.<br>
+$$\theta_0 = \theta_0 - \alpha \frac{1}{m} \sum_{i=1}^{m}(h_\theta(x^i) - y^i) x_0^i$$<br>
+$$\theta_j = \theta_j - \alpha [(\frac{1}{m} \sum_{i=1}^{m}(h_\theta(x^i) - y^i) x_j^i) + \frac{\lambda}{m} \theta_j]$$<br>
+Of course, it looks like the regularized linear regression. However, it is important to remember that in this case, the hypotheis function \(h_\theta (x)\) is a logistic function unlike in the linear regression.<br>
+<br>
+<div style="text-align:center">
+~**********~ </div>
+<div style="text-align:center">
+<br></div>
+</div>
+</div>
+</div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="3-notes-on-machine-learning-basics-of.html">Newer post</a><a href="irelands-space-week-in-2017.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2012/09/simulating-wireless-networks-with.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Simulating Wireless Networks With GloMoSim | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2012">2012</a></p><article><h1>Simulating Wireless Networks With GloMoSim</h1><p class="date"><time datetime="2012-09-06">6 September 2012</time> · <a href="https://recolog.blogspot.com/2012/09/simulating-wireless-networks-with.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<div class="separator" style="text-align:center">
+<a href="../../assets/images/f8289d6ed11de6f1dd808bd1.gif"><img src="../../assets/images/f8289d6ed11de6f1dd808bd1.gif" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="400" height="215" border="0"></a></div>
+During my research seminar days I came across two important research papers which introduced me to a wireless network simulator which I hadn't use before. First paper was "<a href="http://ieeexplore.ieee.org/xpl/login.jsp?tp=&amp;arnumber=4394946&amp;url=http%3A%2F%2Fieeexplore.ieee.org%2Fxpls%2Fabs_all.jsp%3Farnumber%3D4394946" target="_blank" rel="noopener noreferrer">Hierarchical Geographic Multicast Routing for Wireless Sensor Networks</a>" presented by Ravinda while the other one was "<a href="http://ieeexplore.ieee.org/xpl/login.jsp?tp=&amp;arnumber=1348124&amp;url=http%3A%2F%2Fieeexplore.ieee.org%2Fxpls%2Fabs_all.jsp%3Farnumber%3D1348124" target="_blank" rel="noopener noreferrer">Design and analysis of a leader election algorithm for mobile ad hoc networks</a>" presented by Chathuranga. In both of these papers, the evaluations of their solutions are performed using the simulator called GloMoSim. So, I wanted to try this tool.<br>
+<br>
+<a href="http://pcl.cs.ucla.edu/projects/glomosim/" target="_blank" rel="noopener noreferrer">GloMoSim</a> is an even-driven, packet-level simulator. It is written using a language called PARSEC. The reason to use PARSEC is it is a language specially designed to implement simulators. GloMoSim comes with various implementations of routing protocols, MAC protocols, etc. Therefore it is pretty easy to setup a network and simulate different scenarios. In addition to those default features GloMoSim can be easily extended by adding our own protocols and applications for our research purposes.<br>
+<br>
+In this article I will write down the steps I followed to run a simple simulation starting from downloading GloMoSim source code. This <a href="https://rupeshkushwaha.blogspot.com/2009/10/glomosim-with-ubuntu.html" target="_blank" rel="noopener noreferrer">article</a> which I found while searching on the web helped me a lot. I installed and worked with GloMoSim on an Ubuntu 10.10 machine. So, here we go.<br>
+<br>
+1) Go to GloMoSim <a href="http://pcl.cs.ucla.edu/projects/glomosim/academic/download.html" target="_blank" rel="noopener noreferrer">download page</a> and download the  2.03 version which was the latest one available by the time I write this. Then extract the compressed directory to get the directory named as <i><b>glomosim-2.03</b></i>. Let's say you have extracted it to your desktop. <br>
+<br>
+2) Now open a terminal and go on to this uncompressed directory. Inside this directory there's a separate directory named as <b>parsec </b>which contains the PARSEC compiler which is used to compile GloMoSim. For Ubuntu, we use redhat-7.2 version of it. So go to this directory located at "<i>~/Desktop/glomosim-2.03/parsec/redhat-7.2/bin".</i><br>
+<br>
+<div>
+<i>  cd </i><i>~/Desktop/glomosim-2.03/parsec/redhat-7.2/bin</i></div>
+<br>
+This directory contains two files <b>parsecc </b>and <b>pcc</b>.<b> </b>Copy them to<i> /usr/bin</i> directory.<br>
+<div>
+<br></div>
+<div>
+<i>  sudo cp parsecc /usr/bin/</i></div>
+<div>
+<i>  sudo cp pcc /usr/bin/</i></div>
+<br>
+3) Now we need to add the directory path to the environmental variable. So, open the <b>.bashrc</b> file by issuing following command.<br>
+<br>
+<div>
+ <i> gedit ~/.bashrc</i></div>
+<br>
+Add the  following content to the end of this file.<br>
+<br>
+<div>
+<i>  PCC_DIRECTORY=~/Desktop/glomosim-2.03/parsec/redhat-7.2<br>  export PCC_DIRECTORY</i></div>
+<br>
+Now you have to restart the machine. To avoid restarting the machine, you may add that on the terminal instead of adding to the <b><i>.bashrc</i></b> file.<br>
+<br>
+4) It's time to compile GloMoSim. So, do the following.<br>
+<br>
+<div>
+  <i>cd ~/Desktop/glomosim-2.03/glomosim/main</i></div>
+<div>
+  <i>make</i></div>
+<br>
+If every things are done properly, you will see the compilation process. You have to wait until it completes. Then our initial works are over.<br>
+<br>
+5) Now we can run a sample simulation on GloMoSim. For that go to <i>bin</i> directory as follows.<br>
+<br>
+<div>
+ <i> cd ~/Desktop/glomosim-2.03/glomosim/bin</i></div>
+<br>
+There's a file named as <b><i>config.in</i></b> which contains the configurations of a simulation. Another file called <b><i>app.conf</i></b> contains the configurations of each node in the simulated network. You can find these two files in this current directory. GloMoSim use those configurations to simulate a network. Now lets run the default simulation configured in these files. So, issue the following command.<br>
+<br>
+<div>
+<i>  ./glomosim config.in </i></div>
+<br>
+You will see an output like the following on the terminal when the simulation runs.<br>
+<br>
+<div class="separator" style="text-align:center">
+<a href="../../assets/images/0e7a0f9145b0d3ae492364bc.png"><img src="../../assets/images/0e7a0f9145b0d3ae492364bc.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="640" height="361" border="0"></a></div>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+For our evaluation purposes, the statistics of the simulation is written to a file named as <b><i>glomo.stat</i></b> which we can open and view the data statistics.<br>
+<br>
+<i>  cat glomo.stat</i><br>
+<br>
+Contents of the file may look like the following.<br>
+<br>
+<div class="separator" style="text-align:center">
+<a href="../../assets/images/87d99c79e1980d336194b3f3.png"><img src="../../assets/images/87d99c79e1980d336194b3f3.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="640" height="288" border="0"></a></div>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+More details of the simulator can be found by reading through the <a href="http://pcl.cs.ucla.edu/projects/glomosim/" target="_blank" rel="noopener noreferrer">GloMoSim</a> website. Additionally those two configuration files I previously mentioned contains lot of comments which are pretty much self documenting. Therefore it's worth reading through all these things. <br>
+<br>
+I'm hoping to write another article about adding a new application layer functionality to simulated nodes in GloMoSim. Until then, that's all I got for now.</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="configuring-dhcp-server-on-ubuntu-1104.html">Newer post</a><a href="../08/mynas-struggle-two-girls-and-computer.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

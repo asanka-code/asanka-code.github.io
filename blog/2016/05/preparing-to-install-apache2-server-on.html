@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src https: http: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2016/05/preparing-to-install-apache2-server-on.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Preparing to install Apache2 server on Ubuntu 14.04 LTS | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2016">2016</a></p><article><h1>Preparing to install Apache2 server on Ubuntu 14.04 LTS</h1><p class="date"><time datetime="2016-05-15">15 May 2016</time> · <a href="https://recolog.blogspot.com/2016/05/preparing-to-install-apache2-server-on.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<div style="text-align:justify">
+Installing Apache server on Ubuntu is a very straightforward thing using the apt-get tool. However for my experiments, I wanted a dedicated virtual machine running on VMWare for this purpose. Following information are few things I wanted to do to my Ubuntu 14.04 virtual machine before I install Apache2 server on it. Since my host machine didn't have enough memory, I just gave 256 MB memory for the guest OS for this task.<br>
+<br>
+(1) Setting up a Ubuntu system to boot in to a Bash shell instead of starting GUI:<br>
+<br>
+<b><span>sudo vi /etc/default/grub</span></b><br>
+<br>
+edit the relevant line to look like the following.<br>
+<br>
+<b><span>#GRUB_CMDLINE_LINUX_DEFAULT="quiet splash"<br>GRUB_CMDLINE_LINUX_DEFAULT="text"</span></b><br>
+<br>
+To make the above change effective, run the following command and then restart the machine.<br>
+<br>
+<b><span>sudo update-grub<br>sudo reboot</span></b><br>
+<br>
+if we wanted to start the GUI desktop environment one day,<br>
+<br>
+<b><span>startx</span></b><br>
+<br>
+(2) To see what type of shell we are running, we can use the following command,<br>
+<br>
+<b><span>echo $SHELL</span></b><br>
+<br>
+(3) There are few useful tools which we can use to see the resource usage, etc of<br>
+our system.<br>
+<br>
+See the memory usage of the system.</div>
+<div style="text-align:justify">
+<br>
+<b><span>free -m</span></b><br>
+<br>
+See the i/o usage. there are various useful arguments which can be used to check various useful information with this command.</div>
+<div style="text-align:justify">
+<br>
+<b><span>vmstat</span></b><br>
+<br>
+See the processes and their system resource usage.</div>
+<div style="text-align:justify">
+<br>
+<b><span>top</span></b><br>
+</div>
+<div style="text-align:justify">
+See the processes, CPU and memory usage all in a one illustrative display</div>
+<div style="text-align:justify">
+<br>
+<b><span>sudo apt-get install htop<br>htop</span></b><br>
+<br>
+(4) Package management related important commands.<br>
+<br>
+Search for a package. this just lists all the packages that matches with the provided keyword.</div>
+<div style="text-align:justify">
+<br>
+<b><span>apt-cache search apache2</span></b><br>
+<br>
+Read the info of a particular package we found from the above command.</div>
+<div style="text-align:justify">
+<br>
+<span><b>apt-cache show apache2</b></span><br>
+<br>
+See a full list of all the packages installed in the system.</div>
+<div style="text-align:justify">
+<br>
+<b><span>dpkg -l</span></b><br>
+<br>
+It's better to use if with less command.</div>
+<div style="text-align:justify">
+<br>
+<span><b>dpkg -l | less</b></span><br>
+<br>
+When the less command is showing the output of "<span><b>dpkg -l</b></span>", we can search for a keyword there like we do in vim editor.</div>
+<div style="text-align:justify">
+<br>
+<b><span>/apache2</span></b> </div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+(5) Installing apache server.<br>
+<br>
+<span><b>sudo apt-get install apache2 apache2-doc apache2-utils</b></span><br>
+<br>
+Following command will show that our server has started and currently running.<br>
+<b><span><br>ps aux | grep apache</span></b><br>
+ </div>
+<div style="text-align:justify">
+Starting, stopping and restarting operations can be done with following commands.<br>
+<br>
+<b><span>sudo /etc/init.d/apache2 start<br>sudo /etc/init.d/apache2 stop<br>sudo /etc/init.d/apache2 restart</span></b><br>
+<br>
+or with following commands,<br>
+<br>
+<b><span>sudo service apache2 start<br>sudo service apache2 stop<br>sudo service apache2 restart</span></b><br>
+<br>
+(6) Visit the default home page and see. In order to do that, you can install a commandline web browser as follows.</div>
+<div style="text-align:justify">
+<br>
+<b><span>sudo apt-get install w3m</span></b><br>
+ </div>
+<div style="text-align:justify">
+Visit localhost and check whether we get the "it works" HTML page<b><span> </span></b><br>
+<b><span> </span></b></div>
+<div style="text-align:justify">
+<b><span>w3m localhost</span></b><br>
+<br>
+If you prefer a GUI web browser to see it, you can use your host OS web browser for this purpose. For that, first of all, check the IP address of your virtual machine.</div>
+<div style="text-align:justify">
+<br>
+<b><span>ifconfig</span></b><br>
+<br>
+Then open a web browser of your host OS and enter that IP address in the address bar. You should see the "it works" page in it.<br>
+<br>
+That's all folks!!!<br>
+<br>
+<b>References:</b><br>
+<br>
+[1] <a href="https://www.linode.com/docs/tools-reference/linux-system-administration-basics">https://www.linode.com/docs/tools-reference/linux-system-administration-basics</a><br>
+<br>
+[2] <a href="https://www.linode.com/docs/websites/apache/apache-web-server-on-ubuntu-14-04">https://www.linode.com/docs/websites/apache/apache-web-server-on-ubuntu-14-04</a><br>
+<br>
+[3] <a href="https://help.ubuntu.com/lts/serverguide/httpd.html">https://help.ubuntu.com/lts/serverguide/httpd.html</a></div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="setting-up-basic-virtual-host-on.html">Newer post</a><a href="prof-valentine-joseph.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

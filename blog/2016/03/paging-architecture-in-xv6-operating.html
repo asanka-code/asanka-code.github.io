@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2016/03/paging-architecture-in-xv6-operating.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Paging Architecture in xv6 Operating System | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2016">2016</a></p><article><h1>Paging Architecture in xv6 Operating System</h1><p class="date"><time datetime="2016-03-16">16 March 2016</time> · <a href="https://recolog.blogspot.com/2016/03/paging-architecture-in-xv6-operating.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:left"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/38e1544c5a8cdf7b46734e12.jpg"><img src="../../assets/images/38e1544c5a8cdf7b46734e12.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="320" height="303" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">xv6 paging architecture</td></tr>
+</tbody></table>
+<div style="text-align:justify">
+It is interesting to learn about how xv6 operating system manages it's memory address space using virtual and physical addresses. Since it is a little bit complicated functionality, I decided to write a little note on how paging is used in xv6 to manage memory. There is a separate chapter called <i>Page Tables</i> in the xv6 book provided by MIT. At the moment I write this, the latest version of this book is revision 8. That chapter in the book clearly describe the paging functionality with an illustration in Figure 2-1. To make my own description clear, I'm using an edited version of that figure in this blog post. In that figure, I have added a number sequence with the yellow color closer to the arrows as an index for my description which comes shortly.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+As we already know, each process running inside xv6 has an address space where every reference to a memory location is done using a virtual memory address. That means, there are no memory locations with such addresses in the physical memory. What happens is that the operating system with the help of a hardware component called MMU (memory management unit), is mapping those virtual memory addresses with real memory address in the physical memory. Such a functionality is achieved by breaking the physical memory into segments which we call <b>Pages</b>. Each process running inside xv6 has an address space which is mapped to pages in physical memory address space via MMU. Whenever a running process refers to a virtual memory address, the processor should go through a sequence of actions to find the real physical memory location which represent that virtual memory address.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Here's how this is organized. The xv6 has set up virtual to physical memory address resolution in two stages. First of all, there's something called <i><b>Page directory</b></i>. There's only one page directory in xv6 with 1024 entries (rows). Each entry in the page directory contains the index number of a <i><b>page table</b></i>. That means, there are 1024 page tables in xv6. The above figure illustrates this situation. It is important to know the composition of a virtual memory address. A virtual memory address has a length of 32 bits and and it can be considered as three components. Those are namely, a 10 bit long component called <i>Dir</i>, another 10 bit component called <i>Table</i> and finally a 12 bit long component called <i>Offset</i>. When such a virtual memory address is present, following list explains how it is converted to the physical address. Note that the number in the below list corresponds to the yellow colored arrow indexes in the above figure.</div>
+<div style="text-align:justify">
+<span><br></span></div>
+<div style="text-align:justify">
+<span>(1)</span> The 10 bit long Dir part of the virtual address can have a value starting from 0 to 2^10 (ie-1024). This value points to the specific entry in the 1024 entries long page directory.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<span>(2)</span> The value contained in that specific page directory entry has a number which is the index number of a specific page table. That means we can find the correct page table using that value in the page table entry. It is also evident that, we can have up to 1024 unique page tables since there are 1024 entries in the page directory.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<span>(3)</span> After finding the correct page table, we have to look at the second part of the virtual address to proceed. This second part of the virtual address called Table has a 10 bit long value and that means it can represent a value from 0 to 2^10 (1024). This value points to a specific entry in the selected page table. Inside this page table entry, we can find a 20 bit long value called PPN (physical page number). Moreover, it hints us that a page table has 1024 entries. </div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<span>(4)</span><b> </b>The value contained in the selected page table entry called PPN is what we want. <b>This value is the first 20 bits of the physical address</b>. </div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<span>(5)</span> Now we have found the first 20 bits of the physical memory address which should have 32 bits. That means we need to find 12 more bits of the physical address. But actually, <b>the Offset segment which had a 12 bit value in the virtual address is exactly the same value which is in the last 12 bits of the physical address</b>. So, we can directly take that value.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+That's how the system converts a given virtual memory address to a physical memory address. Page directory and page tables are stored in the physical memory and the processor automatically converts from virtual to physical addresses using these data structures and with the help of MMU hardware.</div>
+<div style="text-align:justify">
+<br></div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="programming-redbearlabs-ble-nano-using.html">Newer post</a><a href="a-new-system-call-to-xv6.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

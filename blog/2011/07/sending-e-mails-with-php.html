@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src https: http: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2011/07/sending-e-mails-with-php.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Sending e-mails with php | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2011">2011</a></p><article><h1>Sending e-mails with php</h1><p class="date"><time datetime="2011-07-05">5 July 2011</time> · <a href="https://recolog.blogspot.com/2011/07/sending-e-mails-with-php.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left"><div dir="ltr" style="text-align:left"><div dir="ltr" style="text-align:left"><div dir="ltr" style="text-align:left">Sending e-mails can be easily done using the mail() function provided by php. This function has  4 main parameters and an optional parameter.<br>
+<br>
+mail(arg1, arg2, arg3, arg4, arg5)<br>
+<br>
+arg1 = email address of the receiver<br>
+arg2 = subject string of the email<br>
+arg3 = body of the email message<br>
+arg4 = headers of the email message<br>
+<br>
+Following code segment demonstrates the use of this function.</div><br>
+<pre style="text-align:left"><code>1:  &lt;?php  
+2:  $email_recipient = "reciever@domain.com";  
+3:  $email_subject = "This is a test";  
+4:  $email_contents = "Hello, this is the content of this email message.";  
+5:  $email_sender = "sender@domain.com";  
+6:  $email_return_to = "sender@domain.com";  
+7:  $email_content_type = "text/html; charset=us-ascii";  
+8:  $email_client = "PHP/" . phpversion();  
+9:  $email_header = "From: " . $email_sender . "\r\n";  
+10:  $email_header .= "Reply-To: " . $email_return_to . "\r\n";  
+11:  $email_header .= "Return-Path: " . $email_return_to . "\r\n";  
+12:  $email_header .= "Content-type: " . $email_content_type . "\r\n";  
+13:  $email_header .= "X-Mailer: " . $email_client . "\r\n";  
+14:  $email_result = mail($email_recipient, $email_subject, $email_contents, $email_header);  
+15:  if ($email_result) {  
+16:       echo "E-mail sent successfully!";  
+17:  } else {  
+18:       echo "Failed to send e-mail!";  
+19:  }  
+20:  ?&gt;  
+</code></pre></div><br>
+Fill the receivers e-mail address with any valid email address. Then save this file in your apache servers www or htdocs directory with a file name ending with .php extension. Now access this file from a web browser. If every thing went fine the string <br>
+<pre style="text-align:left"><code>E-mail sent successfully!</code></pre></div>will appear.<br>
+However I noticed that when I sent this emails to a Gmail based email account, the e-mail doesn't get into the recipients inbox even though the script shows that the message has been sent. I think the Gmail server drops the message due to some reason. I have no idea about that. When I sent an email to an email server which runs <a href="http://www.zimbra.com/products/zimbra-open-source.html">Zimbra</a> email server, it worked fine. <br>
+<br>
+</div></div></div></article><nav class="pager" aria-label="Post navigation"><a href="running-tikiridb-with-micaz-motes.html">Newer post</a><a href="journey-to-bring-research-world-to-real.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

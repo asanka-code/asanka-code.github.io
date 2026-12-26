@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src https: http: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2016/04/rpl-routing-on-riot-native-platform.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>RPL Routing on RIOT Native Platform | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2016">2016</a></p><article><h1>RPL Routing on RIOT Native Platform</h1><p class="date"><time datetime="2016-04-20">20 April 2016</time> · <a href="https://recolog.blogspot.com/2016/04/rpl-routing-on-riot-native-platform.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<div style="text-align:justify">
+RPL is the de facto routing protocol to be used on low powered wireless devices such as Internet of Things (IoT) applications. Therefore it is the most important thing to try on an operating system designed to be run on low powered wireless network. Today I tried the RPL routing protocol implementation on RIOT OS and decided to write a short note about the steps I followed to get it done. It is important to note that I tried this on the native platform, so there's no any real wireless network in this scenario. It's just a set of virtual network interfaces on my Linux machine that interconnects the RIOT instances. Let's see.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b>(1)</b> Let's start 4 TAP interfaces on our machine.</div>
+<div style="text-align:justify">
+<span><b><br></b></span></div>
+<div style="text-align:justify">
+<span><b>cd RIOT</b></span></div>
+<div style="text-align:justify">
+<span><b>./dist/tools/tapsetup/tapsetup -c 4</b></span></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b>(2)</b> We will be using the <span><b>gnrc_networking</b></span> application for this trial. So, move into that directory and build the application.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<span><b>cd examples/gnrc_networking</b></span></div>
+<div style="text-align:justify">
+<span><b>make clean all</b></span></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b>(3)</b> Now we have to start 4 RIOT instances in 4 separate Linux terminals. In the first terminal, we start the first instance as follow.</div>
+<div style="text-align:justify">
+</div>
+<div style="text-align:justify">
+<span><b>make term PORT=tap0</b></span></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+On the second terminal,</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<span><b>make term PORT=tap1</b></span></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+On the third terminal,</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<span><b>make term PORT=tap2</b></span></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+On the fourth terminal,</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<span><b>make term PORT=tap3</b></span></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b>(4)</b> Now our RIOT instances are up and running on 4 different terminals. It's time to prepare the RPL boarder router. We choose the RIOT instance running in first terminal as the RPL boarder router. So, let's set an IP address for that instance.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+First of all, we just use the following command to get to know the name of the available network interface for this RIOT instance,</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<span><b>ifconfig</b></span></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Then, set an IP address as follows,</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<span><b>ifconfig 6 add 2001:db8::1</b></span></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b>(5)</b> Our boarder router is ready. We should now initialize RPL routing on all the RIOT instances by entering following command on each of the terminals. (note that the parameter given as 6 is the name of the networking interface on which RPL will be based on)</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<span><b>rpl init 6</b></span></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b>(6)</b> Now our all the RIOT instances are running RPL protocol but we don't have a real RPL network using a DODAG is not not available yet. For that, we should tell the boarder router that it is the root node of this routing tree as follows. Then it will automatically build the DODAG by communicating with the other nodes in the vicinity.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<span><b>rpl root 1 2001:db8::1</b></span></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b>(7)</b> To see the status of the network now, we can use the <span><b>rpl</b></span> command on each terminal. It will show some important details of each RIOT instance such as it's rank and the parent nodes IP address. It is interesting to see that </div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<span><b>rpl</b></span></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b>(8)</b> Let's ping from the second, third and fourth RIOT instances to the first instance and see whether the connectivity is available.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<span><b>ping6 2001:db8::1</b></span></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b>(9)</b> Let's try the UDP example on this network. We will run the UDP server on the first RIOT interface and UDP clients on the other RIOT instances.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+On first RIOT instance,</div>
+<div style="text-align:justify">
+</div>
+<div style="text-align:justify">
+<b><span>udp server start 80</span></b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+On any other RIOT instance,</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<span><b>udp send 2001:db8::1 80 hello</b></span></div>
+<div style="text-align:justify">
+</div>
+<div style="text-align:justify">
+<br>
+<b>(10)</b> To wrap up our work, let's remove the virtual network interfaces (TAP) we created on our Linux machine for this trial as follows.<br>
+<br>
+<span><b>../../dist/tools/tapsetup/tapsetup -d</b></span><br>
+<br>
+That's all folks!! :)</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b>References: </b></div>
+<div style="text-align:justify">
+[1] <a href="https://github.com/RIOT-OS/RIOT/wiki/Tutorial%3A-RIOT-and-Multi-Hop-Routing-with-RPL">https://github.com/RIOT-OS/RIOT/wiki/Tutorial%3A-RIOT-and-Multi-Hop-Routing-with-RPL</a></div>
+<div style="text-align:justify">
+<br></div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="../05/prof-valentine-joseph.html">Newer post</a><a href="udp-communication-example-in-riot.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

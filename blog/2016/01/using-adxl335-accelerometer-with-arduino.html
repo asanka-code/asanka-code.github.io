@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2016/01/using-adxl335-accelerometer-with-arduino.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Using ADXL335 Accelerometer with Arduino | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2016">2016</a></p><article><h1>Using ADXL335 Accelerometer with Arduino</h1><p class="date"><time datetime="2016-01-09">9 January 2016</time> · <a href="https://recolog.blogspot.com/2016/01/using-adxl335-accelerometer-with-arduino.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<div class="separator" style="text-align:center">
+<a href="../../assets/images/d98cacc9bf2b5606b76f6cd0.jpg"><img src="../../assets/images/d98cacc9bf2b5606b76f6cd0.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="320" height="180" border="0"></a></div>
+<div style="text-align:justify">
+Here's a very brief note about an analog accelerometer which I tried recently. It is ADXL335 which is a 3-axis accelerometer and can be very easily used with any microcontroller having three analog interfaces. I used an Arduino Uno board for this purpose. For this work, what I exactly used is a module which contains a ADXL335 chip with correct support circuit components. This module just have five output pins, which are VCC, GND, X, Y and Z.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Here's how we connect ADXL335 module with an Arduino Uno board. Connect the GND pin of ADXL335 with GND of Arduino, VCC pin of ADXL335 with 3.3v pin of Arduino and finally connect the X, Y and Z pins of the ADXL335 with the A0, A1 and A2 pins of the Arduino board. Then we are good to go. We can connect the Arduino board as usual and read the analog pins 0, 1 and 2 using the analogRead() function to get the raw output data of X, Y and Z pins from the accelerometer.</div>
+<div style="text-align:justify">
+<br></div>
+<div class="separator" style="text-align:center">
+<a href="../../assets/images/3cecb4eaad6baecdc655a08e.png" style="margin-left:1em"><img src="../../assets/images/3cecb4eaad6baecdc655a08e.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="320" height="211" border="0"></a></div>
+<div style="text-align:justify">
+Since the raw data readings from the analog pins provide values within a particular range according to the orientation of the accelerometer, we can get an idea of how it is oriented if we know the maximum and minimum values it can show. Additionally, there are some ways to calculate the exact angle as a degree value using these raw data. Following is such a code I used to see the orientation of the accelerometer in degrees. When you run it, serial monitor will show the orientation as degree values for the three axis.</div>
+<div style="text-align:justify">
+<br></div>
+<br>
+<div>
+<table><tbody>
+<tr><td><pre> 1
+ 2
+ 3
+ 4
+ 5
+ 6
+ 7
+ 8
+ 9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52</pre>
+</td><td><pre><span>//Analog read pins</span>
+<span style="font-weight:bold">const</span> <span style="font-weight:bold">int</span> xPin <span>=</span> <span style="font-weight:bold">0</span><span>;</span>
+<span style="font-weight:bold">const</span> <span style="font-weight:bold">int</span> yPin <span>=</span> <span style="font-weight:bold">1</span><span>;</span>
+<span style="font-weight:bold">const</span> <span style="font-weight:bold">int</span> zPin <span>=</span> <span style="font-weight:bold">2</span><span>;</span>
+
+<span>//The minimum and maximum values that came from</span>
+<span>//the accelerometer while standing still</span>
+<span>//You very well may need to change these</span>
+<span style="font-weight:bold">int</span> minVal <span>=</span> <span style="font-weight:bold">265</span><span>;</span>
+<span style="font-weight:bold">int</span> maxVal <span>=</span> <span style="font-weight:bold">402</span><span>;</span>
+
+
+<span>//to hold the caculated values</span>
+<span style="font-weight:bold">double</span> x<span>;</span>
+<span style="font-weight:bold">double</span> y<span>;</span>
+<span style="font-weight:bold">double</span> z<span>;</span>
+
+
+<span style="font-weight:bold">void</span> <span style="font-weight:bold">setup</span><span>(){</span>
+  Serial<span>.</span><span>begin</span><span>(</span><span style="font-weight:bold">9600</span><span>);</span> 
+<span>}</span>
+
+
+<span style="font-weight:bold">void</span> <span style="font-weight:bold">loop</span><span>(){</span>
+
+  <span>//read the analog values from the accelerometer</span>
+  <span style="font-weight:bold">int</span> xRead <span>=</span> analogRead<span>(</span>xPin<span>);</span>
+  <span style="font-weight:bold">int</span> yRead <span>=</span> analogRead<span>(</span>yPin<span>);</span>
+  <span style="font-weight:bold">int</span> zRead <span>=</span> analogRead<span>(</span>zPin<span>);</span>
+
+  <span>//convert read values to degrees -90 to 90 - Needed for atan2</span>
+  <span style="font-weight:bold">int</span> xAng <span>=</span> map<span>(</span>xRead<span>,</span> minVal<span>,</span> maxVal<span>,</span> <span>-</span><span style="font-weight:bold">90</span><span>,</span> <span style="font-weight:bold">90</span><span>);</span>
+  <span style="font-weight:bold">int</span> yAng <span>=</span> map<span>(</span>yRead<span>,</span> minVal<span>,</span> maxVal<span>,</span> <span>-</span><span style="font-weight:bold">90</span><span>,</span> <span style="font-weight:bold">90</span><span>);</span>
+  <span style="font-weight:bold">int</span> zAng <span>=</span> map<span>(</span>zRead<span>,</span> minVal<span>,</span> maxVal<span>,</span> <span>-</span><span style="font-weight:bold">90</span><span>,</span> <span style="font-weight:bold">90</span><span>);</span>
+
+  <span>//Caculate 360deg values like so: atan2(-yAng, -zAng)</span>
+  <span>//atan2 outputs the value of -π to π (radians)</span>
+  <span>//We are then converting the radians to degrees</span>
+  x <span>=</span> RAD_TO_DEG <span>*</span> <span>(</span>atan2<span>(-</span>yAng<span>,</span> <span>-</span>zAng<span>)</span> <span>+</span> PI<span>);</span>
+  y <span>=</span> RAD_TO_DEG <span>*</span> <span>(</span>atan2<span>(-</span>xAng<span>,</span> <span>-</span>zAng<span>)</span> <span>+</span> PI<span>);</span>
+  z <span>=</span> RAD_TO_DEG <span>*</span> <span>(</span>atan2<span>(-</span>yAng<span>,</span> <span>-</span>xAng<span>)</span> <span>+</span> PI<span>);</span>
+
+  <span>//Output the caculations</span>
+  Serial<span>.</span><span>print</span><span>(</span><span>"x: "</span><span>);</span>
+  Serial<span>.</span><span>print</span><span>(</span>x<span>);</span>
+  Serial<span>.</span><span>print</span><span>(</span><span>" | y: "</span><span>);</span>
+  Serial<span>.</span><span>print</span><span>(</span>y<span>);</span>
+  Serial<span>.</span><span>print</span><span>(</span><span>" | z: "</span><span>);</span>
+  Serial<span>.</span><span>println</span><span>(</span>z<span>);</span>
+
+  delay<span>(</span><span style="font-weight:bold">100</span><span>);</span><span>//just here to slow down the serial output - Easier to read</span>
+<span>}</span>
+</pre>
+</td></tr>
+</tbody></table>
+</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Further details of the ADXL335 accelerometer and the description of the above code can be found in the original place from where I learned it. Those places are given as references in the following section.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b>References:</b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+[1] The original source of the above code I have used. <br>
+<a href="http://bildr.org/2011/04/sensing-orientation-with-the-adxl335-arduino/">http://bildr.org/2011/04/sensing-orientation-with-the-adxl335-arduino/</a></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+[2] A good place to understand what is an accelerometer, Gyro and how to select a suitable one for a project.<br>
+<a href="https://www.sparkfun.com/pages/accel_gyro_guide">https://www.sparkfun.com/pages/accel_gyro_guide</a></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<br></div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="beginning-to-program-arduino-in-c.html">Newer post</a><a href="a-talk-by-nuwan-senaratne-from-facebook.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

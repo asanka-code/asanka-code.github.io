@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2017/07/writing-in-sinhala-using-latex-follow.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Writing in Sinhala (සිංහල) using Latex (a follow up post) | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2017">2017</a></p><article><h1>Writing in Sinhala (සිංහල) using Latex (a follow up post)</h1><p class="date"><time datetime="2017-07-17">17 July 2017</time> · <a href="https://recolog.blogspot.com/2017/07/writing-in-sinhala-using-latex-follow.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<div style="text-align:justify">
+Sometime back, I wrote a blog post about preparing Latex documents with Sinhala language [<a href="http://recolog.blogspot.ie/2016/08/preparing-latex-documents-in-sinhala.html" target="_blank" rel="noopener noreferrer">1</a>]. I received very good feedbacks for that post and encouraged me to explore more. However recently, I came across a question posted in Stack Exchange regarding Latex documents in Sinhala [<a href="https://tex.stackexchange.com/questions/359933/typing-in-sinhala" target="_blank" rel="noopener noreferrer">2</a>]. The nice thing was that my original blog post was mentioned in that thread. I jumped in and tried to help the person who raised the question. This attempt helped myself to understand another important thing which is about how to use any Sinhala font we want in our Latex documents.<br>
+<br>
+In this article, I decided to write down those simple steps of getting a Sinhala Latex document with our favorite Sinhala font for my future reference. Here we go.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b>(1)</b> First of all, we need Latex with all the packages installed in our computer. I'm using a 64-bit Ubuntu 16.04 LTS machine. I can use the following command on the terminal to install Latex with all the packages.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b><span>sudo apt-get install textlive-full</span></b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b>(2)</b> Now, open your favorite text editor and create a file with the name <i><b>my-example.tex</b></i> and save it in some directory (folder). This is the file where we will put our text contents.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b>(3)</b> Now, you need to put the Sinhala font file in the directory. I'm going to use the fond called <i>Iskoola Potha</i>. It comes as a file with the file extension <i>ttf</i>. If you want the same file I used, you can download it from <a href="http://www.download.aluth.lk/2015/01/iskoola-pota-font-download.html" target="_blank" rel="noopener noreferrer">here [5]</a>. I renamed the font file name to be <i><b>iskoola-pota.ttf</b></i>.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b>(4)</b> Now, everything is set for us to write our Sinhala contents in the Latex file. Open the <i><b>my-example.tex</b></i> file and put the following content there.</div>
+<div style="text-align:justify">
+<br></div>
+<br>
+<div>
+<table><tbody>
+<tr><td><pre> 1
+ 2
+ 3
+ 4
+ 5
+ 6
+ 7
+ 8
+ 9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24</pre>
+</td><td><pre><span style="font-weight:bold">\documentclass</span><span>[12pt]</span><span>{</span>article<span>}</span>
+
+<span style="font-weight:bold">\usepackage</span><span>[a4paper,left=2.5cm, right=2.5cm, top=2.5cm, bottom=2.5cm]</span><span>{</span>geometry<span>}</span>
+<span style="font-weight:bold">\usepackage</span><span>{</span>fontspec,xltxtra,xunicode<span>}</span>
+
+<span style="font-weight:bold">\setmainfont</span><span>[Extension=.ttf, Language=Sinhala, BoldFont=iskoola-pota, ItalicFont=iskoola-pota]</span><span>{</span>iskoola-pota<span>}</span>
+
+<span style="font-weight:bold">\title</span><span>{</span>මාතෘකාව මෙතන ලියන්න<span>}</span>
+<span style="font-weight:bold">\author</span><span>{</span>අසංක සායක්කාර<span>}</span>
+<span style="font-weight:bold">\date</span><span>{</span>2017-07-16<span>}</span>
+
+<span style="font-weight:bold">\begin</span><span>{</span>document<span>}</span>
+
+<span style="font-weight:bold">\maketitle</span>
+
+<span style="font-weight:bold">\section</span><span>{</span>සිංහල<span>}</span>
+
+මේ මම සිංහලෙන් සකස් කල ලිපියක්. මෙය සකස් කිරිඉමට මම <span style="font-weight:bold">\bf</span><span>{</span>ලේටෙක්<span>}</span> මෘදුකාංගය පාවිච්චි කලා. එය ඉතාම ප්‍රයෝජනවත් මෙවලමක් මට.
+
+<span style="font-weight:bold">\section</span><span>{</span>English<span>}</span>
+
+Some English here and there.
+
+<span style="font-weight:bold">\end</span><span>{</span>document<span>}</span>
+</pre>
+</td></tr>
+</tbody></table>
+</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b>(5)</b> It's time to generate the PDF file and see how it looks like. Run the following command from the terminal for that.<br>
+<br>
+<b><span>xelatex my-example.tex</span></b><br>
+<br>
+Now, you may notice that there's a PDF file generated in the local directory where you had your Latex and TTF files. Open the PDF file to see your output.<br>
+<br>
+<div class="separator" style="text-align:center">
+<a href="../../assets/images/ce4f3cea9641899095cd0fe0.png" style="margin-left:1em"><img src="../../assets/images/ce4f3cea9641899095cd0fe0.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="400" height="222" border="0"></a></div>
+<br></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b>References:</b><br>
+<br>
+<b>[1]</b> <a href="http://recolog.blogspot.ie/2016/08/preparing-latex-documents-in-sinhala.html">http://recolog.blogspot.ie/2016/08/preparing-latex-documents-in-sinhala.html</a><br>
+<b>[2]</b> <a href="https://tex.stackexchange.com/questions/359933/typing-in-sinhala">https://tex.stackexchange.com/questions/359933/typing-in-sinhala</a><br>
+<b>[3]</b> <a href="https://www.icta.lk/fonts/">https://www.icta.lk/fonts/</a><br>
+<b>[4]</b> <a href="http://studentlanka.com/2012/03/03/download-sinhala-and-tamil-unicode-fonts-free/">http://studentlanka.com/2012/03/03/download-sinhala-and-tamil-unicode-fonts-free/</a></div>
+<div style="text-align:justify">
+<b>[5]</b> <a href="http://www.download.aluth.lk/2015/01/iskoola-pota-font-download.html">http://www.download.aluth.lk/2015/01/iskoola-pota-font-download.html</a></div>
+<div style="text-align:justify">
+<br></div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="inspectrum-tool-to-inspect-signals-from.html">Newer post</a><a href="../04/openssl-on-linux-terminal-for.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

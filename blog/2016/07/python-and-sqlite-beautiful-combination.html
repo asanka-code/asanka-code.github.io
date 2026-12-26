@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src https: http: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2016/07/python-and-sqlite-beautiful-combination.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Python and SQLite: A beautiful combination | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2016">2016</a></p><article><h1>Python and SQLite: A beautiful combination</h1><p class="date"><time datetime="2016-07-31">31 July 2016</time> · <a href="https://recolog.blogspot.com/2016/07/python-and-sqlite-beautiful-combination.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<div style="text-align:justify">
+When building small systems which do nice and interesting things, I prefer keeping the implementation as simple as possible. I don't like the philosophy of many people who think too much ahead of time and try to make things work in future requirements too. I like look at problems in a computer scientists perspective than a software engineers perspective. Today I had to build a simple prototype of a system which needs a small back-end database and some simple interactions with it from a front-end. So, without thinking twice, I went for Python as the programming language and SQLite as the database. Simple and easy.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+This is a brief note about using Python to interact with SQLite database.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Let's install the sqlite client program first. I'm working on a Ubuntu 16.04 LTS machine.</div>
+<div style="text-align:justify">
+<b><span>sudo apt-get install sqlite3 libsqlite3-dev</span></b></div>
+<div style="text-align:justify">
+</div>
+<div style="text-align:justify">
+</div>
+<div style="text-align:justify">
+</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+We can start sqlite3 tool with a name for our database file as follows. The file name is test.db in this case. </div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b><span>sqlite3 test.db</span></b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Let's create a simple table and insert some data to it as follows in the prompt.</div>
+<div style="text-align:justify">
+<b><span><br></span></b></div>
+<div style="text-align:justify">
+<b><span>CREATE TABLE Cars(Id INT, Name TEXT, Price INT); </span></b></div>
+<div style="text-align:justify">
+<b><span>INSERT INTO Cars VALUES(1,'Audi',52642);<br>INSERT INTO Cars VALUES(2,'Volvo',12345);</span></b><br>
+<br></div>
+<div style="text-align:justify">
+We can query the data we inserted as follows. <br>
+<br></div>
+<div style="text-align:justify">
+<b><span>SELECT * FROM Cars;</span></b></div>
+<div style="text-align:justify">
+<br>
+Additionally, we can check the currently created tables and their scheme using following commands.<br>
+<br>
+<span><b>.tables</b></span><br>
+<br>
+<span><b>.schema</b></span> <br>
+<br>
+Once we are ready to exit, give the following command on the prompt to exit from the sqlite3 tool.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b><span>.exit</span></b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Now open a text editor and insert the following python program into it. Save it as <b>sqlite-program.py</b> for the program name.</div>
+<div style="text-align:justify">
+<br></div>
+<br>
+<div>
+<table><tbody>
+<tr><td><pre> 1
+ 2
+ 3
+ 4
+ 5
+ 6
+ 7
+ 8
+ 9
+10
+11
+12
+13
+14
+15
+16
+17
+18</pre>
+</td><td><pre><span>#!/usr/bin/python</span>
+
+<span style="font-weight:bold">import</span> <span style="font-weight:bold">sqlite3</span>
+
+conn <span>=</span> sqlite3<span>.</span>connect(<span>'test.db'</span>)
+
+<span style="font-weight:bold">print</span> <span>"Opened database successfully"</span>;
+
+cursor <span>=</span> conn<span>.</span>execute(<span>"SELECT * FROM Cars"</span>)
+
+<span style="font-weight:bold">for</span> row <span style="font-weight:bold">in</span> cursor:
+   <span style="font-weight:bold">print</span> <span>"id = "</span>, row[<span style="font-weight:bold">0</span>]
+   <span style="font-weight:bold">print</span> <span>"name = "</span>, row[<span style="font-weight:bold">1</span>]
+   <span style="font-weight:bold">print</span> <span>"price = "</span>, row[<span style="font-weight:bold">2</span>], <span>"</span><span style="font-weight:bold">\n</span><span>"</span>
+
+<span style="font-weight:bold">print</span> <span>"Operation done successfully"</span>;
+
+conn<span>.</span>close()
+</pre>
+</td></tr>
+</tbody></table>
+</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Now we can run this python program to see it taking data from the sqlite database.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b><span>python sqlite-program.py</span></b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+That's all forlks!<br>
+<br>
+<b>References:</b><br>
+<b>[1]</b> <a href="http://zetcode.com/db/sqlitepythontutorial/">http://zetcode.com/db/sqlitepythontutorial/</a><br>
+</div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="../08/sniffing-gsm-packets.html">Newer post</a><a href="ip-over-tcp.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

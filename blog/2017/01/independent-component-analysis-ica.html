@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src https: http: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2017/01/independent-component-analysis-ica.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Independent Component Analysis (ICA) | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2017">2017</a></p><article><h1>Independent Component Analysis (ICA)</h1><p class="date"><time datetime="2017-01-25">25 January 2017</time> · <a href="https://recolog.blogspot.com/2017/01/independent-component-analysis-ica.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<div style="text-align:justify">
+When we want to separate two signals which are mixed up, one interesting method we can use is Independent Component Analysis (ICA).  I think I'm not knowledgeable enough to explain how this whole thing works but there are plenty of explanations about it in the web. Take a look at the references listed at the end for any further details. But, the purpose of this article is to put the codes I used recently for an ICA job so that I will not forget how to use it in the future.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+In order to perform ICA on Python we need to install an important package first. Let's do it first.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b><span>sudo pip install --upgrade pip<br>pip install -U scikit-learn</span></b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Now, it's time to write the Python script. The following script is taking two <b>wav</b> files as input which contains two mixed signals in different ways. Then it generates another two new <b>wav</b> files which contains the separated signals.</div>
+<div style="text-align:justify">
+<br></div>
+<br>
+<div>
+<pre><span>"""</span>
+<span>=====================================</span>
+<span>Blind source separation using FastICA</span>
+<span>=====================================</span>
+
+<span>An example of estimating sources from noisy data.</span>
+
+<span>:ref:`ICA` is used to estimate sources given noisy measurements.</span>
+<span>Imagine 3 instruments playing simultaneously and 3 microphones</span>
+<span>recording the mixed signals. ICA is used to recover the sources</span>
+<span>ie. what is played by each instrument. Importantly, PCA fails</span>
+<span>at recovering our `instruments` since the related signals reflect</span>
+<span>non-Gaussian processes.</span>
+
+<span>"""</span>
+<span style="font-weight:bold">print</span>(__doc__)
+
+<span style="font-weight:bold">import</span> <span style="font-weight:bold">os</span>
+<span style="font-weight:bold">import</span> <span style="font-weight:bold">wave</span>
+<span style="font-weight:bold">import</span> <span style="font-weight:bold">pylab</span>
+<span style="font-weight:bold">import</span> <span style="font-weight:bold">matplotlib</span>
+
+<span style="font-weight:bold">import</span> <span style="font-weight:bold">numpy</span> <span style="font-weight:bold">as</span> <span style="font-weight:bold">np</span>
+<span style="font-weight:bold">import</span> <span style="font-weight:bold">matplotlib.pyplot</span> <span style="font-weight:bold">as</span> <span style="font-weight:bold">plt</span>
+<span style="font-weight:bold">from</span> <span style="font-weight:bold">scipy</span> <span style="font-weight:bold">import</span> signal
+<span style="font-weight:bold">from</span> <span style="font-weight:bold">scipy.io</span> <span style="font-weight:bold">import</span> wavfile
+
+<span style="font-weight:bold">from</span> <span style="font-weight:bold">sklearn.decomposition</span> <span style="font-weight:bold">import</span> FastICA, PCA
+
+<span>###############################################################################</span>
+
+matplotlib<span>.</span>rcParams[<span>'ps.useafm'</span>] <span>=</span> <span>True</span>
+matplotlib<span>.</span>rcParams[<span>'pdf.use14corefonts'</span>] <span>=</span> <span>True</span>
+matplotlib<span>.</span>rcParams[<span>'text.usetex'</span>] <span>=</span> <span>True</span>
+
+<span># read data from wav files</span>
+sample_rate1, samples1 <span>=</span> wavfile<span>.</span>read(<span>'100000010mix1.wav'</span>)
+sample_rate2, samples2 <span>=</span> wavfile<span>.</span>read(<span>'100000010mix2.wav'</span>)
+
+<span style="font-weight:bold">print</span> <span>'sample_rate1'</span>, sample_rate1
+<span style="font-weight:bold">print</span> <span>'sample_rate2'</span>, sample_rate2
+
+S <span>=</span> np<span>.</span>c_[samples1, samples2]
+
+ica <span>=</span> FastICA(n_components<span>=</span><span style="font-weight:bold">2</span>)
+S_ <span>=</span> ica<span>.</span>fit_transform(S)  <span># Reconstruct signals</span>
+
+<span style="font-weight:bold">print</span> <span>'original signal='</span>, S
+<span style="font-weight:bold">print</span> <span>'recovered signal='</span>, S_
+<span style="font-weight:bold">print</span> <span>'extracted signal1'</span>, S_[:,<span style="font-weight:bold">0</span>]
+<span style="font-weight:bold">print</span> <span>'extracted signal2'</span>, S_[:,<span style="font-weight:bold">1</span>]
+
+<span># write data to wav files</span>
+scaled1 <span>=</span> np<span>.</span>int16(S_[:,<span style="font-weight:bold">0</span>]<span>/</span>np<span>.</span>max(np<span>.</span>abs(S_[:,<span style="font-weight:bold">0</span>])) <span>*</span> <span style="font-weight:bold">32767</span>)
+wavfile<span>.</span>write(<span>'extracted-signal-1.wav'</span>, sample_rate1, scaled1)
+
+scaled2 <span>=</span> np<span>.</span>int16(S_[:,<span style="font-weight:bold">1</span>]<span>/</span>np<span>.</span>max(np<span>.</span>abs(S_[:,<span style="font-weight:bold">1</span>])) <span>*</span> <span style="font-weight:bold">32767</span>)
+wavfile<span>.</span>write(<span>'extracted-signal-2.wav'</span>, sample_rate2, scaled2)
+
+<span>###############################################################################</span>
+<span># Plot results</span>
+
+pylab<span>.</span>figure(num<span>=</span><span>None</span>, figsize<span>=</span>(<span style="font-weight:bold">10</span>, <span style="font-weight:bold">10</span>))
+
+pylab<span>.</span>subplot(<span style="font-weight:bold">411</span>)
+pylab<span>.</span>title(<span>'(received signal 1)'</span>)
+pylab<span>.</span>xlabel(<span>'Time (s)'</span>)
+pylab<span>.</span>ylabel(<span>'Sound amplitude'</span>)
+pylab<span>.</span>plot(samples1)
+
+
+pylab<span>.</span>subplot(<span style="font-weight:bold">412</span>)
+pylab<span>.</span>title(<span>'(received signal 2)'</span>)
+pylab<span>.</span>xlabel(<span>'Time (s)'</span>)
+pylab<span>.</span>ylabel(<span>'Sound amplitude'</span>)
+pylab<span>.</span>plot(samples2)
+
+
+pylab<span>.</span>subplot(<span style="font-weight:bold">413</span>)
+pylab<span>.</span>title(<span>'(extracted signal 1)'</span>)
+pylab<span>.</span>xlabel(<span>'Time (s)'</span>)
+pylab<span>.</span>ylabel(<span>'Sound amplitude'</span>)
+pylab<span>.</span>plot(S_[:,<span style="font-weight:bold">0</span>])
+
+pylab<span>.</span>subplot(<span style="font-weight:bold">414</span>)
+pylab<span>.</span>title(<span>'(extracted signal 2)'</span>)
+pylab<span>.</span>xlabel(<span>'Time (s)'</span>)
+pylab<span>.</span>ylabel(<span>'Sound amplitude'</span>)
+pylab<span>.</span>plot(S_[:,<span style="font-weight:bold">1</span>])
+
+pylab<span>.</span>subplots_adjust(hspace<span>=.</span><span style="font-weight:bold">5</span>)
+pylab<span>.</span>savefig(<span>'extracted-data.pdf'</span>)
+pylab<span>.</span>show()
+</pre>
+</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Run this Python script with the two <b>wav</b> files in the same directory and you will get the output signals as <b>wav</b> files in addition to seeing waveform plots of all these signals.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<h3>
+<span><b>References:</b></span></h3>
+<br>
+[1] <a href="https://en.wikipedia.org/wiki/Independent_component_analysis">https://en.wikipedia.org/wiki/Independent_component_analysis</a><br>
+<br>
+[2] <a href="http://stats.stackexchange.com/questions/162288/making-sense-of-independent-component-analysis">http://stats.stackexchange.com/questions/162288/making-sense-of-independent-component-analysis</a> </div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<br></div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="using-pdftk-to-process-pdf-documents.html">Newer post</a><a href="../../2016/12/listening-to-giants-once-again.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

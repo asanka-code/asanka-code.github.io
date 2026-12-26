@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2018/02/running-tempestsdr-on-windows-10.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Running TempestSDR on Windows 10 | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2018">2018</a></p><article><h1>Running TempestSDR on Windows 10</h1><p class="date"><time datetime="2018-02-06">6 February 2018</time> · <a href="https://recolog.blogspot.com/2018/02/running-tempestsdr-on-windows-10.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<div style="text-align:justify">
+TempestSDR is a nice tool which can be used to eavesdrop on computer monitors using the electromagnetic (EM) emissions causes by them. While this concept is not a new thing, the use of cheap software defined radio (SDR) hardware has enabled the possibility of performing this attack a lot more easier. I was struggling to get the tool up and running on Ubuntu Linux for a while and ended up without a result. Finally, I moved into Windows platform and tried it. Luckily, things went so smoothly and I got TempestSDR tool running with both RTL-SDR and HackRF hardware.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+In this post, I'm writing down the steps I followed to get TempestSDR running on Windows 10 operating system with both RTL-SDR and HackRF hardware.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<u><b>Preparing RTL-SDR and HackRF hardware:</b></u></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+It is necessary to have the required drivers installed on Wondows 10 in order to use both RTL-SDR and HackRF devices. Therefore before everything, let's get the drivers installed. A previous post written by me describes the required steps for. Refer it and install the drivers described here: <a href="http://recolog.blogspot.ie/2018/02/installing-drivers-for-rtl-sdr-and.html">http://recolog.blogspot.ie/2018/02/installing-drivers-for-rtl-sdr-and.html</a></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<u><b>Identifying the EM emission frequency of a target monitor:</b></u></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Before we prepare the TempestSDR tool to eavesdrop on a computer monitor, we need to identify the frequencies where EM emissions occur on the target. This is a little bit cumbersome task as we have to go through the spectrum and identify them. We'll use SDR# software for this purpose.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+(1) Download SDR# from here.<br>
+<a href="https://airspy.com/download/">https://airspy.com/download/</a><br>
+<br>
+(2) Extract the ZIP archive, and then inside it, double-click on the <b>install-rtlsdr.bat</b> file. A CMD prompt will start and download some files. It will exit automatically.<br>
+<br>
+(3) Now double click on the <b>SDRSharp.exe</b> tool and it will open the window. You can select the "RTL-SDR (USB)" option for the source.<br>
+<br>
+(4) Keep scrolling while looking for a signal which varies the peaks when I make any change in the screen of the computer such as maximizing / minimizing windows, etc. If there's a strong signal which changes the amplitude when a window is maximized, there's a good chance that it is an emission from the monitor. Note down such frequencies. </div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<u><b>Setting up TempestSDR software:</b></u></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+(1) Installed JDK 8 - 32-bit version. I downloaded it from here,<br>
+<a href="http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html" target="_blank" rel="noopener noreferrer">http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html</a> The exact file I downloaded is <b>jdk-8u151-windows-i586.exe</b><br>
+<br>
+(2) Download and install <b>MinGW</b> and <b>MSYS</b>. We have to download a single installer and inside it, we can select the packages of MingGW and MSYS that we want to install.<br>
+<a href="https://sourceforge.net/projects/mingw/files/">https://sourceforge.net/projects/mingw/files/</a><br>
+<br>
+(3) Set the bin folder paths to MinGW and MSYS in Windows PATH. The instructions to set PATH environmental variable on Windows can be found here: <a href="https://www.computerhope.com/issues/ch000549.htm">https://www.computerhope.com/issues/ch000549.htm</a></div>
+<div style="text-align:justify">
+</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+In my system, the paths to the bin folders of those tools after the installation were as follows.</div>
+<div style="text-align:justify">
+<br>
+<b><span>C:\MinGW\bin<br>C:\MinGW\msys\1.0\bin</span></b><br>
+<br>
+(4) Add JAVA_HOME path variable too. The instructions to do this can be found in this link: <a href="https://www.mkyong.com/java/how-to-set-java_home-on-windows-10/">https://www.mkyong.com/java/how-to-set-java_home-on-windows-10/</a><br>
+</div>
+<div style="text-align:justify">
+ In my system, the path to the directory where Java was installed is as follows.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b><span>C:\Program Files (x86)\Java\jdk1.8.0_151</span></b><br>
+<br>
+(5) Download TempestSDR from here. Then extract the files.</div>
+<div style="text-align:justify">
+<br>
+<a href="https://github.com/rtlsdrblog/TempestSDR">https://github.com/rtlsdrblog/TempestSDR</a><br>
+<br>
+(6) In the very first makefile, remove the following line<br>
+<br>
+<b><span>@$(MAKE) -C TSDRPlugin_Mirics/ all MIRICS_HOME=$(MIRICS_HOME)</span></b><br>
+<br>
+(7) Due to the fact that there are spaces in the path to Java installation directory, TempestSDR tool faces some difficulties while running the make file. Therefore, let's copy java installation folder to a new place which does not have spaces in the path.<br>
+<br>
+I copied <b><span>"C:\Program Files (x86)\Java</span></b>" folder to "<b><span>C:\Java"</span></b> location.<br>
+<br>
+(8) Now go into TempestSDR folder from CMD prompt and and run the following command.<br>
+<br>
+<b><span>make all JAVA_HOME=C:\Java\jdk1.8.0_151</span></b><br>
+<br>
+If the compilation completes successfully, we are good to go.<br>
+<br>
+<u><b>Running the TempestSDR software:</b></u><br>
+<br>
+(1) Connect either RTL-SDR dongle or HackRF device into a USB port of the computer. </div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+(2) Go to the JavaGUI folder in the TempestSDR source code directory. There should be a jar file which we need to run.<br>
+<br>
+<b><span>java -jar JTempestSDR.jar</span></b><br>
+<br>
+(2) From the File menu, select the "Load ExtIO source" option. Then browse to the installation directory of HDSDR software where you copied the ExtIO DLL driver for either RTL-SDR or HackRF. Select that DLL file.<br>
+<br>
+(3) Select the resolution and refresh rate of the monitor being eavesdropped. Then, select the frequency of EM emanation which we manually found using SDR# software. Click "Start" and we are good to go.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<u><b>Trouble Shooting:</b></u></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Time to time, TempestSDR tool faced difficulties in detecting the RTL-SDR or HackRF device. In such situations, I used the following steps to resolve the issue.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+(1) Restart the machine.</div>
+<div style="text-align:justify">
+<br>
+(2) Run SDR# with RTL-SDR/HackRF first to get the correct driver running.</div>
+<div style="text-align:justify">
+<br>
+(3) Then try running TempestSDR jar file from the beginning.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Following are some of the screenshots of my attempts.</div>
+<div style="text-align:justify">
+<br></div>
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:center"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/8461faceecd3830c7136970e.png"><img src="../../assets/images/8461faceecd3830c7136970e.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="400" height="216" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">A checker board image was placed on the target computer screen.</td></tr>
+</tbody></table>
+<div style="text-align:justify">
+<br></div>
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:center"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/c05388c28ddbc1c7a9f62a3e.png"><img src="../../assets/images/c05388c28ddbc1c7a9f62a3e.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="400" height="312" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">TempestSDR capturing data from a Dell monitor with RTL-SDR</td></tr>
+</tbody></table>
+<div style="text-align:justify">
+  </div>
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:center"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/58cf2cba4954a588521ca378.png"><img src="../../assets/images/58cf2cba4954a588521ca378.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="400" height="311" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">TempestSDR capturing data from a Samsung monitor with HackRF</td></tr>
+</tbody></table>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:center">
+~*******~</div>
+<div style="text-align:justify">
+<br></div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="../03/kazam-screen-recorder.html">Newer post</a><a href="installing-drivers-for-rtl-sdr-and.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2013/03/the-ns-3-simulator.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>The NS-3 simulator | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2013">2013</a></p><article><h1>The NS-3 simulator</h1><p class="date"><time datetime="2013-03-22">22 March 2013</time> · <a href="https://recolog.blogspot.com/2013/03/the-ns-3-simulator.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<div class="separator" style="text-align:center">
+<a href="../../assets/images/73e7f0615feba6c8c9a84333.png"><img src="../../assets/images/73e7f0615feba6c8c9a84333.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="200" height="114" border="0"></a></div>
+While the NS-2 is the most widely used simulator for research works in the literature, a newer simulator is now under rapid development. That is NS-3 simulator. Initially I thought NS-3 is a newer version of NS-2 but it is a misunderstanding. NS-3 is a complete new implementation from scratch to suit the requirements of modern network simulations.  It is said that NS-3 is more maintainable and easily extendable comparing to old NS-2 because of it's sophisticated design. Anyway in the future most probably NS-2 will go deprecated and NS-3 simulator will take the lead. Therefore it is better to have some hands on experiences in NS-3 simulator.<br>
+<br>
+To try NS-3 simulator, I installed it on Ubuntu 12.04 LTS and tried some example applications. Since NS-3 is written completely on C++, it seems it is convenient to read though the source code and explore it's implementation comparing to NS-2 which is implemented using C++ and OTcl. In the following paragraphs I'm writing down the steps I followed to install and try NS-3 simulator.<br>
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:left"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/904078559da620767832acfd.jpg"><img src="../../assets/images/904078559da620767832acfd.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">Figure - 1</td></tr>
+</tbody></table>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+Download the latest release of NS-3 as a tarball file from the link - <a href="http://www.nsnam.org/releases/">http://www.nsnam.org/releases/</a>. Uncompress it to a new directory in your home directory and go in to it from a terminal. In the content of the uncompressed file you should see the file named as build.py which is going to be used for building our NS-3 source code.<br>
+<br>
+Issue the following command to install some necessary packages before we build NS-3.<br>
+<br>
+<span><b>    sudo apt-get install build-essential</b></span><br>
+<span><br></span>
+Then issue the following command to build NS-3.<br>
+<br>
+<span>    <b>./build.py --enable-examples --enable-tests</b></span><br>
+<br>
+Now some processing will take place and finally it should say that <i><b>'build' finished successfully</b></i>. Now move it to the <b>ns-3.1x</b> directory inside the uncompressed directory where you would find the file <b>test.py</b>. This script will be used to run some tests on NS-3 to make sure all the modules are working as expected. So, issued the following command to run those tests.<br>
+<br>
+<span><b>     ./test.py -c core</b></span><br>
+<br>
+ After completing those tests successfully, we can try some example scripts in NS-3 to learn how to build and run scripts in NS-3. So, while staying in the  <b>ns-3.1x </b>directory, issue the following command to copy the hello-simulator script to a new place where we will try those examples.<br>
+<br>
+<span><b>    cp examples/tutorial/hello-simulator.cc scratch/myhello.cc</b></span><br>
+<br>
+Now issue the following commands to build and run this script.<br>
+<br>
+<span>    <b>./waf</b></span><br>
+<span><b><br></b></span>
+<span><b>    ./waf --run myhello</b></span><br>
+<br>
+So, in the terminal you should see the output of this myhello script as <b><i>Hello Simulator</i></b>. That is the very first example we ran on NS-3. Now issue the following command to copy another example scripts to our working place.<br>
+<br>
+<span><b>    cp examples/tutorial/first.cc scratch/my-point-to-point.cc</b></span><br>
+<br>
+This example script creates a sever and a client in the simulation and send a packet from the client to the server. Server replies with the echo of the same packet it received from the client. If you open the file <b><span>my-point-to-point.cc</span><span> </span></b>and it won't be hard to understand how it works.<br>
+<br>
+<pre style="text-align:left"><code>1:  #include "ns3/core-module.h"  
+2:  #include "ns3/network-module.h"  
+3:  #include "ns3/internet-module.h"  
+4:  #include "ns3/point-to-point-module.h"  
+5:  #include "ns3/applications-module.h"  
+6:  using namespace ns3;  
+7:  NS_LOG_COMPONENT_DEFINE ("FirstScriptExample");  
+8:  int  
+9:  main (int argc, char *argv[])  
+10:  {  
+11:   LogComponentEnable ("UdpEchoClientApplication", LOG_LEVEL_INFO);  
+12:   LogComponentEnable ("UdpEchoServerApplication", LOG_LEVEL_INFO);  
+13:   NodeContainer nodes;  
+14:   nodes.Create (2);  
+15:   PointToPointHelper pointToPoint;  
+16:   pointToPoint.SetDeviceAttribute ("DataRate", StringValue ("5Mbps"));  
+17:   pointToPoint.SetChannelAttribute ("Delay", StringValue ("2ms"));  
+18:   NetDeviceContainer devices;  
+19:   devices = pointToPoint.Install (nodes);  
+20:   InternetStackHelper stack;  
+21:   stack.Install (nodes);  
+22:   Ipv4AddressHelper address;  
+23:   address.SetBase ("10.1.1.0", "255.255.255.0");  
+24:   Ipv4InterfaceContainer interfaces = address.Assign (devices);  
+25:   UdpEchoServerHelper echoServer (9);  
+26:   ApplicationContainer serverApps = echoServer.Install (nodes.Get (1));  
+27:   serverApps.Start (Seconds (1.0));  
+28:   serverApps.Stop (Seconds (10.0));  
+29:   UdpEchoClientHelper echoClient (interfaces.GetAddress (1), 9);  
+30:   echoClient.SetAttribute ("MaxPackets", UintegerValue (1));  
+31:   echoClient.SetAttribute ("Interval", TimeValue (Seconds (1.0)));  
+32:   echoClient.SetAttribute ("PacketSize", UintegerValue (1024));  
+33:   ApplicationContainer clientApps = echoClient.Install (nodes.Get (0));  
+34:   clientApps.Start (Seconds (2.0));  
+35:   clientApps.Stop (Seconds (10.0));  
+36:   Simulator::Run ();  
+37:   Simulator::Destroy ();  
+38:   return 0;  
+39:  }  
+</code></pre>
+<br>
+This simulation creates a topology as shown in the <b>Figure-1</b>. You can run this application similarly to the previous example by running the following commands.<br>
+<br>
+<span> <b>   ./waf</b></span><br>
+<span><b>    ./waf --run scratch/my-point-to-point</b></span><br>
+<br>
+That's it. This is the beginning and I need to learn more things in NS-3 simulator in the near future. Most importantly I need to explore how we use it to simulate wireless networks.<br>
+<br></div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="../06/problem-of-sending-files-from-android.html">Newer post</a><a href="system-programming-from-exciting-world.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

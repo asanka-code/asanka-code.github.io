@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2011/08/cooja-sensor-network-simulator.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Cooja Sensor Network Simulator | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2011">2011</a></p><article><h1>Cooja Sensor Network Simulator</h1><p class="date"><time datetime="2011-08-08">8 August 2011</time> · <a href="https://recolog.blogspot.com/2011/08/cooja-sensor-network-simulator.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">Cooja is a simuator that comes with the Contiki operating system. It is very useful for testing sensor network applications written for Contiki platform without having to put them in real sensor network hardware. If we use real hardware motes for testing our Contiki programs, we will have to burn the flash memory of the motes sevaral times until we get a nicely tested program without any known bug. But is not easy to program motes which is a time consuming task. Even if we are ready for that, it may be not good for a mote to reburn its flash memory so many times since the number of read write cycles possible in flash memory is limited.<br>
+<br>
+    Because of these reasons whenever we write a Contiki program, we better try it running on the Cooja simulator first and later on we can go for real hardware. Cooja is written in Java language and has a very modular structure which enables it to be extended with custom made plugins for it. When we compile a Contiki program for running on Cooja, it actually gets compiled into an executable of the native platform which is the operating system where our Cooja simulator is running on. Cooja runs these executables using Java Native Interface(JNI) from a higher level. <br>
+<br>
+    Before using Cooja simulator for testing our programs we have to setup the Environment for it to work properly. First of all download the Contiki source code from <a href="http://www.sics.se/contiki/download.html">here</a>. Let's say you have downloaded it. Inside the contiki source code you can find the Cooja simulators source code in the path /contiki-2.4/tools/cooja. Go through the following steps to prepare the environment. You may skip some steps if your platform already have such configurations. Here I assume you are using Ubuntu Linux as your operating system since it is where I have tested all these stuff. <br>
+<br>
+<b>1) Installing Java</b><br>
+    Since Cooja is written in java, you have to have java installed in your platform. Do the following to install Java. If you have already installed Java, you can skip this step. Open a terminal and issue the following command with an active internet connection.<br>
+<br>
+    sudo apt-get install java-6-openjdk<br>
+<br>
+<b>2) Installing Apache ant</b><br>
+    We use ant as the build tool to compile and build the Cooja simulator from its source. Therefore to install it, issue the following command in a termianl.<br>
+<br>
+    sudo apt-get install ant<br>
+<br>
+<b>3) Setting JAVA_HOME and PATH variables</b><br>
+    Cooja simulator requires the environmental variables JAVA_HOME and PATH to work properly. Therefore follow this <a href="http://www.cyberciti.biz/faq/linux-unix-set-java_home-path-variable/">link</a> to set those variables.<br>
+<br>
+Now you have the proper environment for running Cooja simuator. It's time to deal directly with Cooja. Open a terminal and goto the downloaded Contiki source code. From there, goto Cooja source code directory which should be in the path /contiki-2.4/tools/cooja. From there issue the following commands.<br>
+<br>
+    ant jar<br>
+    ant run <br>
+<br>
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:left"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/25deebc8d0f437e740d6c410.png"><img src="../../assets/images/25deebc8d0f437e740d6c410.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="640" height="344" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">Figure-1</td></tr>
+</tbody></table><br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+    If everything went fine, you'll get a window like the one showed in the figure-1. It contains only a menu bar. You can test whether all the environment setup has done correctly by using a simple testing wizard provided by Cooja. Open this testing wizard by going through this way.<br>
+<br>
+ menubar &gt;&gt; Settings &gt;&gt; Compiler configuration wizard<br>
+<br>
+<div class="separator" style="text-align:center"></div><table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:left"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/7dab8db125c72091e21884ff.png"><img src="../../assets/images/7dab8db125c72091e21884ff.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="640" height="345" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">Figure-2</td></tr>
+</tbody></table><br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+You will see the wizard showed in the figure-2 now. Click on the "Start tests" button to begin the test. The first test will be "Compile and link Contiki library" as showed in fugure-3 and click on "Run test" button. If it prints "Test OK", you have done with first test. Click on "Close" button and then "Next test" button. In this way you should go through all the four tests. The final test window will be like the one showed in figure-4. After passing though the final test, you can "Close Wizard".<br>
+<br>
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:left"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/24f18f9acafdc8f13007b1c6.png"><img src="../../assets/images/24f18f9acafdc8f13007b1c6.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="640" height="344" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">Figure-3</td></tr>
+</tbody></table><br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:left"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/92dfa91b3b531c14461b4164.png"><img src="../../assets/images/92dfa91b3b531c14461b4164.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="640" height="344" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">Figure-4</td></tr>
+</tbody></table><br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+If one of these test is failed, that means you have missed something when setting up the environment as mentioned above. After passing the tests you can start using Cooja simulator for testing your Contiki programs.<br>
+<br>
+To run the hello-world example which resides inside the examples directory of Contiki source code, do the following steps. Goto "File" menu and clieck on "New simulation" menu item. It will bring a window to create a new simulation. Enter a name for the simulation and click "Create". Now you'll get something like the figure-5. From there goto the menu "Mote Types" and from it click on "Contiki Mote Type". Now from that window, browse for the hello-world.c file in Contiki examples directory. Then click "Compile". After compilation completed, click on "Create" button. <br>
+<br>
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:left"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/f639511fc1eaae7206a6409e.png"><img src="../../assets/images/f639511fc1eaae7206a6409e.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="640" height="342" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">Figure-5</td></tr>
+</tbody></table><br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+A new window will ask you to add the number of motes for simulation. For now lets type 1 on the text field and then click "Create and Add". In the simulation visualizer window you can see a mote now like a circle. Now in the Control Panel window, set the Delay value to 1ms and click "Start" button. Now you can see the output of the virtual motes that run your program in the Log listener window. You can stop the simulation by clicking on "Pause" button in the Control Panel window. <br>
+<br>
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:left"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/f4072ada3eef138957393d06.png"><img src="../../assets/images/f4072ada3eef138957393d06.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="640" height="344" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">Figure-6</td></tr>
+</tbody></table><br>
+<br>
+<br>
+<br>
+<br>
+    Alternatively you have another easy way to quick start your Contiki program with Cooja. To try it, close the Cooja simulator window first. From the terminal goto the hello-world directory in the examples directory of Contiki. From there type the following on the terminal.<br>
+<br>
+       make TARGET=cooja hello-world<br>
+<br>
+This will start the hello-world program with Cooja simulator. There are so many things to explore in Cooja simulator. With the current understanding find about different things you can do with Cooja simulator.<br>
+</div></div></div></article><nav class="pager" aria-label="Post navigation"><a href="running-contiki-on-mspsim-simulator.html">Newer post</a><a href="../07/writing-contiki-programs.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

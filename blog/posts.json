@@ -1,0 +1,1247 @@
+[
+  {
+    "date": "2023-08-09",
+    "title": "Running Blink Example on Raspberry Pi Pico",
+    "path": "/blog/2023/08/running-blink-example-on-raspberry-pi.html"
+  },
+  {
+    "date": "2023-06-28",
+    "title": "Fundamentals of Radio Tomographic Imaging  - Part 1",
+    "path": "/blog/2023/06/fundamentals-of-radio-tomographic.html"
+  },
+  {
+    "date": "2023-05-14",
+    "title": "Observing I2C Communication using Logic Analyser",
+    "path": "/blog/2023/05/observing-i2c-communication-using-logic.html"
+  },
+  {
+    "date": "2023-04-13",
+    "title": "Observing SPI Communication using Logic Analyser",
+    "path": "/blog/2023/04/observing-spi-communication-using-logic.html"
+  },
+  {
+    "date": "2023-04-01",
+    "title": "Observing UART Communication using Logic Analyser",
+    "path": "/blog/2023/04/observing-uart-communication-using.html"
+  },
+  {
+    "date": "2023-03-31",
+    "title": "Observing Digital Signals using Logic Analysers",
+    "path": "/blog/2023/03/observing-digital-signals-using-logic.html"
+  },
+  {
+    "date": "2023-03-13",
+    "title": "Troubles, Confusion, and Hope",
+    "path": "/blog/2023/03/troubles-confusion-and-hope.html"
+  },
+  {
+    "date": "2023-02-04",
+    "title": "Blogging: My Lost Habit",
+    "path": "/blog/2023/02/blogging-my-lost-habit.html"
+  },
+  {
+    "date": "2022-10-05",
+    "title": "Editing Binary Files on Vim Editor",
+    "path": "/blog/2022/10/editing-binary-files-on-vim-editor.html"
+  },
+  {
+    "date": "2021-12-14",
+    "title": "Creating a Window 10 Live USB Stick on an Ubuntu GNU/Linux Computer",
+    "path": "/blog/2021/12/creating-window-10-live-usb-stick-on.html"
+  },
+  {
+    "date": "2021-03-25",
+    "title": "Enabling Hibernation in Ubuntu 20.04 LTS using a Swap File",
+    "path": "/blog/2021/03/enabling-hibernation-in-ubuntu-2004-lts.html"
+  },
+  {
+    "date": "2020-04-21",
+    "title": "Encrypting Files Using GnuPG",
+    "path": "/blog/2020/04/encrypting-files-using-gnupg.html"
+  },
+  {
+    "date": "2020-04-17",
+    "title": "Sending Secure Emails with OpenPGP",
+    "path": "/blog/2020/04/sending-secure-emails-with-openpgp.html"
+  },
+  {
+    "date": "2020-03-31",
+    "title": "Setting up Hibernation on Ubuntu 18.04 LTS",
+    "path": "/blog/2020/03/setting-up-hibernation-on-ubuntu-1804.html"
+  },
+  {
+    "date": "2019-01-29",
+    "title": "Sending Samples to Python from GRC using ZMQ Sink",
+    "path": "/blog/2019/01/sending-samples-to-python-from-grc.html"
+  },
+  {
+    "date": "2019-01-06",
+    "title": "Starting Viber with too large resolution",
+    "path": "/blog/2019/01/starting-viber-with-too-large-resolution.html"
+  },
+  {
+    "date": "2018-12-30",
+    "title": "Truly Reproducible Research Papers",
+    "path": "/blog/2018/12/truly-reproducible-research-papers.html"
+  },
+  {
+    "date": "2018-12-21",
+    "title": "Google Colaboratory Notebook with Data from Google Drive",
+    "path": "/blog/2018/12/google-colaboratory-notebook-with-data.html"
+  },
+  {
+    "date": "2018-11-18",
+    "title": "Saving Selected GNURadio Data using an External Trigger",
+    "path": "/blog/2018/11/saving-selected-gnuradio-data-using.html"
+  },
+  {
+    "date": "2018-09-11",
+    "title": "3.5 inch LCD Display on Raspberry Pi",
+    "path": "/blog/2018/09/35-inch-lcd-display-on-raspberry-pi.html"
+  },
+  {
+    "date": "2018-07-11",
+    "title": "A Signature Image for Documents",
+    "path": "/blog/2018/07/a-signature-image-for-documents.html"
+  },
+  {
+    "date": "2018-06-17",
+    "title": "Low Graphics Mode Problem on Ubuntu 16.04 LTS",
+    "path": "/blog/2018/06/low-graphics-mode-problem-on-ubuntu.html"
+  },
+  {
+    "date": "2018-04-28",
+    "title": "Installing SETI@home on Ubuntu 16.04 LTS",
+    "path": "/blog/2018/04/installing-setihome-on-ubuntu-1604-lts.html"
+  },
+  {
+    "date": "2018-03-19",
+    "title": "SSIM to Measure Image Similarity",
+    "path": "/blog/2018/03/ssim-to-measure-image-similarity.html"
+  },
+  {
+    "date": "2018-03-01",
+    "title": "Merging Video Files on Linux Terminal",
+    "path": "/blog/2018/03/merging-video-files-on-linux-terminal.html"
+  },
+  {
+    "date": "2018-03-01",
+    "title": "Kazam Screen Recorder",
+    "path": "/blog/2018/03/kazam-screen-recorder.html"
+  },
+  {
+    "date": "2018-02-06",
+    "title": "Running TempestSDR on Windows 10",
+    "path": "/blog/2018/02/running-tempestsdr-on-windows-10.html"
+  },
+  {
+    "date": "2018-02-06",
+    "title": "Installing Drivers for RTL-SDR and HackRF on Windows 10",
+    "path": "/blog/2018/02/installing-drivers-for-rtl-sdr-and.html"
+  },
+  {
+    "date": "2018-01-10",
+    "title": "Capturing ADS-B packets using HackRF",
+    "path": "/blog/2018/01/capturing-ads-b-packets-using-hackrf.html"
+  },
+  {
+    "date": "2017-12-27",
+    "title": "Biography of John Nash",
+    "path": "/blog/2017/12/biography-of-john-nash.html"
+  },
+  {
+    "date": "2017-11-08",
+    "title": "Diving into FAT file system with a Hex Editor",
+    "path": "/blog/2017/11/diving-into-fat-file-system-with-hex.html"
+  },
+  {
+    "date": "2017-11-01",
+    "title": "Creating a Raw Image File, Partition and Format It",
+    "path": "/blog/2017/11/creating-raw-image-file-partition-and.html"
+  },
+  {
+    "date": "2017-10-26",
+    "title": "3. Notes on Machine Learning: Basics of Neural Networks",
+    "path": "/blog/2017/10/3-notes-on-machine-learning-basics-of.html"
+  },
+  {
+    "date": "2017-10-17",
+    "title": "2. Notes on Machine Learning: Logistic Regression",
+    "path": "/blog/2017/10/2-notes-on-machine-learning-logistic.html"
+  },
+  {
+    "date": "2017-10-12",
+    "title": "Ireland's Space Week in 2017",
+    "path": "/blog/2017/10/irelands-space-week-in-2017.html"
+  },
+  {
+    "date": "2017-10-05",
+    "title": "1. Notes on Machine Learning: Linear Regression",
+    "path": "/blog/2017/10/1-notes-on-machine-learning-linear.html"
+  },
+  {
+    "date": "2017-09-29",
+    "title": "Upgrading Octave to the Latest Version on Ubuntu",
+    "path": "/blog/2017/09/upgrading-octave-to-latest-version-on.html"
+  },
+  {
+    "date": "2017-09-22",
+    "title": "\"AI and The Future\" by Margaret Boden",
+    "path": "/blog/2017/09/ai-and-future-by-margaret-boden.html"
+  },
+  {
+    "date": "2017-08-16",
+    "title": "Demodulating AM Signals using GNURadio",
+    "path": "/blog/2017/08/demodulating-am-signals-using-gnuradio.html"
+  },
+  {
+    "date": "2017-08-06",
+    "title": "Memories of Staff Development Program at University of Kelaniya",
+    "path": "/blog/2017/08/memories-of-staff-development-program.html"
+  },
+  {
+    "date": "2017-07-27",
+    "title": "Inspectrum: A tool to inspect signals from SDR",
+    "path": "/blog/2017/07/inspectrum-tool-to-inspect-signals-from.html"
+  },
+  {
+    "date": "2017-07-17",
+    "title": "Writing in Sinhala (සිංහල) using Latex (a follow up post)",
+    "path": "/blog/2017/07/writing-in-sinhala-using-latex-follow.html"
+  },
+  {
+    "date": "2017-04-29",
+    "title": "OpenSSL on Linux Terminal for Cryptography",
+    "path": "/blog/2017/04/openssl-on-linux-terminal-for.html"
+  },
+  {
+    "date": "2017-04-24",
+    "title": "Using Autopsy Tool for Forensic Disk Analysis",
+    "path": "/blog/2017/04/using-autopsy-tool-for-forensic-disk.html"
+  },
+  {
+    "date": "2017-04-22",
+    "title": "Taking a Linux RAM Image",
+    "path": "/blog/2017/04/taking-linux-ram-image.html"
+  },
+  {
+    "date": "2017-04-22",
+    "title": "Inspecting File Metadata using exiftool",
+    "path": "/blog/2017/04/inspecting-file-metadata-using-exiftool.html"
+  },
+  {
+    "date": "2017-01-26",
+    "title": "Using PDFTK to Process PDF Documents",
+    "path": "/blog/2017/01/using-pdftk-to-process-pdf-documents.html"
+  },
+  {
+    "date": "2017-01-25",
+    "title": "Independent Component Analysis (ICA)",
+    "path": "/blog/2017/01/independent-component-analysis-ica.html"
+  },
+  {
+    "date": "2016-12-22",
+    "title": "Listening to the Giants, Once Again!",
+    "path": "/blog/2016/12/listening-to-giants-once-again.html"
+  },
+  {
+    "date": "2016-12-18",
+    "title": "Usage of NMCLI command",
+    "path": "/blog/2016/12/usage-of-nmcli-command.html"
+  },
+  {
+    "date": "2016-12-05",
+    "title": "Audio Recording from the Linux Shell",
+    "path": "/blog/2016/12/audio-recoring-from-linux-shell.html"
+  },
+  {
+    "date": "2016-11-26",
+    "title": "Prof.Thiemo's Visit to SCoRe lab in 2016",
+    "path": "/blog/2016/11/profthiemos-visit-to-score-lab-in-2016.html"
+  },
+  {
+    "date": "2016-10-27",
+    "title": "Emulating Networks using CORE Network Emulator",
+    "path": "/blog/2016/10/emulating-networks-using-core-network.html"
+  },
+  {
+    "date": "2016-10-20",
+    "title": "Running a simple C program with Linux kernel",
+    "path": "/blog/2016/10/running-simple-c-program-with-linux.html"
+  },
+  {
+    "date": "2016-10-15",
+    "title": "An Ariticle in APNIC Blog",
+    "path": "/blog/2016/10/an-ariticle-in-apnic-blog.html"
+  },
+  {
+    "date": "2016-10-05",
+    "title": "An Unexpected Visit to Kandy",
+    "path": "/blog/2016/10/an-unexepected-visit-to-kandy.html"
+  },
+  {
+    "date": "2016-09-29",
+    "title": "Research at CERN by Dr. Rudiger",
+    "path": "/blog/2016/09/research-at-cern-by-dr-rudiger.html"
+  },
+  {
+    "date": "2016-08-28",
+    "title": "DSP1 - Statistical Basics for Studying DSP",
+    "path": "/blog/2016/08/dsp1-statistical-basics-for-studying-dsp.html"
+  },
+  {
+    "date": "2016-08-28",
+    "title": "Writing Equations on the Web",
+    "path": "/blog/2016/08/writing-equations-on-web.html"
+  },
+  {
+    "date": "2016-08-25",
+    "title": "Reflections of a Busy Semester",
+    "path": "/blog/2016/08/reflections-of-busy-semester.html"
+  },
+  {
+    "date": "2016-08-07",
+    "title": "Preparing Latex Documents in Sinhala (සිංහල) Language",
+    "path": "/blog/2016/08/preparing-latex-documents-in-sinhala.html"
+  },
+  {
+    "date": "2016-08-05",
+    "title": "Sniffing GSM Packets using HackRF or RTL-SDR",
+    "path": "/blog/2016/08/sniffing-gsm-packets.html"
+  },
+  {
+    "date": "2016-07-31",
+    "title": "Python and SQLite: A beautiful combination",
+    "path": "/blog/2016/07/python-and-sqlite-beautiful-combination.html"
+  },
+  {
+    "date": "2016-07-07",
+    "title": "IP over TCP",
+    "path": "/blog/2016/07/ip-over-tcp.html"
+  },
+  {
+    "date": "2016-06-29",
+    "title": "Installing Oracle Express 11g using Docker on Ubuntu",
+    "path": "/blog/2016/06/installing-oracle-express-11g-using.html"
+  },
+  {
+    "date": "2016-06-26",
+    "title": "Hands-on Minix3 microkernel based OS platform",
+    "path": "/blog/2016/06/hands-on-minix3-microkernel-based-os.html"
+  },
+  {
+    "date": "2016-06-26",
+    "title": "The visit of Dr. Shermin de Silva",
+    "path": "/blog/2016/06/the-visit-of-dr-shermin-de-silva.html"
+  },
+  {
+    "date": "2016-06-12",
+    "title": "TUN/TAP devices on Linux",
+    "path": "/blog/2016/06/tuntap-devices-on-linux.html"
+  },
+  {
+    "date": "2016-06-11",
+    "title": "Pinging to a host using raw sockets",
+    "path": "/blog/2016/06/pinging-to-host-using-raw-sockets.html"
+  },
+  {
+    "date": "2016-05-31",
+    "title": "IP-based virtual hosts VS name-based virtual hosts",
+    "path": "/blog/2016/05/ip-based-virtual-hosts-vs-name-based.html"
+  },
+  {
+    "date": "2016-05-31",
+    "title": "Dealing with configuration directives in Apache on Ubuntu",
+    "path": "/blog/2016/05/dealing-with-configuration-directives.html"
+  },
+  {
+    "date": "2016-05-29",
+    "title": "Custom Error Responses and Log Files in Apache Server",
+    "path": "/blog/2016/05/custom-error-responses-and-log-files-in.html"
+  },
+  {
+    "date": "2016-05-29",
+    "title": "Setting up a basic virtual host on Apache2 server",
+    "path": "/blog/2016/05/setting-up-basic-virtual-host-on.html"
+  },
+  {
+    "date": "2016-05-15",
+    "title": "Preparing to install Apache2 server on Ubuntu 14.04 LTS",
+    "path": "/blog/2016/05/preparing-to-install-apache2-server-on.html"
+  },
+  {
+    "date": "2016-05-13",
+    "title": "Prof. Valentine Joseph",
+    "path": "/blog/2016/05/prof-valentine-joseph.html"
+  },
+  {
+    "date": "2016-04-20",
+    "title": "RPL Routing on RIOT Native Platform",
+    "path": "/blog/2016/04/rpl-routing-on-riot-native-platform.html"
+  },
+  {
+    "date": "2016-04-19",
+    "title": "UDP communication example in RIOT",
+    "path": "/blog/2016/04/udp-communication-example-in-riot.html"
+  },
+  {
+    "date": "2016-04-14",
+    "title": "Getting to know the shell in RIOT OS",
+    "path": "/blog/2016/04/getting-to-know-shell-in-riot-os.html"
+  },
+  {
+    "date": "2016-04-13",
+    "title": "Writing an application for RIOT OS",
+    "path": "/blog/2016/04/writing-application-for-riot-os.html"
+  },
+  {
+    "date": "2016-04-13",
+    "title": "Simple RIOT networking example",
+    "path": "/blog/2016/04/simple-riot-networking-example.html"
+  },
+  {
+    "date": "2016-04-11",
+    "title": "Hands-on RIOT OS",
+    "path": "/blog/2016/04/hands-on-riot-os.html"
+  },
+  {
+    "date": "2016-03-30",
+    "title": "Programming RedBearLab's BLE Nano using Arduino IDE",
+    "path": "/blog/2016/03/programming-redbearlabs-ble-nano-using.html"
+  },
+  {
+    "date": "2016-03-16",
+    "title": "Paging Architecture in xv6 Operating System",
+    "path": "/blog/2016/03/paging-architecture-in-xv6-operating.html"
+  },
+  {
+    "date": "2016-03-07",
+    "title": "A New System Call to xv6",
+    "path": "/blog/2016/03/a-new-system-call-to-xv6.html"
+  },
+  {
+    "date": "2016-03-07",
+    "title": "Adding a User Program to xv6",
+    "path": "/blog/2016/03/adding-user-program-to-xv6.html"
+  },
+  {
+    "date": "2016-03-07",
+    "title": "More Explorations With GDB on xv6 Operating System",
+    "path": "/blog/2016/03/more-explorations-with-gdb-on-xv6.html"
+  },
+  {
+    "date": "2016-03-02",
+    "title": "Running xv6 in QEMU with GDB",
+    "path": "/blog/2016/03/running-xv6-in-qemu-with-gdb.html"
+  },
+  {
+    "date": "2016-02-23",
+    "title": "Emulating Networks with Routers using Mininet",
+    "path": "/blog/2016/02/emulating-networks-with-routers-using.html"
+  },
+  {
+    "date": "2016-02-23",
+    "title": "Emulating Simple Networks with Mininet",
+    "path": "/blog/2016/02/emulating-simple-networks-with-mininet.html"
+  },
+  {
+    "date": "2016-02-22",
+    "title": "Setting up Mininet Network Emulator",
+    "path": "/blog/2016/02/setting-up-mininet-network-emulator.html"
+  },
+  {
+    "date": "2016-02-21",
+    "title": "Installing and Running xv6 Operating System",
+    "path": "/blog/2016/02/installing-and-running-xv6-operating.html"
+  },
+  {
+    "date": "2016-01-19",
+    "title": "Beginning to Program Arduino in C",
+    "path": "/blog/2016/01/beginning-to-program-arduino-in-c.html"
+  },
+  {
+    "date": "2016-01-09",
+    "title": "Using ADXL335 Accelerometer with Arduino",
+    "path": "/blog/2016/01/using-adxl335-accelerometer-with-arduino.html"
+  },
+  {
+    "date": "2016-01-06",
+    "title": "A talk by Nuwan Senaratne from Facebook",
+    "path": "/blog/2016/01/a-talk-by-nuwan-senaratne-from-facebook.html"
+  },
+  {
+    "date": "2015-12-20",
+    "title": "Programming Arduino Pro Mini (5v) Boards",
+    "path": "/blog/2015/12/programming-arduino-pro-mini-5v-boards.html"
+  },
+  {
+    "date": "2015-11-21",
+    "title": "MAC Address Spoofing on Linux",
+    "path": "/blog/2015/11/mac-address-spoofing-on-linux.html"
+  },
+  {
+    "date": "2015-11-21",
+    "title": "Taking full web page screenshots",
+    "path": "/blog/2015/11/taking-full-web-page-screenshots.html"
+  },
+  {
+    "date": "2015-11-15",
+    "title": "Memories From SenSys-2015 Days",
+    "path": "/blog/2015/11/memories-from-sensys-2015-days.html"
+  },
+  {
+    "date": "2015-11-06",
+    "title": "Our Poster in IEEE MASS 2015",
+    "path": "/blog/2015/11/our-poster-in-ieee-mass-2015.html"
+  },
+  {
+    "date": "2015-10-25",
+    "title": "3D Printer in SCoRe Lab",
+    "path": "/blog/2015/10/3d-printer-in-score-lab.html"
+  },
+  {
+    "date": "2015-10-20",
+    "title": "Programming ESP8266-ESP07 modules",
+    "path": "/blog/2015/10/programming-esp8266-esp07-modules.html"
+  },
+  {
+    "date": "2015-09-20",
+    "title": "Debugging Digital Circuits with a Logic Analyzer",
+    "path": "/blog/2015/09/debugging-digital-circuits-with-logic.html"
+  },
+  {
+    "date": "2015-09-07",
+    "title": "FM Radio Broadcasting with HackRF and GNURadio",
+    "path": "/blog/2015/09/fm-radio-broadcasting-with-hackrf-and.html"
+  },
+  {
+    "date": "2015-09-07",
+    "title": "GQRX for Quick SDR Jobs",
+    "path": "/blog/2015/09/gqrx-for-quick-sdr-jobs.html"
+  },
+  {
+    "date": "2015-09-07",
+    "title": "Jamming WiFi Channels with HackRF",
+    "path": "/blog/2015/09/jamming-wifi-channels-with-hackrf.html"
+  },
+  {
+    "date": "2015-08-29",
+    "title": "Processing data out of GNURadio",
+    "path": "/blog/2015/08/processing-data-out-of-gnuradio.html"
+  },
+  {
+    "date": "2015-07-23",
+    "title": "Low Frequencies and Solder Fumes",
+    "path": "/blog/2015/07/low-frequencies-and-solder-fumes.html"
+  },
+  {
+    "date": "2015-07-19",
+    "title": "Serial communication between Arduino and Android",
+    "path": "/blog/2015/07/serial-communication-between-arduino.html"
+  },
+  {
+    "date": "2015-07-06",
+    "title": "Install GNURadio on Ubuntu 12.04 using install script",
+    "path": "/blog/2015/07/install-gnuradio-on-ubuntu-1204-using.html"
+  },
+  {
+    "date": "2015-06-16",
+    "title": "Programming ATtiny85 MCUs using Usbasp programmer on Linux",
+    "path": "/blog/2015/06/programming-attiny85-mcus-using-usbasp.html"
+  },
+  {
+    "date": "2015-06-02",
+    "title": "Audio Signals in GNURadio",
+    "path": "/blog/2015/06/audio-signals-in-gnuradio.html"
+  },
+  {
+    "date": "2015-06-02",
+    "title": "Signals against Noise in GNURadio",
+    "path": "/blog/2015/06/signals-against-noise-in-gnuradio.html"
+  },
+  {
+    "date": "2015-06-02",
+    "title": "Hands-on GNURadio Companion",
+    "path": "/blog/2015/06/hands-on-gnuradio-companion.html"
+  },
+  {
+    "date": "2015-05-24",
+    "title": "Expeditions with Software Defined Radios (SDRs)",
+    "path": "/blog/2015/05/expeditions-with-software-defined.html"
+  },
+  {
+    "date": "2015-05-24",
+    "title": "Creating a password protected directory in Apache2 server",
+    "path": "/blog/2015/05/creating-password-protected-directory.html"
+  },
+  {
+    "date": "2015-05-02",
+    "title": "Listening to the Giants",
+    "path": "/blog/2015/05/listening-to-giants.html"
+  },
+  {
+    "date": "2015-04-29",
+    "title": "New Areas and New Experiences",
+    "path": "/blog/2015/04/new-areas-and-new-experiences.html"
+  },
+  {
+    "date": "2015-04-04",
+    "title": "Extraterrestrial view of our island",
+    "path": "/blog/2015/04/extraterrestrial-view-of-our-island.html"
+  },
+  {
+    "date": "2015-03-24",
+    "title": "Plotting WiFi signal strength variation",
+    "path": "/blog/2015/03/plotting-wifi-signal-strength-variation.html"
+  },
+  {
+    "date": "2015-02-17",
+    "title": "ArduCopter in Software-in-the-loop (SITL)",
+    "path": "/blog/2015/02/arducopter-in-software-in-loop.html"
+  },
+  {
+    "date": "2015-02-14",
+    "title": "Flying Dreams",
+    "path": "/blog/2015/02/flying-dreams.html"
+  },
+  {
+    "date": "2015-02-03",
+    "title": "Moon, Sirius and Me",
+    "path": "/blog/2015/02/moon-sirius-and-me.html"
+  },
+  {
+    "date": "2015-02-01",
+    "title": "Sampling RSSI values in 2.4GHz spectrum",
+    "path": "/blog/2015/02/sampling-rssi-values-in-24ghz-spectrum.html"
+  },
+  {
+    "date": "2015-01-18",
+    "title": "Using ATtiny85 With nRF24L01+ For Wireless Communication",
+    "path": "/blog/2015/01/using-attiny85-with-nrf24l01-for.html"
+  },
+  {
+    "date": "2015-01-15",
+    "title": "Programming ATtiny85 MCU using Arduino as ISP",
+    "path": "/blog/2015/01/programming-attiny85-mcu-using-arduino.html"
+  },
+  {
+    "date": "2015-01-09",
+    "title": "Reading RFID tags with Arduino",
+    "path": "/blog/2015/01/reading-rfid-tags-with-arduino.html"
+  },
+  {
+    "date": "2015-01-08",
+    "title": "A Visit To Kandy",
+    "path": "/blog/2015/01/a-visit-to-kandy.html"
+  },
+  {
+    "date": "2015-01-02",
+    "title": "Interacting With Arduino Serial Out From Linux Terminal",
+    "path": "/blog/2015/01/interacting-with-arduino-serial-out.html"
+  },
+  {
+    "date": "2015-01-01",
+    "title": "System beep for Ubuntu 12.04 LTS",
+    "path": "/blog/2015/01/system-beep-for-ubuntu-1204-lts.html"
+  },
+  {
+    "date": "2014-12-30",
+    "title": "Sending Messages Between Two nRF24L01 Modules using Arduino",
+    "path": "/blog/2014/12/sending-messages-between-two-nrf24l01.html"
+  },
+  {
+    "date": "2014-12-27",
+    "title": "Zigbee Communication Between Two Arduino Boards",
+    "path": "/blog/2014/12/zigbee-communication-between-two.html"
+  },
+  {
+    "date": "2014-12-20",
+    "title": "Using RPL in Contiki",
+    "path": "/blog/2014/12/using-rpl-in-contiki.html"
+  },
+  {
+    "date": "2014-12-17",
+    "title": "Prof. Margot and Ravihansa from QUT, Australia.",
+    "path": "/blog/2014/12/prof-margot-and-ravihansa-from-qut.html"
+  },
+  {
+    "date": "2014-12-06",
+    "title": "Capturing WiFi Packets in Monitor Mode With Wireshark",
+    "path": "/blog/2014/12/capturing-wifi-packets-in-monitor-mode.html"
+  },
+  {
+    "date": "2014-11-28",
+    "title": "A new home for the SCoRe group",
+    "path": "/blog/2014/11/a-new-home-for-score-group.html"
+  },
+  {
+    "date": "2014-11-20",
+    "title": "Setting Up an SVN Repository Server",
+    "path": "/blog/2014/11/setting-up-svn-repository-server.html"
+  },
+  {
+    "date": "2014-11-11",
+    "title": "Removing shortcuts from GNOME Classic launcher",
+    "path": "/blog/2014/11/removing-shortcuts-from-gnome-classic.html"
+  },
+  {
+    "date": "2014-11-03",
+    "title": "Drawing Gantt Charts using Latex",
+    "path": "/blog/2014/11/drawing-gantt-charts-using-latex.html"
+  },
+  {
+    "date": "2014-10-20",
+    "title": "Messing up with the Java installation on Ubuntu",
+    "path": "/blog/2014/10/messing-up-with-java-installation-on.html"
+  },
+  {
+    "date": "2014-10-15",
+    "title": "MatPlotLib for plottiing data in technical documents",
+    "path": "/blog/2014/10/matplotlib-for-plottiing-data-in.html"
+  },
+  {
+    "date": "2014-10-01",
+    "title": "Three visitors to WASN lab",
+    "path": "/blog/2014/10/three-visitors-to-wasn-lab.html"
+  },
+  {
+    "date": "2014-09-24",
+    "title": "No enough space in /boot partition in Ubuntu 12.04 64bit",
+    "path": "/blog/2014/09/no-enough-space-in-boot-partition-in.html"
+  },
+  {
+    "date": "2014-09-20",
+    "title": "A visit to CGR workshop at Rathmalana",
+    "path": "/blog/2014/09/a-visit-to-cgr-workshop-at-rathmalana.html"
+  },
+  {
+    "date": "2014-09-11",
+    "title": "The lack of good pdf editor availability for linux",
+    "path": "/blog/2014/09/the-lack-of-good-pdf-editor.html"
+  },
+  {
+    "date": "2014-09-07",
+    "title": "Eclipse crash while exporting APK with Android ADT plugin",
+    "path": "/blog/2014/09/eclipse-crash-while-exporting-apk-with.html"
+  },
+  {
+    "date": "2014-09-06",
+    "title": "Brainstorming with LEGO mindstorms",
+    "path": "/blog/2014/09/brainstorming-with-lego-mindstorm.html"
+  },
+  {
+    "date": "2014-08-29",
+    "title": "Recovering files from a formatted hard drive in Linux",
+    "path": "/blog/2014/08/recovering-files-from-formatted-hard.html"
+  },
+  {
+    "date": "2014-08-27",
+    "title": "Preparing letters with Latex",
+    "path": "/blog/2014/08/preparing-letters-with-latex.html"
+  },
+  {
+    "date": "2014-08-22",
+    "title": "Making Presentations with Latex",
+    "path": "/blog/2014/08/making-presentations-with-latex.html"
+  },
+  {
+    "date": "2014-08-14",
+    "title": "Hands on Antelpe database on Contiki",
+    "path": "/blog/2014/08/hands-on-antelpe-database-on-contiki.html"
+  },
+  {
+    "date": "2014-08-09",
+    "title": "Integrating Tapjoy mobile monetization SDK with an Android app",
+    "path": "/blog/2014/08/integrating-tapjoy-mobile-monetization.html"
+  },
+  {
+    "date": "2014-08-07",
+    "title": "A meal for the elderly house",
+    "path": "/blog/2014/08/a-meal-for-elderly-house.html"
+  },
+  {
+    "date": "2014-07-31",
+    "title": "Adding Chartboost to LibGDX games",
+    "path": "/blog/2014/07/adding-chartboost-to-libgdx-games.html"
+  },
+  {
+    "date": "2014-07-27",
+    "title": "Finished Reading Digital Fortress :)",
+    "path": "/blog/2014/07/finished-reading-digital-fortress.html"
+  },
+  {
+    "date": "2014-07-26",
+    "title": "My Daily GIT Command Sequence",
+    "path": "/blog/2014/07/my-daily-git-command-sequence.html"
+  },
+  {
+    "date": "2014-07-17",
+    "title": "Hands on MongoDB for Ubuntu 12.04 LTS",
+    "path": "/blog/2014/07/hands-on-mongodb-for-ubuntu-1204-lts.html"
+  },
+  {
+    "date": "2014-07-15",
+    "title": "Alt+Tab issue in Ubuntu 12.04 with GNOME Classic",
+    "path": "/blog/2014/07/alttab-issue-in-ubuntu-1204-with-gnome.html"
+  },
+  {
+    "date": "2014-07-01",
+    "title": "Shoot The Flurry !! :-)",
+    "path": "/blog/2014/07/shoot-flurry.html"
+  },
+  {
+    "date": "2014-06-27",
+    "title": "Transferring images through WebSockets as text with Base64",
+    "path": "/blog/2014/06/transferring-images-through-websockets.html"
+  },
+  {
+    "date": "2014-06-25",
+    "title": "My 'Contact' with Carl Sagan",
+    "path": "/blog/2014/06/my-contact-with-carl-sagan.html"
+  },
+  {
+    "date": "2014-06-21",
+    "title": "Creating a Wifi Hotspot in a Ubuntu 12.04 LTS System for an Android device",
+    "path": "/blog/2014/06/creating-wifi-hotspot-in-ubuntu-1204.html"
+  },
+  {
+    "date": "2014-06-11",
+    "title": "Playing with WebSockets",
+    "path": "/blog/2014/06/playing-with-websockets.html"
+  },
+  {
+    "date": "2014-05-21",
+    "title": "Integrating Admob to LibGDX based games",
+    "path": "/blog/2014/05/integrating-admob-to-libgdx-based-games.html"
+  },
+  {
+    "date": "2014-05-04",
+    "title": "Creating e-books from printed books without using a scanner",
+    "path": "/blog/2014/05/creating-e-books-from-printed-books.html"
+  },
+  {
+    "date": "2014-05-04",
+    "title": "Copying multiple music files from multiple directories to a single destination",
+    "path": "/blog/2014/05/copying-multiple-music-files-from.html"
+  },
+  {
+    "date": "2014-04-20",
+    "title": "Happiness on the way",
+    "path": "/blog/2014/04/happiness-on-way.html"
+  },
+  {
+    "date": "2014-04-19",
+    "title": "Search for a string within a set of files in a directory hierarchy",
+    "path": "/blog/2014/04/search-for-string-within-set-of-files.html"
+  },
+  {
+    "date": "2014-03-26",
+    "title": "Wandering around Seoul",
+    "path": "/blog/2014/03/wandering-around-seoul.html"
+  },
+  {
+    "date": "2014-03-18",
+    "title": "Using hibernation in Ubuntu 12.04",
+    "path": "/blog/2014/03/using-hibernation-in-ubuntu-1204.html"
+  },
+  {
+    "date": "2014-01-13",
+    "title": "Humpty Dumpty: A Personal Voyage",
+    "path": "/blog/2014/01/humpty-dumpty-personal-voyage.html"
+  },
+  {
+    "date": "2013-12-17",
+    "title": "Processing PDF files in Linux",
+    "path": "/blog/2013/12/processing-pdf-files-in-linux.html"
+  },
+  {
+    "date": "2013-11-29",
+    "title": "Aqua-Sim For Simulating Underwater Acoustic Sensor Networks",
+    "path": "/blog/2013/11/aqua-sim-for-simulating-underwater.html"
+  },
+  {
+    "date": "2013-11-06",
+    "title": "Invited talk of Professor C. K. Toh at DGIST",
+    "path": "/blog/2013/11/invited-talk-of-professor-c-k-toh-at.html"
+  },
+  {
+    "date": "2013-10-27",
+    "title": "\"Incredibly Exciting Thing, This One, Meaningless Life\"",
+    "path": "/blog/2013/10/incredibly-exciting-thing-this-one.html"
+  },
+  {
+    "date": "2013-10-08",
+    "title": "Wandering around: what life has to offer?",
+    "path": "/blog/2013/10/wandering-around-what-life-has-to-offer.html"
+  },
+  {
+    "date": "2013-09-08",
+    "title": "Working with Android NDK applications",
+    "path": "/blog/2013/09/working-with-android-ndk-applications.html"
+  },
+  {
+    "date": "2013-08-22",
+    "title": "Installing and running Antidote IEEE 11073 library for personal healthcare device systems",
+    "path": "/blog/2013/08/installing-and-running-antidote-ieee.html"
+  },
+  {
+    "date": "2013-08-08",
+    "title": "On Screen Keyboard for Raspberry Pi",
+    "path": "/blog/2013/08/on-screen-keyboard-for-raspberry-pi.html"
+  },
+  {
+    "date": "2013-07-19",
+    "title": "Algorithms in IEEE latex paper manuscripts",
+    "path": "/blog/2013/07/algorithms-in-ieee-latex-paper.html"
+  },
+  {
+    "date": "2013-07-08",
+    "title": "Transferring files via bluetooth using python scripts",
+    "path": "/blog/2013/07/transferring-files-via-bluetooth-using.html"
+  },
+  {
+    "date": "2013-06-27",
+    "title": "Using rtimer in Contiki for more accurate timing",
+    "path": "/blog/2013/06/using-rtimer-in-contiki-for-more.html"
+  },
+  {
+    "date": "2013-06-15",
+    "title": "Bluetooth Programming On Linux",
+    "path": "/blog/2013/06/bluetooth-programming-on-linux.html"
+  },
+  {
+    "date": "2013-06-12",
+    "title": "Problem of sending files from Android smartphones to Ubuntu 12.04 via Bluetooth ",
+    "path": "/blog/2013/06/problem-of-sending-files-from-android.html"
+  },
+  {
+    "date": "2013-03-22",
+    "title": "The NS-3 simulator",
+    "path": "/blog/2013/03/the-ns-3-simulator.html"
+  },
+  {
+    "date": "2013-03-20",
+    "title": "System Programming: From Exciting World of Linux to (exciting ??) World of Windows",
+    "path": "/blog/2013/03/system-programming-from-exciting-world.html"
+  },
+  {
+    "date": "2013-03-05",
+    "title": "Towards Intelligent Transportation Systems (ITS) ",
+    "path": "/blog/2013/03/towards-intelligent-transportation.html"
+  },
+  {
+    "date": "2013-03-02",
+    "title": "Entered to Kyungpook National University (KNU)",
+    "path": "/blog/2013/03/entered-to-kyungpook-national.html"
+  },
+  {
+    "date": "2013-02-05",
+    "title": "My Love Over A Noisy Channel",
+    "path": "/blog/2013/02/my-love-over-noisy-channel.html"
+  },
+  {
+    "date": "2013-01-22",
+    "title": "Converting OGV files to AVI on Linux",
+    "path": "/blog/2013/01/converting-ogv-files-to-avi-on-linux.html"
+  },
+  {
+    "date": "2012-12-14",
+    "title": "Memories of ICTer 2012 Conference",
+    "path": "/blog/2012/12/memories-of-icter-2012-conference.html"
+  },
+  {
+    "date": "2012-12-11",
+    "title": "Disable kernel messages and getty loggin through UART port in Raspberry Pi",
+    "path": "/blog/2012/12/disable-kernel-messages-and-getty.html"
+  },
+  {
+    "date": "2012-12-06",
+    "title": "Boot-Repair did the trick !!! :)",
+    "path": "/blog/2012/12/boot-repir-did-trick.html"
+  },
+  {
+    "date": "2012-11-12",
+    "title": "Started to use Google App Engine !",
+    "path": "/blog/2012/11/started-to-use-google-app-engine.html"
+  },
+  {
+    "date": "2012-10-26",
+    "title": "Unembedded Font Error in IEEE PDF eXpress Plus",
+    "path": "/blog/2012/10/unembedded-font-error-in-ieee-pdf.html"
+  },
+  {
+    "date": "2012-10-19",
+    "title": "Serial Line Internet Protocol (SLIP) implementation in Python",
+    "path": "/blog/2012/10/serial-line-internet-protocol-slip.html"
+  },
+  {
+    "date": "2012-10-19",
+    "title": "Multitasking in life: A good idea ?",
+    "path": "/blog/2012/10/multitasking-in-life-good-idea.html"
+  },
+  {
+    "date": "2012-09-24",
+    "title": "Running Linux on a Raspberry Pi",
+    "path": "/blog/2012/09/running-linux-on-raspberry-pi.html"
+  },
+  {
+    "date": "2012-09-21",
+    "title": "Configuring a DHCP server on Ubuntu 11.04",
+    "path": "/blog/2012/09/configuring-dhcp-server-on-ubuntu-1104.html"
+  },
+  {
+    "date": "2012-09-06",
+    "title": "Simulating Wireless Networks With GloMoSim",
+    "path": "/blog/2012/09/simulating-wireless-networks-with.html"
+  },
+  {
+    "date": "2012-08-10",
+    "title": "Myna's Struggle, Two Girls and Computer Science",
+    "path": "/blog/2012/08/mynas-struggle-two-girls-and-computer.html"
+  },
+  {
+    "date": "2012-08-03",
+    "title": "An Unforgettable Collaboration",
+    "path": "/blog/2012/08/an-unforgettable-collaboration.html"
+  },
+  {
+    "date": "2012-07-23",
+    "title": "Talk On Enix Operating System",
+    "path": "/blog/2012/07/talk-on-enix-operating-system.html"
+  },
+  {
+    "date": "2012-07-05",
+    "title": "Dr. Erik Billing is here",
+    "path": "/blog/2012/07/dr-erik-billing-is-here.html"
+  },
+  {
+    "date": "2012-06-13",
+    "title": "In Love With Computer Science",
+    "path": "/blog/2012/06/in-love-with-computer-science.html"
+  },
+  {
+    "date": "2012-06-06",
+    "title": "Gnuplot For Visualizing Data",
+    "path": "/blog/2012/06/gnuplot-for-visualizing-data.html"
+  },
+  {
+    "date": "2012-06-05",
+    "title": "Moving Into an Important Time",
+    "path": "/blog/2012/06/moving-into-important-time.html"
+  },
+  {
+    "date": "2012-04-10",
+    "title": "A good tool for designing research posters",
+    "path": "/blog/2012/04/good-tool-for-designing-research.html"
+  },
+  {
+    "date": "2012-04-04",
+    "title": "Science and Music all together - The Symphony of Science",
+    "path": "/blog/2012/04/science-and-music-all-together-symphony.html"
+  },
+  {
+    "date": "2012-03-13",
+    "title": "Nice Diagrams For A Research Paper or Thesis",
+    "path": "/blog/2012/03/nice-diagrams-for-research-paper-or.html"
+  },
+  {
+    "date": "2012-02-26",
+    "title": "The End of a Wonderful Semester - Lessons Learned",
+    "path": "/blog/2012/02/end-of-wonderful-semester-lessons.html"
+  },
+  {
+    "date": "2012-02-24",
+    "title": "Longest Path Algorithm Implemented in Python",
+    "path": "/blog/2012/02/longest-path-algorithm-implemented-in.html"
+  },
+  {
+    "date": "2012-02-24",
+    "title": "Dijkstra's Shortest Path Algorithm implemented in Python",
+    "path": "/blog/2012/02/dijkstras-shortest-path-algorithm.html"
+  },
+  {
+    "date": "2012-02-07",
+    "title": "Adding a custom device driver to Contiki OS",
+    "path": "/blog/2012/02/adding-custom-device-driver-to-contiki.html"
+  },
+  {
+    "date": "2012-01-27",
+    "title": "Dr. Kalam was here...",
+    "path": "/blog/2012/01/dr-kalam-was-here.html"
+  },
+  {
+    "date": "2011-12-07",
+    "title": "Using example blick application in TinyOS",
+    "path": "/blog/2011/12/using-example-blick-application-in.html"
+  },
+  {
+    "date": "2011-12-07",
+    "title": "Installing TinyOS in Ubuntu 10.10",
+    "path": "/blog/2011/12/installing-tinyos-in-ubuntu-1010.html"
+  },
+  {
+    "date": "2011-11-11",
+    "title": "System Proxy Problem in Ubuntu 11.10",
+    "path": "/blog/2011/11/system-proxy-problem-in-ubuntu-1110.html"
+  },
+  {
+    "date": "2011-10-25",
+    "title": "Uploading an executable program to MSB430 mote",
+    "path": "/blog/2011/10/uploading-executable-program-to-msb430.html"
+  },
+  {
+    "date": "2011-10-24",
+    "title": "Ending Words of a Chapter",
+    "path": "/blog/2011/10/ending-words-of-chapter.html"
+  },
+  {
+    "date": "2011-10-13",
+    "title": "Working With XEN Virtualization",
+    "path": "/blog/2011/10/working-with-xen-virtualization.html"
+  },
+  {
+    "date": "2011-10-03",
+    "title": "Tmote Sky Sensor Boards",
+    "path": "/blog/2011/10/tmote-sky-sensor-boards.html"
+  },
+  {
+    "date": "2011-08-25",
+    "title": "GUI Programming with C Language on Linux Platform",
+    "path": "/blog/2011/08/gui-programming-with-c-language-on.html"
+  },
+  {
+    "date": "2011-08-23",
+    "title": "Running Contiki on MSPSIM simulator",
+    "path": "/blog/2011/08/running-contiki-on-mspsim-simulator.html"
+  },
+  {
+    "date": "2011-08-08",
+    "title": "Cooja Sensor Network Simulator",
+    "path": "/blog/2011/08/cooja-sensor-network-simulator.html"
+  },
+  {
+    "date": "2011-07-22",
+    "title": "Writing Contiki Programs",
+    "path": "/blog/2011/07/writing-contiki-programs.html"
+  },
+  {
+    "date": "2011-07-22",
+    "title": "Contiki Operating System",
+    "path": "/blog/2011/07/contiki-operating-system.html"
+  },
+  {
+    "date": "2011-07-09",
+    "title": "Running TikiriDB with MicaZ motes",
+    "path": "/blog/2011/07/running-tikiridb-with-micaz-motes.html"
+  },
+  {
+    "date": "2011-07-05",
+    "title": "Sending e-mails with php",
+    "path": "/blog/2011/07/sending-e-mails-with-php.html"
+  },
+  {
+    "date": "2011-07-05",
+    "title": "A journey to bring research world to real world",
+    "path": "/blog/2011/07/journey-to-bring-research-world-to-real.html"
+  },
+  {
+    "date": "2011-06-02",
+    "title": "Generating PDF documents from PHP",
+    "path": "/blog/2011/06/generating-pdf-documents-from-php.html"
+  },
+  {
+    "date": "2011-05-30",
+    "title": "Doxygen for generating great documentations",
+    "path": "/blog/2011/05/doxygen-for-generating-great.html"
+  },
+  {
+    "date": "2011-05-26",
+    "title": "Generating Doc files from Php in Linux",
+    "path": "/blog/2011/05/generating-doc-files-from-php-in-linux.html"
+  },
+  {
+    "date": "2011-03-21",
+    "title": "How to use GNU make",
+    "path": "/blog/2011/03/how-to-use-gnu-make.html"
+  },
+  {
+    "date": "2011-03-21",
+    "title": "MSB430 Sensor Mote",
+    "path": "/blog/2011/03/its-about-msb430-sensor-mote.html"
+  },
+  {
+    "date": "2011-03-21",
+    "title": "Compiling and running tikiridb-0.2 for Cooja Simulator",
+    "path": "/blog/2011/03/compiling-and-running-tikiridb-02-for.html"
+  },
+  {
+    "date": "2011-03-09",
+    "title": "TikiriDB: Compiling, Running and Exploring !",
+    "path": "/blog/2011/03/tikiridb-compiling-running-and.html"
+  },
+  {
+    "date": "2011-02-13",
+    "title": "It's a new era.",
+    "path": "/blog/2011/02/its-new-era.html"
+  },
+  {
+    "date": "2011-01-29",
+    "title": "A night in the world of blogs. Looking for my missed friend, \"Sleep\".",
+    "path": "/blog/2011/01/night-in-world-of-blogs-looking-for-my.html"
+  },
+  {
+    "date": "2010-10-22",
+    "title": "Password for null GNOME keyring in SVN",
+    "path": "/blog/2010/10/asking-for-password-for-null-gnome.html"
+  },
+  {
+    "date": "2010-08-24",
+    "title": "Linking C libraries to php extensions",
+    "path": "/blog/2010/08/php-tsql-project-linking-external.html"
+  },
+  {
+    "date": "2010-08-21",
+    "title": "Fundamental issue in the integration of php-tsql module and tikirisql library.",
+    "path": "/blog/2010/08/fundamental-issue-in-integration-of-php.html"
+  },
+  {
+    "date": "2010-08-17",
+    "title": "A php progress bar",
+    "path": "/blog/2010/08/fit4d-project-adding-php-progress-bar.html"
+  },
+  {
+    "date": "2010-07-26",
+    "title": "Installing Forensic Investigation Toolkit (FIT4D)",
+    "path": "/blog/2010/07/fit4d-project-installing-fit4d.html"
+  },
+  {
+    "date": "2010-06-26",
+    "title": "Prevent apache2 from starting at boot time.",
+    "path": "/blog/2010/06/prevent-apache2-from-starting-at-boot.html"
+  },
+  {
+    "date": "2010-06-15",
+    "title": "Installing Contiki and Cooja Simulator in UBUNTU",
+    "path": "/blog/2010/06/installing-contiki-and-cooja-simulator.html"
+  },
+  {
+    "date": "2010-05-01",
+    "title": "How to use SVN (Subversion)",
+    "path": "/blog/2010/04/php-tsql-project-how-to-use-svn-for.html"
+  },
+  {
+    "date": "2010-04-24",
+    "title": "Initial installations before developing php extensions.",
+    "path": "/blog/2010/04/php-tsql-project-initial-installations.html"
+  },
+  {
+    "date": "2010-04-23",
+    "title": "php-tsql Project : Now the tsql module talks.",
+    "path": "/blog/2010/04/php-tsql-project-now-tsql-module-talks.html"
+  },
+  {
+    "date": "2010-04-03",
+    "title": "Creating a simple php extension",
+    "path": "/blog/2010/04/making-simple-php-extension.html"
+  }
+]

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src https: http: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2020/04/sending-secure-emails-with-openpgp.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Sending Secure Emails with OpenPGP | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2020">2020</a></p><article><h1>Sending Secure Emails with OpenPGP</h1><p class="date"><time datetime="2020-04-17">17 April 2020</time> · <a href="https://recolog.blogspot.com/2020/04/sending-secure-emails-with-openpgp.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+Use of encryption in our electronic communication is essential to protect our security and privacy. Here's how we can use OpenPGP standard to send and receive emails securly. While there are many software tools to get this done, I prefer this way.<br>
+<br>
+1. Create a pair of GNU Pritty Good Privacy (PGP) keys using the following command.<br>
+<br>
+<b><span>gpg --gen-key</span></b><br>
+<br>
+The keys and their relevant information are stored in <span><b>.gnupg</b></span> directory under your home directory. You can view the public keys in your keyring using the following command.<br>
+<br>
+<span><b>gpg --list-key</b></span><br>
+<br>
+You can view the private keys using the following command.<br>
+<br>
+<span><b>gpg --list-secret-keys</b></span><br>
+<br>
+2. Log-in to your email account from Thunderbird email client. Thunderbird is available by default in most Linux systems including Ubuntu Linux.<br>
+<br>
+3. Install the Enigmail plug-in in Thunderbird. Since we have already created the GPG keys, Enigmail will automatically detect them and start using them. If we didn't have created the keys already, Enigmail facilitates creating them as well.<br>
+<br>
+4. From the menu bar of Thunderbird, select the <b>Enigmail</b> item and then <b>Key Management</b> option, which will display your key. Right-click on your key and select the option "Upload Public Keys to Kerservers". This will post your public key to a public key server.<br>
+<br>
+5. Now, we are good to go with sending and receiving encrypted emails. When you compose an email with Thunderbird, there is a padlock button that stands for encryption of the email. When you enable it and then hit send button, Enigmail will prompt you if the public key of the recipient is not available locally. In that case, it will also facilitate to obtain the required keys from keyservers as well.<br>
+<br>
+References:<br>
+<br>
+1. <a href="https://emailselfdefense.fsf.org/en/">https://emailselfdefense.fsf.org/en/</a><br>
+<br>
+2. <a href="https://blog.ghostinthemachines.com/2015/03/01/how-to-use-gpg-command-line/">https://blog.ghostinthemachines.com/2015/03/01/how-to-use-gpg-command-line/</a> <br>
+<br>
+<div style="text-align:center">
+~***********~</div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="encrypting-files-using-gnupg.html">Newer post</a><a href="../03/setting-up-hibernation-on-ubuntu-1804.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

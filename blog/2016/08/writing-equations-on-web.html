@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src https: http: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2016/08/writing-equations-on-web.html"><link rel="stylesheet" href="../../assets/recolog.css"><script defer src="../../assets/math-config.js"></script><script defer src="../../assets/mathjax/es5/tex-chtml-full.js"></script><title>Writing Equations on the Web | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2016">2016</a></p><article><h1>Writing Equations on the Web</h1><p class="date"><time datetime="2016-08-28">28 August 2016</time> · <a href="https://recolog.blogspot.com/2016/08/writing-equations-on-web.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+
+
+<br>
+<div dir="ltr" style="text-align:left">
+<div style="text-align:justify">
+$$\sigma^{2} = \frac{1}{N-1} \sum_{i=0}^{N-1} (x_i - \mu)^{2}$$<br>
+An important requirement arose for me recently which didn't occur for many years of my blogging experience. I wanted to write some complex equations on my blog posts here in my blog. The first idea came in to my mind is preparing the equations on Latex somewhere else and then inserting them inside blog posts as images. But I wanted something better than that so I kept searching. Finally I found the right tool to do it.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<a href="https://www.mathjax.org/" target="_blank" rel="noopener noreferrer">MathJax</a> is a JavaScript library which we can include in our web pages. Then we can various syntaxes to write equations in our web pages. The most important point is, I can write my most familiar Latex equation syntax inside HTML documents leaving MathJax to handle how to render them on the client web browsers. Here are the simple steps to do this on a blog article hosted in a blogger.com site such as my blog.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+(1)<br>
+Put the following lines in the top of the HTML content of the web page first inside the <b><span>&lt;head&gt;</span></b> tags. In case you are doing it in a blogger.com article, you have to goto the HTML view first and then add these lines on the top.</div>
+<div style="text-align:justify">
+<br></div>
+<br>
+<div>
+<pre><span>&lt;script </span><span>type=</span><span>"text/javascript"</span> <span>async</span>
+  <span>src=</span><span>"//cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-MML-AM_CHTML"</span><span>&gt;</span>
+<span>&lt;/script&gt;</span>
+</pre>
+</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+(2)<br>
+Now we are ready to write an equation. We can use Latex math syntax for this but depending on the place we put the equations, we have to use two different tags. In order to write some mathematical text in-line, we have to enclose them inside a <b>\(</b> and <b>\)</b> tags. To put mathematical equations separated from the main texts, we have to enclose them inside a <b>$$</b> and <b>$$</b> tags.<br>
+<br>
+Here is an example text line where I will put an in-line equation using  <b>\(</b> and <b>\)</b> tags as follows. \( y = ax + b \). Did you see the equation? It was originally written as follows within the text line.<br>
+<br>
+<div>
+<pre><span>\(</span><span> y </span><span style="font-weight:bold">=</span><span> ax </span><span style="font-weight:bold">+</span><span> b </span><span>\)</span>
+</pre>
+</div>
+<br>
+OK then here's how we put an equation outside the main text using <b>$$</b> and <b>$$</b> tags.<br>
+<br>
+$$\sigma^{2} = \frac{1}{N-1} \sum_{i=0}^{N-1} (x_i - \mu)^{2}$$ <br>
+<br>
+It was originally written as follows in the HTML source code.<br>
+<br>
+<br>
+<div>
+<pre><span>$$</span><span>\sigma</span><span>^{</span><span style="font-weight:bold">2</span><span>} </span><span style="font-weight:bold">=</span><span> </span><span>\frac</span><span>{</span><span style="font-weight:bold">1</span><span>}{N</span><span style="font-weight:bold">-</span><span style="font-weight:bold">1</span><span>} </span><span>\sum</span><span>_{i</span><span style="font-weight:bold">=</span><span style="font-weight:bold">0</span><span>}^{N</span><span style="font-weight:bold">-</span><span style="font-weight:bold">1</span><span>} </span><span style="font-weight:bold">(</span><span>x_i </span><span style="font-weight:bold">-</span><span> </span><span>\mu</span><span style="font-weight:bold">)</span><span>^{</span><span style="font-weight:bold">2</span><span>}</span><span>$$</span>
+</pre>
+</div>
+<br>
+Enjoy writing equations on web pages!<br>
+<br>
+<b>References:</b><br>
+[1] <a href="https://www.mathjax.org/">https://www.mathjax.org/</a><br>
+[2] <a href="http://docs.mathjax.org/en/latest/start.html">http://docs.mathjax.org/en/latest/start.html</a></div>
+<div style="text-align:justify">
+<br></div>
+</div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="dsp1-statistical-basics-for-studying-dsp.html">Newer post</a><a href="reflections-of-busy-semester.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src https: http: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2014/06/creating-wifi-hotspot-in-ubuntu-1204.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Creating a Wifi Hotspot in a Ubuntu 12.04 LTS System for an Android device | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2014">2014</a></p><article><h1>Creating a Wifi Hotspot in a Ubuntu 12.04 LTS System for an Android device</h1><p class="date"><time datetime="2014-06-21">21 June 2014</time> · <a href="https://recolog.blogspot.com/2014/06/creating-wifi-hotspot-in-ubuntu-1204.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<div style="text-align:justify">
+A huge requirement I had sometime back is allowing my Android device to access Internet by using the connectivity of my laptop. I use a HSPA dongle connected to my Ubuntu 12.04 LTS system via USB port for connecting to the Internet. Additionally, my Android device has Internet connectivity through the mobile network however is has a limited data capacity compared to my laptops' Internet connection. So, what I really wanted do is, spare my mobile data connection in the Android device and use Internet via my laptop as much as possible specially when I need to do some heavy work such as installing some big app or updating the Android system and apps.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+The solution is making a Wi-Fi access point in my laptop so that my Android device can connect to the Wi-Fi network to access Internet. After searching in the web and trying different ways, I found two methods to do it. Even through the both methods are supposed to work properly, only one worked for me. I will describe the worked method for me and also at the end I will mentioned the other method which didn't work.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b><u>Method - 1 </u></b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+First, you should download the shell script given in this <a href="https://gist.github.com/dashohoxha/5767262" target="_blank" rel="noopener noreferrer">link</a>. Save it to somewhere in your system such as Downloads directory. We should run the shell script from the terminal as follows and also the other commands to start and stop the access point when needed. </div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<span><b>sudo sh install_wifi_access_point.sh</b></span></div>
+<div style="text-align:justify">
+<span><b><br></b></span></div>
+<div style="text-align:justify">
+<span><b>sudo service wifi_access_point start</b></span></div>
+<div style="text-align:justify">
+<span><b><br>sudo service wifi_access_point stop</b></span></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Each time  I start the service, the network manager of Ubuntu gets restarted and therefore I had to reconnect to the Internet connection of my laptop using the HSPA dongle. Anyway, its not a big issue.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<u><b>Method - 2</b> </u></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+This is the method which didn't work for me. However, hoping that somebody will get benefited from it, I'm sharing that information too. In this method, we need to install a package called ap-hotspot. Do it using the terminal as follows.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<span><b>sudo add-apt-repository ppa:nilarimogard/webupd8<br> </b></span></div>
+<div style="text-align:justify">
+<span><b>sudo apt-get update<br> </b></span></div>
+<div style="text-align:justify">
+<span><b>sudo apt-get install ap-hotspot</b></span></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+We can configure the ap-hotspot tool for the first time using the following first command. After that, we can use the other two commands to start and stop the Wi-fi hotspot.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<span><b>sudo ap-hotspot configure</b></span></div>
+<div style="text-align:justify">
+<span><b><br>sudo ap-hotspot start<br> </b></span></div>
+<div style="text-align:justify">
+<span><b>sudo ap-hotspot stop</b></span></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Hope this information will be useful for somebody in the future including me too because definitely I will forget how I did it after a while. :) </div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="my-contact-with-carl-sagan.html">Newer post</a><a href="playing-with-websockets.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

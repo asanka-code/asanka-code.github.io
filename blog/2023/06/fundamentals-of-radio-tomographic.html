@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2023/06/fundamentals-of-radio-tomographic.html"><link rel="stylesheet" href="../../assets/recolog.css"><script defer src="../../assets/math-config.js"></script><script defer src="../../assets/mathjax/es5/tex-chtml-full.js"></script><title>Fundamentals of Radio Tomographic Imaging  - Part 1 | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2023">2023</a></p><article><h1>Fundamentals of Radio Tomographic Imaging  - Part 1</h1><p class="date"><time datetime="2023-06-28">28 June 2023</time> · <a href="https://recolog.blogspot.com/2023/06/fundamentals-of-radio-tomographic.html">Original on Blogspot</a></p><div class="entry"><div><div style="text-align:justify"></div><div style="text-align:justify"><b></b></div>
+
+
+<p style="text-align:left"><b><u>Nodes vs Links</u></b> <br></p><p style="text-align:left">Consider a wireless network consisting of \(K\) number of devices. If each and every device is communicating with each other, there will be a wireless link between each and every pair of nodes. The number of such unique two-way links is depicted as \(M\). The following equation describes relationship between \(M\) and \(K\):</p>
+
+<p style="text-align:left">
+$$ M = \frac{{K}^2-K}{2} $$
+</p>
+
+<p style="text-align:left">The following figure illustrates some examples of \(M\) values and their corresponding \(K\) values.</p><table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:center"><tbody><tr><td style="text-align:center"><a href="../../assets/images/5a9f9e66db7a81b0fefd8cd0.png"><img src="../../assets/images/5a9f9e66db7a81b0fefd8cd0.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="400" height="266" border="0"></a></td></tr><tr><td class="tr-caption" style="text-align:center">Figure 1: Relationship between the number of devices and the number of links.<br></td></tr></tbody></table>Using that equation, based on the number of nodes, i.e., wireless devices, we have in a network, we can easily figure out how many links are available in the network --- if each node is communicating with every other node.<br><p style="text-align:left"><b><u>Characteristics of a Particular Link</u></b></p><p style="text-align:left">There are many wireless links in the network, i.e., \(M\) number of them. Out of these \(M\) links, let's consider a single two-way link between two wireless devices in such a network. The received signal strength of the \(i\)th link (\(i = 1, 2, ..., M\)) at time \(t\) is represented by \({y}_{i}(t)\). The following equation shows how this value can be described:</p><p style="text-align:left"></p><p style="text-align:left">
+$$ {y}_{i}(t) = P_{i} - L_{i} - {S}_{i}(t) - {F}_{i}(t) - {\upsilon}_{i}(t) $$
+</p>
+
+<p style="text-align:left">where:</p>
+<ul style="text-align:left">
+  <li style="text-align:left">\({y}_{i}(t)\) : Received signal strength at time \(t\).</li>
+  <li style="text-align:left">\(P_{i}\) : Transmitted power in decible.</li>
+  <li style="text-align:left">\(L_{i}\) : Static loss due to distance, antenna patterns, device inconsistencies, etc.</li>
+  <li style="text-align:left">\({S}_{i}(t)\) : Shadowing loss due to objects that attenuate the signal.</li>
+  <li style="text-align:left">\({F}_{i}(t)\) : Fading loss due to constructive and destructive interference.</li>
+  <li style="text-align:left">\({\upsilon}_{i}(t)\) : Measurement noise.</li>
+</ul>
+<p></p><p><u><b>Voxels and their Impact on Links</b></u><br></p><p>If we divide the entire environment, where the wireless network resides, into a grid, every unit square in this grid is called a <i>voxel</i>. The number of voxels we have depends on the number of rows and columns we break this field of network into. Let's depict the number of voxels as \(N\). Each link \(i\) spans cross a particular number of voxels in the grid. For a given link \(i\), the specific voxels that it goes through can be represented using a row vector \(w_{i}\) that has a length \(N\), i.e., the number of voxels. In this vector, the elements that are crossed by the link \(i\) are set 1, and the rest to 0. The following figure shows such a voxel weight vector created for a particular link.<br></p><table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:center"><tbody><tr><td style="text-align:center"><a href="../../assets/images/418a1080776dd464a8b267f2.png"><img src="../../assets/images/418a1080776dd464a8b267f2.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="429" height="371" border="0"></a></td></tr><tr><td class="tr-caption" style="text-align:center">Figure 2: Creating weight vector for a particular link.<br></td></tr></tbody></table><p> We can create such a row vector \(w_{i}\) for each link \(i\). By doing so, we end up with \(M\) number such \(w_{i}\) row vectors. We can stack them together to create a matrix of weights. This matrix has a dimension of \(M \times N\) where \(M\) is the number of links and \(N\) is the number of voxels. The following figure illustrates how the combined weight matrix looks like. Using that matrix, we can refer to any particular link \(i\) impacted by a voxel \(j\) using the matrix element \(w_{ij}\).  <br></p><table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:center"><tbody><tr><td style="text-align:center"><a href="../../assets/images/6d5a954d90a01b84e9d905fb.png"><img src="../../assets/images/6d5a954d90a01b84e9d905fb.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="372" height="345" border="0"></a></td></tr><tr><td class="tr-caption" style="text-align:center">Figure 3: The resulting weight matrix that has weigh values for each link and each voxel.<br></td></tr></tbody></table><p></p><p><b><u>Determining Shadowing Loss</u></b><br></p><p></p><p>The shadowing loss, \({S}_{i}(t)\) is the sum of attenuation of the link \(i\) when it was going through the grid. Consider a column vector \(x(t)\) that has a length of \(N\), the number of voxels. Not all, but part of the voxels in the grid are crossed by the link \(i\). The attenuation of link \(i\) at a particular voxel \(j\) at time \(t\) is represented by the element \(x_{j}(t)\). Out of all elements in the \(x(t)\) vector, only the elements \(x_{j}(t)\) that have been crossed by the link \(i\) should be considered. We can find the relevance of an element in the vector \(x(t)\) for a link \(i\) by looking whether the corresponding value in the \(w_{ij}\) element of the weight matrix \(w\). If the corresponding element in the weight matrix is 1, that voxel's impact should be counted to the shadowing loss.<br></p><p>So, for particular link i, we can calculate it's shadowing loss in the following way, by using the weight matrix w and also the attenuation vector x.</p>
+<p>
+  $$ {S}_{i}(t) = \sum_{j=1}^{N} w_{ij} x_{j}(t) $$
+</p>
+<p>It is important to note that we have to maintain consistency in the way we create the weight vector \(w_{i}\) and attenuation vector \(x\) for a given link \(i\) from its two dimensional matrix representation to a vector (see Figure 2). <br></p><p>The shadowing loss calculation can be visualised as follows:</p><table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:center"><tbody><tr><td style="text-align:center"><a href="../../assets/images/43a878406e36d5dbb140a020.png"><img src="../../assets/images/43a878406e36d5dbb140a020.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="501" height="255" border="0"></a></td></tr><tr><td class="tr-caption" style="text-align:center">Figure 4: Calculating shadowing loss for link \(i\) at time \(t\).<br></td></tr></tbody></table><br><p><u><b>Changing Attenuation over Time</b></u><br></p><p>Due to the movement of obstacles, the received signal strength \({y}_{i}(t)\) varies over time. By focusing only on such changes, we can greatly simplify our mathematical representation. So, lets consider received signal values \({y}_{i}(t_{a})\) and \({y}_{i}(t_{b})\) for a link \(i\) at two times, \(t_{a}\) and \(t_{b}\). We can depict the difference of the received signal strengths \(\Delta y_{i}\) as follows:<br></p>
+<p>
+  $$ \Delta y_{i} = {y}_{i}(t_{b}) - {y}_{i}(t_{a}) $$
+</p>
+<p>
+  $$ \Delta y_{i} = \{ P_{i} - L_{i} - {S}_{i}(t_{b}) - {F}_{i}(t_{b}) - {\upsilon}_{i}(t_{b}) \} - \{ P_{i} - L_{i} - {S}_{i}(t_{a}) - {F}_{i}(t_{a}) - {\upsilon}_{i}(t_{a}) \} $$
+</p>
+<p>
+  $$ \Delta y_{i} = {S}_{i}(t_{a}) - {S}_{i}(t_{b}) + {F}_{i}(t_{a}) - {F}_{i}(t_{b}) + {\upsilon}_{i}(t_{a}) - {\upsilon}_{i}(t_{b}) $$  </p><p>At this situation, we can consider the fading loss due to interferences, \({F}_{i}(t)\), and the measurement noise, \(\upsilon_{i}(t)\) altogether as an overall noise, \(n_{i}\) for the link \(i\) during the considered time period.  </p>
+<p>
+  $$ n_{i} = {F}_{i}(t_{a}) - {F}_{i}(t_{b}) + {\upsilon}_{i}(t_{a}) - {\upsilon}_{i}(t_{b}) $$
+</p>
+<p>So, out equation for \(\Delta y_{i}\) can be rewritten as follows:</p>
+<p>
+  $$ \Delta y_{i} = {S}_{i}(t_{a}) - {S}_{i}(t_{b}) + n_{i} $$
+</p>
+<p>Now, the difference between the two shadowing losses, \({S}_{i}(t_{a})\) and \({S}_{i}(t_{b})\), can also be closely inspected.</p>
+<p>
+  $$ {S}_{i}(t_{a}) - {S}_{i}(t_{b}) = \sum_{j=1}^{N} w_{ij} x_{j}(t_{a}) - \sum_{j=1}^{N} w_{ij} x_{j}(t_{b}) $$
+</p>
+<p>
+  $$ {S}_{i}(t_{a}) - {S}_{i}(t_{b}) = \sum_{j=1}^{N} w_{ij} \{(x_{j}(t_{a}) - x_{j}(t_{b})\} $$
+</p>
+<p>
+  $$ {S}_{i}(t_{a}) - {S}_{i}(t_{b}) = \sum_{j=1}^{N} w_{ij} \Delta x_{j} $$
+</p>
+<p>So, we ended up with a new attenuation vector \(\Delta x_{j}\) that represents the variation of attenuation for the link \(i\). Considering that, we can further simplify our equation for the variation of received signal strength \(\Delta y_{i}\) as follows:</p>
+<p>
+    $$ \Delta y_{i} = \sum_{j=1}^{N} w_{ij} \Delta x_{j}  + n_{i} $$
+</p>
+<p>This equation that we finally ended up is really important. What it represents is the difference of the received signal strength of link \(i\) represented by \(\Delta y_{i}\). It can be calculated by using the weight matrix \(w\) and the difference of attenuation vector \(\Delta x\) for all the voxels from \(1\) to \(N\). </p><p>There is a unique equation like this for each link \(i\) where \(i\) can be from \(1\) to \(M\).</p>
+<p>
+  $$ \Delta y_{1} = \sum_{j=1}^{N} w_{1j} \Delta x_{j}  + n_{1} $$
+</p>
+<p>
+  $$ \Delta y_{2} = \sum_{j=1}^{N} w_{2j} \Delta x_{j}  + n_{2} $$
+</p>
+<p>
+  $$ \Delta y_{3} = \sum_{j=1}^{N} w_{3j} \Delta x_{j}  + n_{3} $$
+</p>
+<p>
+  $$ \ldots $$
+</p>
+<p>
+  $$ \Delta y_{M} = \sum_{j=1}^{N} w_{Mj} \Delta x_{j}  + n_{M} $$
+</p>
+<p>Let's represent this collection of equations (not linear equations) in the following format as a single equation:</p>
+<p>
+  $$ \Delta y = W \Delta x + n $$
+</p>
+<p>
+  Here, \(\Delta y\) is what we get to know that contains the variation of received signal strength for each link. By using that information, what we need to find is the \(\Delta x\) that contains a collection of attenuation vectors for each link. As a collective of these attenuation vectors, \(\Delta x\) represents the attenuation image (i.e., the tomographic image) that we need to create. 
+</p></div></div></article><nav class="pager" aria-label="Post navigation"><a href="../08/running-blink-example-on-raspberry-pi.html">Newer post</a><a href="../05/observing-i2c-communication-using-logic.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src https: http: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2016/04/getting-to-know-shell-in-riot-os.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Getting to know the shell in RIOT OS | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2016">2016</a></p><article><h1>Getting to know the shell in RIOT OS</h1><p class="date"><time datetime="2016-04-14">14 April 2016</time> · <a href="https://recolog.blogspot.com/2016/04/getting-to-know-shell-in-riot-os.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<div style="text-align:justify">
+In a <a href="writing-application-for-riot-os.html" target="_blank" rel="noopener noreferrer">previous article</a> I wrote about writing a simple application for RIOT OS and and running it on native platform. It's time to go beyond that point and explore what's more we can do inside RIOT applications. In this article, I would like to show the things I have explored with shell module in RIOT. When we enable the shell module for a user application, we get a nice shell interface using which we can interact with the application.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Let's go ahead and modify our application program to have a shell interface. It can be done by adding few lines to the existing program. Below code shows the updated <span><b>main.c</b></span> program which invokes the shell module.</div>
+<br>
+<div>
+<table><tbody>
+<tr><td><pre> 1
+ 2
+ 3
+ 4
+ 5
+ 6
+ 7
+ 8
+ 9
+10
+11
+12</pre>
+</td><td><pre><span>#include&lt;stdio.h&gt;</span>
+<span>#include "shell_commands.h"</span>
+
+<span style="font-weight:bold">int</span> <span style="font-weight:bold">main</span>(<span style="font-weight:bold">void</span>)
+{
+    puts(<span>"Starting my shell program"</span>);
+
+    <span style="font-weight:bold">char</span> line_buff[SHELL_DEFAULT_BUFSIZE];
+    shell_run(<span>NULL</span>, line_buff, SHELL_DEFAULT_BUFSIZE);
+
+    <span style="font-weight:bold">return</span> <span style="font-weight:bold">0</span>;
+}
+</pre>
+</td></tr>
+</tbody></table>
+</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Then we can compile and run this program as usual.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<span><b>make</b></span></div>
+<div style="text-align:justify">
+<span><b>./bin/native/helloworld.elf</b></span></div>
+<div style="text-align:justify">
+<br>
+Now we get the shell prompt of our program. We can type <span><b>help</b></span> on the prompt to see the available commands for us in this shell program. However in this shell we don't have any command. We can exit from the running RIOT instance by issuing a <span><b>Ctrl+C</b></span> on the prompt.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+In order to make different RIOT commands available for the shell, we have to enable different modules at the compile time. We do that by updating the <span><b>Makefile</b></span> of our program. Update the right place to enable the two modules <span><b>shell_commands</b></span> and <span><b>ps</b></span> in our user program. Following excerpt is from the updated region of my <span><b>Makefile</b></span>.</div>
+<div style="text-align:justify">
+<br>
+<div>
+<table><tbody>
+<tr><td><pre>1
+2
+3
+4
+5
+6
+7
+8</pre>
+</td><td><pre><span># Modules to include:</span>
+
+<span>USEMODULE</span> <span>+=</span> shell
+<span>USEMODULE</span> <span>+=</span> posix
+<span>USEMODULE</span> <span>+=</span> xtimer
+
+<span>USEMODULE</span> <span>+=</span> shell_commands
+<span>USEMODULE</span> <span>+=</span> ps
+</pre>
+</td></tr>
+</tbody></table>
+</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+This time when you compile and run the application, you will see that two new commands are available to you. In my shell I got <span><b>reboot</b></span> and <b><span>ps</span></b> commands. Now we know how we get them by enabling different modules in the <span><b>Makefile</b></span>. What if I wanted some new commands in my program with the shell. Is there any way to add my own commands that do different things on the shell? Yes, there is a way to define new commands and make them available to your programs. Let's try that. Following code shows an updated version of our main.c program which has a new command called <span><b>echo</b></span> defined by ourself. </div>
+<br>
+<div>
+<table><tbody>
+<tr><td><pre> 1
+ 2
+ 3
+ 4
+ 5
+ 6
+ 7
+ 8
+ 9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27</pre>
+</td><td><pre><span>#include&lt;stdio.h&gt;</span>
+<span>#include "shell_commands.h"</span>
+
+<span style="font-weight:bold">int</span> <span style="font-weight:bold">my_echo</span>(<span style="font-weight:bold">int</span> argc, <span style="font-weight:bold">char</span> <span>**</span>argv)
+{
+    <span style="font-weight:bold">if</span> (argc <span>&lt;</span> <span style="font-weight:bold">2</span>) {
+        printf(<span>"usage: %s [string]</span><span style="font-weight:bold">\n</span><span>"</span>, argv[<span style="font-weight:bold">0</span>]);
+        <span style="font-weight:bold">return</span> <span style="font-weight:bold">1</span>;
+    }
+
+    printf(<span>"%s</span><span style="font-weight:bold">\n</span><span>"</span>,argv[<span style="font-weight:bold">1</span>]);
+    <span style="font-weight:bold">return</span> <span style="font-weight:bold">0</span>;
+}
+
+<span style="font-weight:bold">static</span> <span style="font-weight:bold">const</span> <span style="font-weight:bold">shell_command_t</span> shell_commands[] <span>=</span> {
+    { <span>"echo"</span>, <span>"echo back the string given as a parameter"</span>, my_echo},
+    { <span>NULL</span>, <span>NULL</span>, <span>NULL</span> } 
+};
+
+<span style="font-weight:bold">int</span> <span style="font-weight:bold">main</span>(<span style="font-weight:bold">void</span>)
+{
+    puts(<span>"Starting my shell program"</span>);
+    <span style="font-weight:bold">char</span> line_buf[SHELL_DEFAULT_BUFSIZE];
+    shell_run(shell_commands, line_buf, SHELL_DEFAULT_BUFSIZE);
+
+    <span style="font-weight:bold">return</span> <span style="font-weight:bold">0</span>;
+}
+</pre>
+</td></tr>
+</tbody></table>
+</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+When you compile and run this program you should see that a new command called <span><b>echo </b></span>is available to you. I hope this blog post helps to understand how we utilize the shell module in our programs.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<br></div>
+</div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="udp-communication-example-in-riot.html">Newer post</a><a href="writing-application-for-riot-os.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

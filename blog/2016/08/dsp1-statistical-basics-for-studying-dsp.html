@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2016/08/dsp1-statistical-basics-for-studying-dsp.html"><link rel="stylesheet" href="../../assets/recolog.css"><script defer src="../../assets/math-config.js"></script><script defer src="../../assets/mathjax/es5/tex-chtml-full.js"></script><title>DSP1 - Statistical Basics for Studying DSP | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2016">2016</a></p><article><h1>DSP1 - Statistical Basics for Studying DSP</h1><p class="date"><time datetime="2016-08-28">28 August 2016</time> · <a href="https://recolog.blogspot.com/2016/08/dsp1-statistical-basics-for-studying-dsp.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+
+
+<br>
+<div dir="ltr" style="text-align:left">
+<div style="text-align:justify">
+I have been trying to self-learn the field of Digital Signal Processing (DSP) since the last year. However, it seems I lost the motivation at some points and got busy with my other works too. The key information source for my self-learning approach was the book <a href="http://www.dspguide.com/" target="_blank" rel="noopener noreferrer"><i>The Scientist and Engineer's Guide to Digital Signal Processing</i></a> by Steven W. Smith. There are two great things about this book. First, it avoids mathematical jargons as much as possible when explaining concepts unlike many other DSP books. Second, it is freely available either to read on-line or to download for reading off-line.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+I kept reading this book and when I come across something hard to understand, I skipped it even though that is not a good way to deal with hard to understand things. Somewhere after chapter 10, I got lost and gave up with reading it. But it seems it's hard to live on this planet without DSP and I decided to start it all over again. This time, my approach is different. I decided to take a more practical approach where I will write some codes and try the concepts presented in the book to see and understand them by doing. Let's see how it goes.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+In this post, I'm going to write down some of the most basic stuff I came across while reading through the book's first two chapters.</div>
+<div style="text-align:justify">
+<br></div>
+<ul style="text-align:left">
+<li><u>What is a <b>Signal</b> ?</u></li>
+</ul>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+This is the first and one of the most important terms we come across while learning DSP. A <i>Signal</i> is a parameter that varies with another parameter in a system. Take the temperature of a room as an example which varies over time. We will be measuring the temperature in degrees of Celsius and the time in seconds. We can consider the temperature measurement as the parameter which varies with the time parameter. So, this temperature variation is a <i>Signal</i>. Take a look at the following graph which illustrate this signal.</div>
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:center"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/a6b620af367720b1a15bf80c.png"><img src="../../assets/images/a6b620af367720b1a15bf80c.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="400" height="300" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">Fig-1: Variation of temperature over time (mythical data)</td></tr>
+</tbody></table>
+<div style="text-align:justify">
+<br>
+<br>
+<div>
+<table><tbody>
+<tr><td><pre> 1
+ 2
+ 3
+ 4
+ 5
+ 6
+ 7
+ 8
+ 9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21</pre>
+</td><td><pre><span style="font-weight:bold">import</span> <span style="font-weight:bold">matplotlib.pyplot</span> <span style="font-weight:bold">as</span> <span style="font-weight:bold">plt</span>
+<span style="font-weight:bold">import</span> <span style="font-weight:bold">numpy</span> <span style="font-weight:bold">as</span> <span style="font-weight:bold">np</span>
+<span style="font-weight:bold">from</span> <span style="font-weight:bold">random</span> <span style="font-weight:bold">import</span> gauss
+
+<span># generating dummy temperature data over time</span>
+sample <span>=</span> <span style="font-weight:bold">60</span>
+x <span>=</span> np<span>.</span>arange(sample)
+
+temp <span>=</span> <span>list</span>()
+<span style="font-weight:bold">for</span> i <span style="font-weight:bold">in</span> <span>range</span>(<span style="font-weight:bold">0</span>,sample):
+    temp<span>.</span>append(gauss(<span style="font-weight:bold">27</span>,<span style="font-weight:bold">0.1</span>)) <span># gauss(mean, std)</span>
+y <span>=</span> np<span>.</span>array(temp)
+
+<span># plotting the signal waveform</span>
+<span>#plt.title('Waveform of temparature signal')</span>
+plt<span>.</span>xlabel(<span>'Time (s)'</span>)
+plt<span>.</span>ylabel(<span>'Temperature (C)'</span>)
+plt<span>.</span>ylim(<span style="font-weight:bold">25</span>, <span style="font-weight:bold">29</span>)
+plt<span>.</span>grid(<span>True</span>)
+plt<span>.</span>plot(x, y)
+plt<span>.</span>show()
+</pre>
+</td></tr>
+</tbody></table>
+</div>
+<br>
+It is really important to note that it is not necessary for the second parameter to be <i>time</i> always. The second parameter can be anything. For example, let's modify the above scenario slightly. We will place an array of 10 temperature sensors across the room with a 1 meter distances from each adjacent sensor and then take a temperature measurement from each of them at a single instance of time. So, this time we get a variation of temperatures in the room not over time but over space. We can take the second parameter as the distance from one corner of the room. Take a look at the following graph which illustrates this. Still, this is a signal.</div>
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:center"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/479019a7e2c8e4cb85ef195a.png"><img src="../../assets/images/479019a7e2c8e4cb85ef195a.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="400" height="300" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">Fig-2: Variation of temperature over space (mythical data)</td><td class="tr-caption" style="text-align:center"></td></tr>
+</tbody></table>
+<br>
+<br>
+<div>
+<table><tbody>
+<tr><td><pre> 1
+ 2
+ 3
+ 4
+ 5
+ 6
+ 7
+ 8
+ 9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21</pre>
+</td><td><pre><span style="font-weight:bold">import</span> <span style="font-weight:bold">matplotlib.pyplot</span> <span style="font-weight:bold">as</span> <span style="font-weight:bold">plt</span>
+<span style="font-weight:bold">import</span> <span style="font-weight:bold">numpy</span> <span style="font-weight:bold">as</span> <span style="font-weight:bold">np</span>
+<span style="font-weight:bold">from</span> <span style="font-weight:bold">random</span> <span style="font-weight:bold">import</span> gauss
+
+<span># generating dummy temperature data over space</span>
+sample <span>=</span> <span style="font-weight:bold">10</span>
+x <span>=</span> np<span>.</span>arange(sample)
+
+temp <span>=</span> <span>list</span>()
+<span style="font-weight:bold">for</span> i <span style="font-weight:bold">in</span> <span>range</span>(<span style="font-weight:bold">0</span>,sample):
+    temp<span>.</span>append(gauss(<span style="font-weight:bold">27</span>,<span style="font-weight:bold">0.2</span>)) <span># gauss(mean, std)</span>
+y <span>=</span> np<span>.</span>array(temp)
+
+<span># plotting the signal waveform</span>
+<span>#plt.title('Waveform of temparature signal')</span>
+plt<span>.</span>xlabel(<span>'Distance (m)'</span>)
+plt<span>.</span>ylabel(<span>'Temperature (C)'</span>)
+plt<span>.</span>ylim(<span style="font-weight:bold">25</span>, <span style="font-weight:bold">29</span>)
+plt<span>.</span>grid(<span>True</span>)
+plt<span>.</span>plot(x, y)
+plt<span>.</span>show()
+</pre>
+</td></tr>
+</tbody></table>
+</div>
+<br>
+<br>
+<ul style="text-align:left">
+<li><u>What is the <b>Waveform</b> of a signal ?</u></li>
+</ul>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+When we plot the variation of the first parameter against the second parameter of a signal, what we get is the <i>Waveform</i> of the signal. In the previous two scenarios, what we have drawn are Waveforms of the two signals. It shows the shape of our signal nicely. But, there are some other aspects of a signal to look at other than its <i>Waveform</i>. We will see them later.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<ul>
+<li><u><b>Mean</b> and <b>Standard deviation</b> of a signal</u></li>
+</ul>
+<br>
+Now we know what signals are and how to represent their waveform in a graph. By looking at the source codes shown above, it is obvious that we can simply represent any signal in an array in computer memory. When we have a signal, we can look at their statistical properties and the most important two properties comes in to the stage are <i>Mean</i> and <i>Standard deviation</i> of the signal's data samples.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Mean (\( \mu \)) is simply the average value of the data points in a signal. Mathematically, it can be represented as follows where \( x \) is the array containing our signal.<br>
+<br>
+$$\mu = \frac{1}{N} \sum_{i=0}^{N-1} x_i$$<br>
+<br>
+Standard Deviation (\( \sigma \)) of a signal is a measure of how much the signal data points are deviated from the mean value of the signal. Mathematically, it can be represented as follows where \( x \) is the array containing our signal and \( \mu \) is the mean of the signal which we have calculated already.<br>
+<br>
+$$\sigma^{2} = \frac{1}{N-1} \sum_{i=0}^{N-1} (x_i - \mu)^{2}$$<br>
+<br>
+Following program reads a wave file and then calculate the mean and standard deviation of the signal. It is interesting to note that a wave file is in stereo format where
+ we have two channels. Therefore, we select one channel to plot the 
+waveform graph as shown in the code example.<br>
+<br>
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:center"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/60c86e8d2faa04f5b46d493d.png"><img src="../../assets/images/60c86e8d2faa04f5b46d493d.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="400" height="300" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">Fig-3: Waveform of a sound from an Owl</td></tr>
+</tbody></table>
+<br>
+<br>
+<div>
+<table><tbody>
+<tr><td><pre> 1
+ 2
+ 3
+ 4
+ 5
+ 6
+ 7
+ 8
+ 9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31</pre>
+</td><td><pre><span style="font-weight:bold">from</span> <span style="font-weight:bold">random</span> <span style="font-weight:bold">import</span> randint
+<span style="font-weight:bold">from</span> <span style="font-weight:bold">random</span> <span style="font-weight:bold">import</span> gauss
+<span style="font-weight:bold">import</span> <span style="font-weight:bold">numpy</span> <span style="font-weight:bold">as</span> <span style="font-weight:bold">np</span>
+<span style="font-weight:bold">import</span> <span style="font-weight:bold">matplotlib.pyplot</span> <span style="font-weight:bold">as</span> <span style="font-weight:bold">plt</span>
+<span style="font-weight:bold">from</span> <span style="font-weight:bold">scipy.io</span> <span style="font-weight:bold">import</span> wavfile
+
+<span># read a signal from a Wav file</span>
+fs, data <span>=</span> wavfile<span>.</span>read(<span>"owl.wav"</span>)
+<span># fs=sample rate, data=signal</span>
+<span># data has a value range from -2^15 to (2^15)-1</span>
+<span># because the data type is int16</span>
+
+<span># extract data from channel 0 (our wav file is stereo which has two chanels)</span>
+data <span>=</span> data[:, <span style="font-weight:bold">0</span>]
+<span># to extract data from channel 1</span>
+<span>#data = data[:, 1]</span>
+
+<span># showing the properties of the signal</span>
+<span style="font-weight:bold">print</span> <span>'data:'</span>, data
+<span style="font-weight:bold">print</span> <span>'mean:'</span> ,np<span>.</span>mean(data)
+<span style="font-weight:bold">print</span> <span>'std:'</span>, np<span>.</span>std(data)
+<span style="font-weight:bold">print</span> <span>'SNR:'</span>, np<span>.</span>mean(data)<span>/</span>np<span>.</span>std(data)
+
+<span># showing the waveform of the signal in channel 0</span>
+<span>#plt.title("Waveform (channel 0)")</span>
+plt<span>.</span>xlabel(<span>"Samples"</span>)
+plt<span>.</span>ylabel(<span>"Amplitude"</span>)
+plt<span>.</span>grid(<span>True</span>)
+plt<span>.</span>xlim(<span style="font-weight:bold">0</span>,<span style="font-weight:bold">140000</span>)
+plt<span>.</span>plot(data)
+plt<span>.</span>show()
+</pre>
+</td></tr>
+</tbody></table>
+</div>
+<br>
+<br>
+<ul>
+<li><u>What is <b>Signal-to-Noise Ratio (SNR)</b> of a signal ?</u></li>
+</ul>
+<br>
+When we are looking at a signal coming from some source, the mean value represents the actual value which we need to observe. Meanwhile, the standard deviation represents the errors or the noise that deviate our observed values. Therefore, we can divide the mean by standard deviation to get a ratio which represents how good our signal is compared to the background noise. We call this ratio <i>Signal-to-Noise ratio</i> or <i>SNR</i>.<br>
+<br>
+<ul>
+<li><u><b>Probability</b> vs <b>Statistics</b></u></li>
+</ul>
+<br>
+I like the <a href="http://stats.stackexchange.com/questions/665/whats-the-difference-between-probability-and-statistics" target="_blank" rel="noopener noreferrer">following explanation</a> given in Stack Exchange by John D. Cook. It illustrates the difference between probability and statistics in a nice way.<br>
+<br>
+Let's say we have a jar of red and green jellybeans. <i>"A probabilist starts by knowing the proportion of each and asks the probability of drawing a red jelly bean. A statistician infers the proportion of red jelly beans by sampling from the jar."</i><br>
+<br>
+<ul>
+<li><u><b>Histogram</b> of a signal</u></li>
+</ul>
+<br>
+Now we are going to look at another way of illustrating a signal graphically. Let's think about our temperature measurement experiment again. We have a temperature sensor along with a clock so that we can take readings of room temperature at equally spaced time intervals. We can draw the waveform of this signal as follow.<br>
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:center"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/d6ba5a8996ecb7dc0ec689cf.png"><img src="../../assets/images/d6ba5a8996ecb7dc0ec689cf.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="400" height="300" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">Fig-4: Waveform of a the temperature signal over time</td></tr>
+</tbody></table>
+<br>
+<br>
+We can see from the waveform graph that same temperature reading can be measured at different discrete time instances. If we count the number of instances each temperature value has occurred in our signal, we can plot it in a histogram. The x-axis will be temperature values while the y-axis will be the count or number of times that temperature value is available on the signal. We can draw this histogram as follows.<br>
+<br>
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:center"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/806ca007c9ac73e6fc8b4fcc.png"><img src="../../assets/images/806ca007c9ac73e6fc8b4fcc.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="400" height="300" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">Fig-5: Histogram of the temperature signal</td></tr>
+</tbody></table>
+<br>
+We can use the following python script to generate the above graphs.<br>
+<br>
+<br>
+<div>
+<pre><span style="font-weight:bold">import</span> <span>matplotlib.pyplot</span> <span style="font-weight:bold">as</span> <span>plt</span>
+<span style="font-weight:bold">import</span> <span>numpy</span> <span style="font-weight:bold">as</span> <span>np</span>
+<span style="font-weight:bold">from</span> <span>random</span> <span style="font-weight:bold">import</span> <span>gauss</span>
+
+<span style="font-style:italic"># generating dummy temperature data over time</span>
+<span>sample</span> <span style="font-weight:bold">=</span> <span style="font-weight:bold">60</span>
+<span>x</span> <span style="font-weight:bold">=</span> <span>np</span><span style="font-weight:bold">.</span><span>arange</span><span style="font-weight:bold">(</span><span>sample</span><span style="font-weight:bold">)</span>
+
+<span>temp</span> <span style="font-weight:bold">=</span> <span>list</span><span style="font-weight:bold">()</span>
+<span style="font-weight:bold">for</span> <span>i</span> <span style="font-weight:bold">in</span> <span>range</span><span style="font-weight:bold">(</span><span style="font-weight:bold">0</span><span style="font-weight:bold">,</span><span>sample</span><span style="font-weight:bold">):</span>
+    <span>temp</span><span style="font-weight:bold">.</span><span>append</span><span style="font-weight:bold">(</span><span>gauss</span><span style="font-weight:bold">(</span><span style="font-weight:bold">27</span><span style="font-weight:bold">,</span><span style="font-weight:bold">0.5</span><span style="font-weight:bold">))</span> <span style="font-style:italic"># gauss(mean, std)</span>
+<span>y</span> <span style="font-weight:bold">=</span> <span>np</span><span style="font-weight:bold">.</span><span>array</span><span style="font-weight:bold">(</span><span>temp</span><span style="font-weight:bold">)</span>
+
+<span style="font-style:italic"># plotting the signal waveform</span>
+<span style="font-style:italic">#plt.title('Waveform of temparature signal')</span>
+<span>plt</span><span style="font-weight:bold">.</span><span>xlabel</span><span style="font-weight:bold">(</span><span>'Time (s)'</span><span style="font-weight:bold">)</span>
+<span>plt</span><span style="font-weight:bold">.</span><span>ylabel</span><span style="font-weight:bold">(</span><span>'Temperature (C)'</span><span style="font-weight:bold">)</span>
+<span>plt</span><span style="font-weight:bold">.</span><span>ylim</span><span style="font-weight:bold">(</span><span style="font-weight:bold">25</span><span style="font-weight:bold">,</span> <span style="font-weight:bold">29</span><span style="font-weight:bold">)</span>
+<span>plt</span><span style="font-weight:bold">.</span><span>grid</span><span style="font-weight:bold">(</span><span>True</span><span style="font-weight:bold">)</span>
+<span>plt</span><span style="font-weight:bold">.</span><span>plot</span><span style="font-weight:bold">(</span><span>x</span><span style="font-weight:bold">,</span> <span>y</span><span style="font-weight:bold">)</span>
+<span>plt</span><span style="font-weight:bold">.</span><span>show</span><span style="font-weight:bold">()</span>
+
+<span style="font-style:italic"># plotting the histogram</span>
+<span>plt</span><span style="font-weight:bold">.</span><span>hist</span><span style="font-weight:bold">(</span><span>y</span><span style="font-weight:bold">,</span> <span>normed</span><span style="font-weight:bold">=</span><span>True</span><span style="font-weight:bold">)</span>
+<span style="font-style:italic">#plt.title("Histogram of temperature signal")</span>
+<span>plt</span><span style="font-weight:bold">.</span><span>xlabel</span><span style="font-weight:bold">(</span><span>"Temperature (C)"</span><span style="font-weight:bold">)</span>
+<span>plt</span><span style="font-weight:bold">.</span><span>ylabel</span><span style="font-weight:bold">(</span><span>"Frequency"</span><span style="font-weight:bold">)</span>
+<span>plt</span><span style="font-weight:bold">.</span><span>grid</span><span style="font-weight:bold">(</span><span>True</span><span style="font-weight:bold">)</span>
+<span>plt</span><span style="font-weight:bold">.</span><span>show</span><span style="font-weight:bold">()</span>
+</pre>
+</div>
+<br>
+<br>
+<ul>
+<li><u><b>Probability Density Function (PDF)</b> for a signal </u></li>
+</ul>
+<br>
+For a continuous signal, probability density function (PDF) has the x-axis with some parameter and the probability of getting that value in the y-axis. The graph shown below is the waveform for a signal. Let's say it was obtained by sampling the temperature in a room for a duration of 1 hour (3600 seconds). Probability density function for this signal has temperature in the x-axis and the probability of getting that temperature within the 1 hour period is given in the y-axis.<br>
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:center"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/eae45642c1eb8cd6d1e43a94.png"><img src="../../assets/images/eae45642c1eb8cd6d1e43a94.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="400" height="300" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">Fig-6: Waveform of a the temperature signal over 1 minute duration</td></tr>
+</tbody></table>
+<div class="separator" style="text-align:center">
+</div>
+<br>
+<br>
+This is what we get if we generate the probability density function for the signal we considered. In this case, we have received a Gaussian distribution shaped graph since our signal contains data which has a Gaussian distribution.<br>
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:center"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/e2b5ccafdc4dbc36f945821f.png"><img src="../../assets/images/e2b5ccafdc4dbc36f945821f.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="400" height="300" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">Fig-7: Probability density function of a the temperature signal</td></tr>
+</tbody></table>
+<div class="separator" style="text-align:center">
+</div>
+<br>
+<br>
+<div>
+<pre><span style="font-weight:bold">import</span> <span>matplotlib.pyplot</span> <span style="font-weight:bold">as</span> <span>plt</span>
+<span style="font-weight:bold">import</span> <span>numpy</span> <span style="font-weight:bold">as</span> <span>np</span>
+<span style="font-weight:bold">from</span> <span>random</span> <span style="font-weight:bold">import</span> <span>gauss</span>
+<span style="font-weight:bold">from</span> <span>scipy.interpolate</span> <span style="font-weight:bold">import</span> <span>UnivariateSpline</span>
+
+<span style="font-style:italic"># generating dummy temperature data over time</span>
+<span>sample</span> <span style="font-weight:bold">=</span> <span style="font-weight:bold">3600</span>
+<span>x</span> <span style="font-weight:bold">=</span> <span>np</span><span style="font-weight:bold">.</span><span>arange</span><span style="font-weight:bold">(</span><span>sample</span><span style="font-weight:bold">)</span>
+
+<span>temp</span> <span style="font-weight:bold">=</span> <span>list</span><span style="font-weight:bold">()</span>
+<span style="font-weight:bold">for</span> <span>i</span> <span style="font-weight:bold">in</span> <span>range</span><span style="font-weight:bold">(</span><span style="font-weight:bold">0</span><span style="font-weight:bold">,</span><span>sample</span><span style="font-weight:bold">):</span>
+    <span>temp</span><span style="font-weight:bold">.</span><span>append</span><span style="font-weight:bold">(</span><span>gauss</span><span style="font-weight:bold">(</span><span style="font-weight:bold">27</span><span style="font-weight:bold">,</span><span style="font-weight:bold">0.5</span><span style="font-weight:bold">))</span> <span style="font-style:italic"># gauss(mean, std)</span>
+<span>y</span> <span style="font-weight:bold">=</span> <span>np</span><span style="font-weight:bold">.</span><span>array</span><span style="font-weight:bold">(</span><span>temp</span><span style="font-weight:bold">)</span>
+
+<span style="font-style:italic"># plotting the signal waveform</span>
+<span style="font-style:italic">#plt.title('Waveform of temparature signal')</span>
+<span>plt</span><span style="font-weight:bold">.</span><span>xlabel</span><span style="font-weight:bold">(</span><span>'Time (s)'</span><span style="font-weight:bold">)</span>
+<span>plt</span><span style="font-weight:bold">.</span><span>ylabel</span><span style="font-weight:bold">(</span><span>'Temperature (C)'</span><span style="font-weight:bold">)</span>
+<span>plt</span><span style="font-weight:bold">.</span><span>ylim</span><span style="font-weight:bold">(</span><span style="font-weight:bold">25</span><span style="font-weight:bold">,</span> <span style="font-weight:bold">29</span><span style="font-weight:bold">)</span>
+<span>plt</span><span style="font-weight:bold">.</span><span>grid</span><span style="font-weight:bold">(</span><span>True</span><span style="font-weight:bold">)</span>
+<span>plt</span><span style="font-weight:bold">.</span><span>plot</span><span style="font-weight:bold">(</span><span>x</span><span style="font-weight:bold">,</span> <span>y</span><span style="font-weight:bold">)</span>
+<span>plt</span><span style="font-weight:bold">.</span><span>show</span><span style="font-weight:bold">()</span>
+
+<span style="font-style:italic"># plotting the PDF</span>
+<span>p</span><span style="font-weight:bold">,</span> <span>x</span> <span style="font-weight:bold">=</span> <span>np</span><span style="font-weight:bold">.</span><span>histogram</span><span style="font-weight:bold">(</span><span>y</span><span style="font-weight:bold">,</span> <span>bins</span><span style="font-weight:bold">=</span><span>sample</span><span style="font-weight:bold">)</span>
+<span>x</span> <span style="font-weight:bold">=</span> <span>x</span><span style="font-weight:bold">[:</span><span style="font-weight:bold">-</span><span style="font-weight:bold">1</span><span style="font-weight:bold">]</span> <span style="font-weight:bold">+</span> <span style="font-weight:bold">(</span><span>x</span><span style="font-weight:bold">[</span><span style="font-weight:bold">1</span><span style="font-weight:bold">]</span> <span style="font-weight:bold">-</span> <span>x</span><span style="font-weight:bold">[</span><span style="font-weight:bold">0</span><span style="font-weight:bold">])</span><span style="font-weight:bold">/</span><span style="font-weight:bold">2</span>   <span style="font-style:italic"># convert bin edges to centers</span>
+<span>f</span> <span style="font-weight:bold">=</span> <span>UnivariateSpline</span><span style="font-weight:bold">(</span><span>x</span><span style="font-weight:bold">,</span> <span>p</span><span style="font-weight:bold">,</span> <span>s</span><span style="font-weight:bold">=</span><span>sample</span><span style="font-weight:bold">)</span>
+<span>plt</span><span style="font-weight:bold">.</span><span>plot</span><span style="font-weight:bold">(</span><span>x</span><span style="font-weight:bold">,</span> <span>f</span><span style="font-weight:bold">(</span><span>x</span><span style="font-weight:bold">)</span><span style="font-weight:bold">/</span><span>sample</span><span style="font-weight:bold">)</span>
+<span style="font-style:italic">#plt.title("PDF of temperature signal")</span>
+<span>plt</span><span style="font-weight:bold">.</span><span>xlabel</span><span style="font-weight:bold">(</span><span>"Temperature (C)"</span><span style="font-weight:bold">)</span>
+<span>plt</span><span style="font-weight:bold">.</span><span>ylabel</span><span style="font-weight:bold">(</span><span>"Probability"</span><span style="font-weight:bold">)</span>
+<span>plt</span><span style="font-weight:bold">.</span><span>grid</span><span style="font-weight:bold">(</span><span>True</span><span style="font-weight:bold">)</span>
+<span>plt</span><span style="font-weight:bold">.</span><span>show</span><span style="font-weight:bold">()</span>
+</pre>
+</div>
+<br>
+<br></div>
+<div style="text-align:justify">
+<ul>
+<li><b><u>Gaussian (normal) Distribution</u></b></li>
+</ul>
+<br>
+When we sample a random variable which we find in the natural world, most of the times they are normally distributed. That means its distribution is a Gaussian (Normal) distribution that has a bell shape. Shape of this bell is controlled by the mean and standard deviation of the signal we are considering. Following equation illustrates the probability density function for the Gaussian distribution according to <a href="https://en.wikipedia.org/wiki/Normal_distribution" target="_blank" rel="noopener noreferrer">Wikipedia</a>.<br>
+<br>
+$$f(x \mid \mu,\sigma^2) = \frac{1}{\sqrt{2 \sigma^2 \pi}} \rm{e}^{-\frac{(x-\mu)^2}{2\sigma^2}} $$<br>
+<br>
+Here are some Gaussian distributions for different mean \( \mu \) and standard deviation \( \sigma \) values. Python scripts used to generate these distributions are given after that.<br>
+<br>
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:center"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/e3bed7fcb3c565bea9af5f30.png"><img src="../../assets/images/e3bed7fcb3c565bea9af5f30.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="400" height="300" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">Fig-8: Gaussian distributions for different mean and standard deviations.</td></tr>
+</tbody></table>
+<br>
+<br>
+<div>
+<pre><span style="font-weight:bold">import</span> <span>matplotlib.pyplot</span> <span style="font-weight:bold">as</span> <span>plt</span>
+<span style="font-weight:bold">import</span> <span>numpy</span> <span style="font-weight:bold">as</span> <span>np</span>
+<span style="font-weight:bold">from</span> <span>random</span> <span style="font-weight:bold">import</span> <span>gauss</span>
+<span style="font-weight:bold">from</span> <span>scipy.interpolate</span> <span style="font-weight:bold">import</span> <span>UnivariateSpline</span>
+
+<span style="font-style:italic"># generating dummy temperature data over time</span>
+<span>sample</span> <span style="font-weight:bold">=</span> <span style="font-weight:bold">100000</span>
+
+<span>temp</span> <span style="font-weight:bold">=</span> <span>list</span><span style="font-weight:bold">()</span>
+<span style="font-weight:bold">for</span> <span>i</span> <span style="font-weight:bold">in</span> <span>range</span><span style="font-weight:bold">(</span><span style="font-weight:bold">0</span><span style="font-weight:bold">,</span><span>sample</span><span style="font-weight:bold">):</span>
+    <span>temp</span><span style="font-weight:bold">.</span><span>append</span><span style="font-weight:bold">(</span><span>gauss</span><span style="font-weight:bold">(</span><span style="font-weight:bold">0</span><span style="font-weight:bold">,</span><span style="font-weight:bold">1</span><span style="font-weight:bold">))</span> <span style="font-style:italic"># gauss(mean, std)</span>
+<span>y0</span> <span style="font-weight:bold">=</span> <span>np</span><span style="font-weight:bold">.</span><span>array</span><span style="font-weight:bold">(</span><span>temp</span><span style="font-weight:bold">)</span>
+
+<span>temp</span> <span style="font-weight:bold">=</span> <span>list</span><span style="font-weight:bold">()</span>
+<span style="font-weight:bold">for</span> <span>i</span> <span style="font-weight:bold">in</span> <span>range</span><span style="font-weight:bold">(</span><span style="font-weight:bold">0</span><span style="font-weight:bold">,</span><span>sample</span><span style="font-weight:bold">):</span>
+    <span>temp</span><span style="font-weight:bold">.</span><span>append</span><span style="font-weight:bold">(</span><span>gauss</span><span style="font-weight:bold">(</span><span style="font-weight:bold">0</span><span style="font-weight:bold">,</span><span style="font-weight:bold">0.2</span><span style="font-weight:bold">))</span> <span style="font-style:italic"># gauss(mean, std)</span>
+<span>y1</span> <span style="font-weight:bold">=</span> <span>np</span><span style="font-weight:bold">.</span><span>array</span><span style="font-weight:bold">(</span><span>temp</span><span style="font-weight:bold">)</span>
+
+<span>temp</span> <span style="font-weight:bold">=</span> <span>list</span><span style="font-weight:bold">()</span>
+<span style="font-weight:bold">for</span> <span>i</span> <span style="font-weight:bold">in</span> <span>range</span><span style="font-weight:bold">(</span><span style="font-weight:bold">0</span><span style="font-weight:bold">,</span><span>sample</span><span style="font-weight:bold">):</span>
+    <span>temp</span><span style="font-weight:bold">.</span><span>append</span><span style="font-weight:bold">(</span><span>gauss</span><span style="font-weight:bold">(</span><span style="font-weight:bold">2</span><span style="font-weight:bold">,</span><span style="font-weight:bold">0.5</span><span style="font-weight:bold">))</span> <span style="font-style:italic"># gauss(mean, std)</span>
+<span>y2</span> <span style="font-weight:bold">=</span> <span>np</span><span style="font-weight:bold">.</span><span>array</span><span style="font-weight:bold">(</span><span>temp</span><span style="font-weight:bold">)</span>
+
+<span style="font-style:italic"># plotting the PDF</span>
+<span>p</span><span style="font-weight:bold">,</span> <span>x</span> <span style="font-weight:bold">=</span> <span>np</span><span style="font-weight:bold">.</span><span>histogram</span><span style="font-weight:bold">(</span><span>y0</span><span style="font-weight:bold">,</span> <span>bins</span><span style="font-weight:bold">=</span><span>sample</span><span style="font-weight:bold">)</span>
+<span>x</span> <span style="font-weight:bold">=</span> <span>x</span><span style="font-weight:bold">[:</span><span style="font-weight:bold">-</span><span style="font-weight:bold">1</span><span style="font-weight:bold">]</span> <span style="font-weight:bold">+</span> <span style="font-weight:bold">(</span><span>x</span><span style="font-weight:bold">[</span><span style="font-weight:bold">1</span><span style="font-weight:bold">]</span> <span style="font-weight:bold">-</span> <span>x</span><span style="font-weight:bold">[</span><span style="font-weight:bold">0</span><span style="font-weight:bold">])</span><span style="font-weight:bold">/</span><span style="font-weight:bold">2</span>   <span style="font-style:italic"># convert bin edges to centers</span>
+<span>f</span> <span style="font-weight:bold">=</span> <span>UnivariateSpline</span><span style="font-weight:bold">(</span><span>x</span><span style="font-weight:bold">,</span> <span>p</span><span style="font-weight:bold">,</span> <span>s</span><span style="font-weight:bold">=</span><span>sample</span><span style="font-weight:bold">)</span>
+<span>plt</span><span style="font-weight:bold">.</span><span>plot</span><span style="font-weight:bold">(</span><span>x</span><span style="font-weight:bold">,</span> <span>f</span><span style="font-weight:bold">(</span><span>x</span><span style="font-weight:bold">)</span><span style="font-weight:bold">/</span><span>sample</span><span style="font-weight:bold">)</span>
+
+<span style="font-style:italic"># plotting the PDF</span>
+<span>p</span><span style="font-weight:bold">,</span> <span>x</span> <span style="font-weight:bold">=</span> <span>np</span><span style="font-weight:bold">.</span><span>histogram</span><span style="font-weight:bold">(</span><span>y1</span><span style="font-weight:bold">,</span> <span>bins</span><span style="font-weight:bold">=</span><span>sample</span><span style="font-weight:bold">)</span>
+<span>x</span> <span style="font-weight:bold">=</span> <span>x</span><span style="font-weight:bold">[:</span><span style="font-weight:bold">-</span><span style="font-weight:bold">1</span><span style="font-weight:bold">]</span> <span style="font-weight:bold">+</span> <span style="font-weight:bold">(</span><span>x</span><span style="font-weight:bold">[</span><span style="font-weight:bold">1</span><span style="font-weight:bold">]</span> <span style="font-weight:bold">-</span> <span>x</span><span style="font-weight:bold">[</span><span style="font-weight:bold">0</span><span style="font-weight:bold">])</span><span style="font-weight:bold">/</span><span style="font-weight:bold">2</span>   <span style="font-style:italic"># convert bin edges to centers</span>
+<span>f</span> <span style="font-weight:bold">=</span> <span>UnivariateSpline</span><span style="font-weight:bold">(</span><span>x</span><span style="font-weight:bold">,</span> <span>p</span><span style="font-weight:bold">,</span> <span>s</span><span style="font-weight:bold">=</span><span>sample</span><span style="font-weight:bold">)</span>
+<span>plt</span><span style="font-weight:bold">.</span><span>plot</span><span style="font-weight:bold">(</span><span>x</span><span style="font-weight:bold">,</span> <span>f</span><span style="font-weight:bold">(</span><span>x</span><span style="font-weight:bold">)</span><span style="font-weight:bold">/</span><span>sample</span><span style="font-weight:bold">)</span>
+
+<span style="font-style:italic"># plotting the PDF</span>
+<span>p</span><span style="font-weight:bold">,</span> <span>x</span> <span style="font-weight:bold">=</span> <span>np</span><span style="font-weight:bold">.</span><span>histogram</span><span style="font-weight:bold">(</span><span>y2</span><span style="font-weight:bold">,</span> <span>bins</span><span style="font-weight:bold">=</span><span>sample</span><span style="font-weight:bold">)</span>
+<span>x</span> <span style="font-weight:bold">=</span> <span>x</span><span style="font-weight:bold">[:</span><span style="font-weight:bold">-</span><span style="font-weight:bold">1</span><span style="font-weight:bold">]</span> <span style="font-weight:bold">+</span> <span style="font-weight:bold">(</span><span>x</span><span style="font-weight:bold">[</span><span style="font-weight:bold">1</span><span style="font-weight:bold">]</span> <span style="font-weight:bold">-</span> <span>x</span><span style="font-weight:bold">[</span><span style="font-weight:bold">0</span><span style="font-weight:bold">])</span><span style="font-weight:bold">/</span><span style="font-weight:bold">2</span>   <span style="font-style:italic"># convert bin edges to centers</span>
+<span>f</span> <span style="font-weight:bold">=</span> <span>UnivariateSpline</span><span style="font-weight:bold">(</span><span>x</span><span style="font-weight:bold">,</span> <span>p</span><span style="font-weight:bold">,</span> <span>s</span><span style="font-weight:bold">=</span><span>sample</span><span style="font-weight:bold">)</span>
+<span>plt</span><span style="font-weight:bold">.</span><span>plot</span><span style="font-weight:bold">(</span><span>x</span><span style="font-weight:bold">,</span> <span>f</span><span style="font-weight:bold">(</span><span>x</span><span style="font-weight:bold">)</span><span style="font-weight:bold">/</span><span>sample</span><span style="font-weight:bold">)</span>
+
+<span style="font-style:italic">#plt.title("PDF of temperature signal")</span>
+<span>plt</span><span style="font-weight:bold">.</span><span>xlabel</span><span style="font-weight:bold">(</span><span>"x"</span><span style="font-weight:bold">)</span>
+<span>plt</span><span style="font-weight:bold">.</span><span>ylabel</span><span style="font-weight:bold">(</span><span>"y"</span><span style="font-weight:bold">)</span>
+<span>plt</span><span style="font-weight:bold">.</span><span>grid</span><span style="font-weight:bold">(</span><span>True</span><span style="font-weight:bold">)</span>
+
+<span>plt</span><span style="font-weight:bold">.</span><span>legend</span><span style="font-weight:bold">([</span><span>'mean=0,std=1'</span><span style="font-weight:bold">,</span> <span>'mean=0,std=0.2'</span><span style="font-weight:bold">,</span> <span>'mean=2,std=0.5'</span><span style="font-weight:bold">],</span> <span>loc</span><span style="font-weight:bold">=</span><span>'upper left'</span><span style="font-weight:bold">)</span>
+<span>plt</span><span style="font-weight:bold">.</span><span>show</span><span style="font-weight:bold">()</span>
+</pre>
+</div>
+<br>
+<br>
+<ul>
+<li><u><b>Cumulative Distribution Function (CDF)</b></u></li>
+</ul>
+<br>
+The cumulative distribution function of a normal distribution is the sum of probabilities of the x-axis variable in normal distribution up to each x-axis variable. Following graph illustrates this concept where the y-axis values vary between 0 and 1 since the total probability is 1 for all the x-axis values.<br>
+<br>
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:center"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/325d37955be74f7a22c331b4.png"><img src="../../assets/images/325d37955be74f7a22c331b4.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="400" height="300" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">Fig-9: CDF for a normal distribution.</td></tr>
+</tbody></table>
+<br>
+<br>
+<div>
+<pre><span style="font-weight:bold">from</span> <span>random</span> <span style="font-weight:bold">import</span> <span>gauss</span>
+<span style="font-weight:bold">import</span> <span>numpy</span> <span style="font-weight:bold">as</span> <span>np</span>
+<span style="font-weight:bold">import</span> <span>matplotlib.pyplot</span> <span style="font-weight:bold">as</span> <span>plt</span>
+<span style="font-weight:bold">from</span> <span>scipy.io</span> <span style="font-weight:bold">import</span> <span>wavfile</span>
+
+<span style="font-style:italic"># generating a gaussian random signal</span>
+<span>x</span> <span style="font-weight:bold">=</span> <span>list</span><span style="font-weight:bold">()</span>
+<span style="font-weight:bold">for</span> <span>i</span> <span style="font-weight:bold">in</span> <span>range</span><span style="font-weight:bold">(</span><span style="font-weight:bold">0</span><span style="font-weight:bold">,</span><span style="font-weight:bold">10000</span><span style="font-weight:bold">):</span>
+    <span>x</span><span style="font-weight:bold">.</span><span>append</span><span style="font-weight:bold">(</span><span>gauss</span><span style="font-weight:bold">(</span><span style="font-weight:bold">0</span><span style="font-weight:bold">,</span><span style="font-weight:bold">10</span><span style="font-weight:bold">))</span> <span style="font-style:italic"># gauss(mean, std)</span>
+<span>x</span> <span style="font-weight:bold">=</span> <span>np</span><span style="font-weight:bold">.</span><span>array</span><span style="font-weight:bold">(</span><span>x</span><span style="font-weight:bold">)</span>
+
+<span style="font-style:italic"># showing the CDF of a signal</span>
+<span>X</span> <span style="font-weight:bold">=</span> <span>np</span><span style="font-weight:bold">.</span><span>sort</span><span style="font-weight:bold">(</span><span>x</span><span style="font-weight:bold">)</span>
+<span>F</span> <span style="font-weight:bold">=</span> <span>np</span><span style="font-weight:bold">.</span><span>array</span><span style="font-weight:bold">(</span><span>range</span><span style="font-weight:bold">(</span><span>len</span><span style="font-weight:bold">(</span><span>x</span><span style="font-weight:bold">)))</span><span style="font-weight:bold">/</span><span>float</span><span style="font-weight:bold">(</span><span>len</span><span style="font-weight:bold">(</span><span>x</span><span style="font-weight:bold">))</span>
+<span>plt</span><span style="font-weight:bold">.</span><span>plot</span><span style="font-weight:bold">(</span><span>X</span><span style="font-weight:bold">,</span> <span>F</span><span style="font-weight:bold">)</span>
+<span style="font-style:italic">#plt.title("CDF")</span>
+<span>plt</span><span style="font-weight:bold">.</span><span>xlabel</span><span style="font-weight:bold">(</span><span>"Value"</span><span style="font-weight:bold">)</span>
+<span>plt</span><span style="font-weight:bold">.</span><span>ylabel</span><span style="font-weight:bold">(</span><span>"Cumulative Frequency"</span><span style="font-weight:bold">)</span>
+<span>plt</span><span style="font-weight:bold">.</span><span>grid</span><span style="font-weight:bold">(</span><span>True</span><span style="font-weight:bold">)</span>
+<span>plt</span><span style="font-weight:bold">.</span><span>show</span><span style="font-weight:bold">()</span>
+</pre>
+</div>
+<br>
+<br>
+<ul>
+<li><u><b>Precision</b> vs <b>Accuracy</b> of a measurement</u></li>
+</ul>
+<br>
+I had came across these terms frequently at different places but it was only after reading the DSPGuide book I understood the true difference between then in terms of taking a measurement. When we talk about <i>Precision</i> of a measurement, we are talking about maximum variation or the possible error that can occur in successive measurements. When considering <i>Accuracy</i>, we are talking about how close our measurement is to the actual value that we are trying to measure.<br>
+<br>
+I'll write more when I proceed to the next chapters of the book. Until then, enjoy processing digital signals!!!<br>
+<br></div>
+</div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="../09/research-at-cern-by-dr-rudiger.html">Newer post</a><a href="writing-equations-on-web.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

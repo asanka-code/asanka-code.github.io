@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2015/06/audio-signals-in-gnuradio.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Audio Signals in GNURadio | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2015">2015</a></p><article><h1>Audio Signals in GNURadio</h1><p class="date"><time datetime="2015-06-02">2 June 2015</time> · <a href="https://recolog.blogspot.com/2015/06/audio-signals-in-gnuradio.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:left"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/d16e58cad2a1ced059635eed.png"><img src="../../assets/images/d16e58cad2a1ced059635eed.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="320" height="163" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">Figure - 1</td></tr>
+</tbody></table>
+<div style="text-align:justify">
+This time, I'm writing a very little note on how to handle audio signals using GNURadio. There are two basic things we can do. Firstly, we can take audio signals from a microphone in our computer and then visualizing it with various plot. Secondly, we can generate some signal within the audible frequency range and put it out using the speakers of our computer. In between those two options, we have the opportunity to manipulate signals and do whatever the processing we need to perform. Let's begin.</div>
+<div style="text-align:justify">
+<br></div>
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:center"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/210137f0120269c08bda2c76.png"><img src="../../assets/images/210137f0120269c08bda2c76.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="400" height="212" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">Figure - 2</td></tr>
+</tbody></table>
+<div style="text-align:justify">
+Prepare a flow graph in GNURadio Companion (GRC) as shown in <i>figure-1</i> where we just have two components, an <i><b>Audio Source</b></i> and a <i><b>WX GUI Waterfall Sink</b></i>. These two blocks together will extract the sounds from our computers microphone and show it as in a spectrogram. In is important to understand that we have set the sample rate to 48kHz which is the most commonly supported sample rate in audio devices in our computers. A configuration file for this flow graph setting can be found <a href="https://gist.github.com/asanka-code/463c5e0c4663701d0332" target="_blank" rel="noopener noreferrer">here</a>. Running this flow graph will result in a beautiful spectrogram as shown in <i>figure-2</i>.</div>
+<div style="text-align:justify">
+<br></div>
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:center"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/0433cc5ba8e50e7b1b1c733c.png"><img src="../../assets/images/0433cc5ba8e50e7b1b1c733c.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="320" height="144" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">Figure - 3</td></tr>
+</tbody></table>
+<div style="text-align:justify">
+Similarly, generating an audible sound and sending it to the speaker is also very easy. As shown in the flow graph of <i>figure-3</i>, we mainly need two components, a <i><b>Signal Source</b></i> and an <i><b>Audio Sink</b></i>. Our signal source generate signals in the sample rate of 48kHz as in the previous case. Instead of setting a predefined frequency for the signal source, we have added a <i><b>WX GUI Slider</b></i> which defines the frequency of the signal source. The configuration for this flow graph can be found <a href="https://gist.github.com/asanka-code/7eb1ec4eb855f33100dc" target="_blank" rel="noopener noreferrer">here</a>. Running this flow graph results in a tone which changes it's pitch as we move the slider to adjust the frequency. It is notable that when we increase the frequency beyond 20kHz, the sound goes out of our hearing as our ear is not sensitive to frequencies out of that boundary.</div>
+<div style="text-align:justify">
+<br></div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="programming-attiny85-mcus-using-usbasp.html">Newer post</a><a href="signals-against-noise-in-gnuradio.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

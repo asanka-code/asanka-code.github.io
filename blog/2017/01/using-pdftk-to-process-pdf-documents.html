@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src https: http: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2017/01/using-pdftk-to-process-pdf-documents.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Using PDFTK to Process PDF Documents | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2017">2017</a></p><article><h1>Using PDFTK to Process PDF Documents</h1><p class="date"><time datetime="2017-01-26">26 January 2017</time> · <a href="https://recolog.blogspot.com/2017/01/using-pdftk-to-process-pdf-documents.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<div style="text-align:justify">
+When dealing with PDF documents, we come across different requirements such as splitting a document in to parts and sometimes merging multiple documents together. I recently came across a great tool which we can use to do various tasks with PDF documents. I decided to list down few things I can do using <b>pdftk</b> tool and leave a link to a better resource.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+(1) Install pdftk tool.<br><br><span><b>sudo apt-get update</b></span></div>
+<div style="text-align:justify">
+<span><b><br>sudo apt-get install pdftk</b></span><br><br>(2) Suppose I want to create a new pdf file extracted from the contents of the page numbers 31 to 37 in a larger pdf file. We can do that as follows.<br><br><b><span>pdftk input.pdf cat 31-37 output output.pdf</span></b><br><br>(3) Merging two documents one at the end of another.<br><br><b><span>pdftk input-file1.pdf input-file2.pdf cat output new-document.pdf</span></b><br><br>(4) Selecting few pages from multiple documents and putting them together into a single document.<br><br><span><b>pdftk A=input-file1.pdf B=input-file2.pdf cat A110-117 B2-3 output new-document.pdf</b></span><br><br>That's it!</div>
+<div style="text-align:justify">
+<br><span><b>References</b></span></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+[1] <a href="https://www.pdflabs.com/docs/pdftk-cli-examples/">https://www.pdflabs.com/docs/pdftk-cli-examples/</a></div>
+<div style="text-align:justify">
+<br></div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="../04/inspecting-file-metadata-using-exiftool.html">Newer post</a><a href="independent-component-analysis-ica.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

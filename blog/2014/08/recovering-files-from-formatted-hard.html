@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src https: http: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2014/08/recovering-files-from-formatted-hard.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Recovering files from a formatted hard drive in Linux | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2014">2014</a></p><article><h1>Recovering files from a formatted hard drive in Linux</h1><p class="date"><time datetime="2014-08-29">29 August 2014</time> · <a href="https://recolog.blogspot.com/2014/08/recovering-files-from-formatted-hard.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<div style="text-align:justify">
+Recently I received a request to recover some outlook email files in PST file format in a formatted hard drive. The hard drive was in a laptop which ran <b>Microsoft Windows 7</b> operating system. By some mistake, the owner has formatted the hard drive and reinstalled the operating system. The requirement is to recover the Outlook emails saved in PST format.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+First thing I did was booting the laptop with a 64-bit version of <b>Ubuntu 12.04</b> live CD. I configured the network setup for the live booted operating system to access Internet through the Ethernet cable. Then I needed to install some tool. For that, I opened the <b>"Update Manager"</b> application and clicked on the Settings button which opened the <b>"Software Sources"</b> window. There, I should remove the check of the <b>"Installable from CD-ROM/DVD"</b> option and then put check on <b>"(universe)"</b> repository.  Now, open a terminal and give the following commands to install the required tool.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<span><b>sudo apt-get update</b></span></div>
+<div style="text-align:justify">
+<span><b>sudo apt-get install testdisk</b></span></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Once the installation gets completed, we can start our data recovery adventure. Since these PST files are so huge, we need a good external storage to hold the recovered files. Therefore I plugged-in a large enough USB drive. Run the command <b>"sudo photorec"</b> in the terminal to start. This tool came with that <b>"testdisk"</b> tool which we installed. When this tool open in the terminal, there are many options you can do. Since it's hard to explain everything, I will just mention the most important things.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Once we open the photorec tool, it will show our hard disk in the laptop. Select the "<b>Proceed</b>" option which will take us to show the partitions inside the hard disk. In this new window, you will see four options and among them what is important is "<b>[File opt]</b>" option where we can select the types of files which we want to recover. Since I wanted only <b>.pst</b> files I just kept the check for that file type and removed the rest. Finally, select a particular partition and take the "<b>[ Search ]</b>" option to start searching for the specified file type in that partition. A destination directory should also specified where the recovered files will be saved. I chose my USB drive as that destination.<br>
+<br>
+The recovery will take a long time depending on the size of each partition. Once the recovery is completed I got the recovered <b>.pst</b> files in the destination directory. These files should be importable into Microsoft Outlook. In case we need to convert the recovered <b>.pst</b> files into some other format, for example for exporting into Gmail or Thunderbird, we need some conversion tool. One such a good tool is "readpst" which we can install from the following command even though I haven't used it for some serious work.<br>
+<br>
+<span><b>sudo apt-get install readpst</b></span><br>
+<br>
+I hope all these tools will help someone to recover their lost data.</div>
+<div style="text-align:justify">
+<br></div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="../09/brainstorming-with-lego-mindstorm.html">Newer post</a><a href="preparing-letters-with-latex.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

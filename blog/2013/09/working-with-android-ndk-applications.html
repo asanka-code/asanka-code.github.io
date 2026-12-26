@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src https: http: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2013/09/working-with-android-ndk-applications.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Working with Android NDK applications | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2013">2013</a></p><article><h1>Working with Android NDK applications</h1><p class="date"><time datetime="2013-09-08">8 September 2013</time> · <a href="https://recolog.blogspot.com/2013/09/working-with-android-ndk-applications.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<div style="text-align:justify">
+I wanted to try some native applications on Android recently and it was a mystery to me for several days. Something was missing. Finally, I clearly understood the way to compile and run JNI based Android applications. So, here's the procedure I followed to try a sample native application on Android. I assume that we already have Android SDK, and also installed the Android ADT plagin for Eclipse.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+First of all we need C/C++ support on Eclipse IDE. To install it on Eclipse, we goto the menu bar.</div>
+<div style="text-align:justify">
+<span>Help -&gt; Install New Software...</span></div>
+<div style="text-align:justify">
+In the pop up window, enter the name as <span><b>CDT</b></span>. For the USR, add the following URL.</div>
+<div style="text-align:justify">
+<a href="http://download.eclipse.org/tools/cdt/releases/kepler">http://download.eclipse.org/tools/cdt/releases/kepler</a></div>
+<div style="text-align:justify">
+Now Eclipse can compile C/C++ applications.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Second step is we need Android NDK. So, download it from the following place.</div>
+<div style="text-align:justify">
+<a href="http://developer.android.com/tools/sdk/ndk/index.html">http://developer.android.com/tools/sdk/ndk/index.html</a></div>
+<div style="text-align:justify">
+Extract the downloaded compressed directory and save the folder somewhere most probably in the same directory where your Android SDK folder is. Now we are ready to try some example native application. There are some good native application samples in the downloaded NDK directory. We are going to use the <b><span>native-activity</span></b> example in the "<b><span>android-ndk-r9/samples/native-activity</span></b>" directory.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Move into that directory from the terminal. We need to run a tool called <b><span>ndk-build</span></b> within this directory. This tool is in the "<b><span>android-ndk-r9/ndk-build</span></b>" directory. So while in the native app directory, we run that tool by providing the absolute or relative path.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+/path-to-ndk-folder/android-ndk-r9/ndk-build</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+When this tool is running, it will print some output on the screen and then it will exit.</div>
+<div style="text-align:justify">
+This tool is compile and build the C based codes of the native app. Now we can use this app on the Eclipse IDE. So, go back to Eclipse IDE.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<span><b>File -&gt; Import... -&gt; Existing Android code Into Workspace -&gt; Next</b></span></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Now browse and select the "<span><b>android-ndk-r9/samples/native-activity</b></span>" directory. Put the tick for "Copy projects into the workspace". Then  click "<span><b>Finish</b></span>". </div>
+<div style="text-align:justify">
+Now right-click on the project folder in navigator of eclipse and "Run As" android application.<br><br>Done!!!</div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="../10/wandering-around-what-life-has-to-offer.html">Newer post</a><a href="../08/installing-and-running-antidote-ieee.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

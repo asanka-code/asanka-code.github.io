@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src https: http: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2013/12/processing-pdf-files-in-linux.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Processing PDF files in Linux | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2013">2013</a></p><article><h1>Processing PDF files in Linux</h1><p class="date"><time datetime="2013-12-17">17 December 2013</time> · <a href="https://recolog.blogspot.com/2013/12/processing-pdf-files-in-linux.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<div style="text-align:justify">
+When preparing research papers on Linux using open source tools such as Latex, sometimes it is necessary to handle files in PDF format. For example, for a research paper submission, I had to attach all the diagrams and graphs included in the paper in a separate annex of the PDF file. However the Latex manuscript wants me to have my diagrams and graphs in EPS file format to be included in the paper. So I had to process the PDF of the paper and the diagrams in EPS format separately and then merge them together. For future usage, I'm noting down the tools I used and how they were utilized. </div>
+<br>
+<div style="text-align:justify">
+When I prepare my diagrams I used <a href="https://projects.gnome.org/dia/" target="_blank" rel="noopener noreferrer">DIA</a> tool. Then I exported them as EPS files to be used in the Latex manuscript. If I want to convert such an EPS file to a PDF file, I can easily use a command line tool called "<span><b>epstopdf</b></span>". For example, lets say I have a EPS file named as "<span><b>collision_ratio.eps</b></span>". I can convert it to PDF format in the command line as follows.</div>
+<br>
+<b><span>epstopdf collision_ratio.eps</span></b><br>
+<br>
+<div style="text-align:justify">
+Another new requirement arose after the above conversion. The diagram in the PDF file is smaller and does not fit in to the total A4 page size. So, I wanted to resize it to the A4 size which was done by using "<span><b>Ghostscript</b></span>" tool as follows. The input file is "<span><b>collision_ratio.pdf</b></span>" and the resulting resized file will be "<span><b>collision_ratio_A4.pdf</b></span>". </div>
+<br>
+<span><b>gs  -sOutputFile=collision_ratio_A4.pdf  -sDEVICE=pdfwrite  -sPAPERSIZE=a4  -dCompatibilityLevel=1.4  -dNOPAUSE  -dBATCH  -dPDFFitPage  collision_ratio.pdf</b></span><br>
+<br>
+<div style="text-align:justify">
+Finally my requirement was to merge multiple PDF files together and sometimes to rearrange the pages inside the same PDF file accordingly. There are so many open source tools which can be used in Linux to perform such kind of a task. In my case I used a tool called "<a href="https://apps.ubuntu.com/cat/applications/pdfmod/" target="_blank" rel="noopener noreferrer">PDFMod</a>". We can install it on Ubuntu Linux by the following command.</div>
+<br>
+<span><b>sudo apt-get install pdfmod</b></span><br>
+<br>
+<div style="text-align:justify">
+This tool is a GUI based tool and therefore users can graphically add many PDF files as possible, rearrange them and finally export the resulting new PDF file. It is a really useful tool for manipulating PDF files. Even though these are the tools I used for my recent work, there are so many other available tools for processing and manipulating PDF files. </div>
+<div style="text-align:justify">
+<br></div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="../../2014/01/humpty-dumpty-personal-voyage.html">Newer post</a><a href="../11/aqua-sim-for-simulating-underwater.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

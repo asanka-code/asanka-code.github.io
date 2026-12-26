@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2011/08/running-contiki-on-mspsim-simulator.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Running Contiki on MSPSIM simulator | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2011">2011</a></p><article><h1>Running Contiki on MSPSIM simulator</h1><p class="date"><time datetime="2011-08-23">23 August 2011</time> · <a href="https://recolog.blogspot.com/2011/08/running-contiki-on-mspsim-simulator.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">Running with lack of hardware is a big issue for people who are working in wireless sensor network related areas. Before burning a program into real hardware it is necessary to test the programs we write whether everything is OK. This is where hardware simulators are useful.<br>
+<br>
+MSPSIM is a tool which can emulate Texas Instruments MSP430 micro-controller based sensor motes from the instruction level. It can be used independently or with the Contiki operating system. When writing programs for Contiki operating system and hopes to run these programs in MSP430 based sensor motes like MSB430, Tmote Sky, ESB, etc we can use MSPSIM simulator.<br>
+<br>
+Running your Contiki programs on MSPSIM is really easy. Goto the examples directory of the Contiki operating system from the terminal and issue the following commands. (If you don't have Contiki source yet, download it first from <a href="http://sourceforge.net/projects/contiki/files/Contiki/Contiki%202.4/">here</a>)<br>
+<b><i><br>
+</i></b><br>
+<b><i>cd contiki-2.x/examples/hello-world/</i></b><br>
+<br>
+<b><i> make TARGET=sky hello-world.mspsim</i></b><br>
+<br>
+By the second command, the hello-world program will be compiled into Tmote Sky motes platform and will run that executable code on MSPSIM simulator. These images shows what you will see in newly opened windows. <br>
+  <br>
+<div class="separator" style="text-align:center"><a href="../../assets/images/feb52b3126f773eb99a644d7.png"><img src="../../assets/images/feb52b3126f773eb99a644d7.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="134" height="320" border="0"></a></div><div class="separator" style="text-align:center"><a href="../../assets/images/0d4965825926ee413849acde.png"><img src="../../assets/images/0d4965825926ee413849acde.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="315" height="320" border="0"></a></div><div class="separator" style="text-align:center"><a href="../../assets/images/7274368836cca462a52bd702.png"><img src="../../assets/images/7274368836cca462a52bd702.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="320" height="248" border="0"></a></div><br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+In the USART Port Output window you will see the hello-world programs output. It prints Hello, world! To exit the program type<br>
+<i><b>exit </b></i><br>
+on the command line prompt.<br>
+<br>
+You can even compile the program into ESB motes platform. For that, you have to issue the command as,<br>
+<br>
+<b><i>make TARGET=esb hello-world.mspsim</i></b><br>
+<br>
+<br>
+This is the ESB motes window that you will see.<br>
+<br>
+<div class="separator" style="text-align:center"><a href="../../assets/images/06209fc8df93c1fb6e43e920.png"><img src="../../assets/images/06209fc8df93c1fb6e43e920.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" border="0"></a></div><br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+There are lot of things that you can do with the MSPSIM simulator. You can learn more things in the web. <a href="http://docs.tinyos.net/tinywiki/index.php/MSPsim">This</a> is a good resource to learn about MSPSIM.</div></div></div></article><nav class="pager" aria-label="Post navigation"><a href="gui-programming-with-c-language-on.html">Newer post</a><a href="cooja-sensor-network-simulator.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2014/12/capturing-wifi-packets-in-monitor-mode.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Capturing WiFi Packets in Monitor Mode With Wireshark | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2014">2014</a></p><article><h1>Capturing WiFi Packets in Monitor Mode With Wireshark</h1><p class="date"><time datetime="2014-12-06">6 December 2014</time> · <a href="https://recolog.blogspot.com/2014/12/capturing-wifi-packets-in-monitor-mode.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<div style="text-align:justify">
+I've used <a href="https://www.wireshark.org/" target="_blank" rel="noopener noreferrer"><b>Wireshark</b></a> for looking at different network packets and their contents. However recently I wanted to observe WiFi networks around me using Wireshark without actually connecting to any of those networks. For this purpose we have to run our wireless card in <b>monitor mode</b> which allows us to eavesdrop WiFi packets in wireless networks around us passively. I searched in the web to learn how to do it in my Asus laptop which runs Ubuntu 12.04 LTS. So, I'm writing down how I did it in my platform. There's an important thing to keep in mind that not all the wireless cards support monitor mode. If your wireless card doesn't support it, you are in trouble.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Steps to follow in a terminal:</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b><span>// setting wlan0 to monitor mode<br>sudo ifconfig wlan0 down<br>sudo iwconfig wlan0 mode monitor<br>iwconfig wlan0<br>sudo ifconfig wlan0 up</span></b></div>
+<div style="text-align:justify">
+<b><span><br></span></b></div>
+<div style="text-align:justify">
+<b><span>// install wireshark if you haven't yet</span></b></div>
+<div style="text-align:justify">
+<b><span>sudo apt-get install wireshark</span></b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+</div>
+<div style="text-align:justify">
+<b><span>// run wireshark with root priviledges<br>sudo wireshark</span></b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Now Wireshark GUI window will open up and then you can select your <b>wlan0</b> interface to start capturing packets. Following screenshot shows my Wireshark window with various WiFi packets.</div>
+<div style="text-align:justify">
+<br></div>
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:center"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/b7552486e25467d473d700f3.png"><img src="../../assets/images/b7552486e25467d473d700f3.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="400" height="218" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">Wireshark window with captured WiFi packets</td></tr>
+</tbody></table>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b>References</b>:</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+[1]<a href="http://sandilands.info/sgordon/capturing-wireless-lan-with-ubuntu-tcpdump-kismet"> http://sandilands.info/sgordon/capturing-wireless-lan-with-ubuntu-tcpdump-kismet</a></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+[2]<a href="http://stackoverflow.com/questions/15214189/accessing-802-11-wireless-management-frames-from-python"> http://stackoverflow.com/questions/15214189/accessing-802-11-wireless-management-frames-from-python</a></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+[3] <a href="http://wiki.wireshark.org/CaptureSetup/WLAN">http://wiki.wireshark.org/CaptureSetup/WLAN</a></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<br></div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="prof-margot-and-ravihansa-from-qut.html">Newer post</a><a href="../11/a-new-home-for-score-group.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

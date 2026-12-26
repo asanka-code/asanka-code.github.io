@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2017/11/creating-raw-image-file-partition-and.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Creating a Raw Image File, Partition and Format It | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2017">2017</a></p><article><h1>Creating a Raw Image File, Partition and Format It</h1><p class="date"><time datetime="2017-11-01">1 November 2017</time> · <a href="https://recolog.blogspot.com/2017/11/creating-raw-image-file-partition-and.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<div style="text-align:justify">
+When playing with file system related stuff, especially for studying how they work at the low level with a hex editor, we are in need of many disk images. In such situations, instead of acquiring real disk images, it is possible to artificially create disk images on demand with any number of partitions we want with different file system times with a custom size. In this blog post, I'm writing down the steps to follow, in order to create such a disk image with the partition table and a single FAT32 partition.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+(1) Creating a 100MB raw file.<br><br>    <b><span>dd if=/dev/zero of=image.dd iflag=fullblock bs=1M count=100 &amp;&amp; sync</span></b><br><br>(2) Mounting the blank image into a loop device.<br><br>    <span><b>sudo losetup loop0 image.dd</b></span><br><br>Now, if you run the command <b>losetup</b>, you should see an output where loop device <b>loop0</b> is mounted with the image.<br><br>(3) Let's partition this new loop device using <b>GParted</b> tool. For that, first we should install it.<br><br>    <b><span>sudo apt-get install gparted</span></b><br><br>(4) Open the GParted tool using the following command. Follow the steps of the screenshots in order to create the partition table and a FAT32 partition.<br><br>    <span><b>sudo -H gparted /dev/loop0</b></span><br><br> </div>
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:center"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/5900cf4257099cbf1423885d.png"><img src="../../assets/images/5900cf4257099cbf1423885d.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="400" height="272" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">GParted window.</td></tr>
+</tbody></table>
+<div style="text-align:justify">
+<br></div>
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:center"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/63119c4baf9d8a41fc1b064d.png"><img src="../../assets/images/63119c4baf9d8a41fc1b064d.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="400" height="272" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">Creating a partition using the "Device" menu.</td></tr>
+</tbody></table>
+<div style="text-align:justify">
+<br></div>
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:center"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/5ffcc2f0be51330d7f55badc.png"><img src="../../assets/images/5ffcc2f0be51330d7f55badc.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="400" height="272" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">Select partition type "msdos" and apply.</td></tr>
+</tbody></table>
+<div style="text-align:justify">
+<br></div>
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:center"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/4ae50fd083a1302ff3d27a49.png"><img src="../../assets/images/4ae50fd083a1302ff3d27a49.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="400" height="272" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">Our drive with a partition table but no partitions yet.</td></tr>
+</tbody></table>
+<div style="text-align:justify">
+<br></div>
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:center"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/e9a7d053df605fe198d7f12d.png"><img src="../../assets/images/e9a7d053df605fe198d7f12d.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="400" height="272" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">Creating a partition using the "Partition" menu.</td></tr>
+</tbody></table>
+<div style="text-align:justify">
+<br></div>
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:center"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/58b6d755cfffb2f2b3f35e9c.png"><img src="../../assets/images/58b6d755cfffb2f2b3f35e9c.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="400" height="273" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">Select "File system" type as fat32 and click add.</td></tr>
+</tbody></table>
+<div style="text-align:justify">
+<br></div>
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:center"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/a0559ea9f7f3bd059ecd3a54.png"><img src="../../assets/images/a0559ea9f7f3bd059ecd3a54.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="400" height="272" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">Newly created partition. Size is smaller because of the partition table, etc.</td></tr>
+</tbody></table>
+<div style="text-align:justify">
+<br></div>
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:center"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/3a58b21fa14622b868718ed8.png"><img src="../../assets/images/3a58b21fa14622b868718ed8.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="400" height="272" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">Click on the button to apply file system creation operation to the drive.</td></tr>
+</tbody></table>
+<div style="text-align:justify">
+<br></div>
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:center"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/a97b03d7ddda7cf74316b7f7.png"><img src="../../assets/images/a97b03d7ddda7cf74316b7f7.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="400" height="272" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">Click apply to go ahead.</td></tr>
+</tbody></table>
+<div style="text-align:justify">
+<br></div>
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:center"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/e44dc7f3f477539a065cc931.png"><img src="../../assets/images/e44dc7f3f477539a065cc931.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="400" height="270" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">All done. Click "close" to finish and close the GParted window.</td></tr>
+</tbody></table>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+(5) Unmount the loop device.<br><br>    <b><span>sudo losetup -d /dev/loop0</span></b><br><br>Now, our image.dd file contains a partition table of <b>msdos</b> type and a single partition with FAT32 file system. We can check it using a command available on <b>Sleuthkit</b> as follows.<br><span><b> </b></span></div>
+<div style="text-align:justify">
+<span><b>  sudo apt-get install sleuthkit<br>  mmls image.dd</b></span></div>
+<div style="text-align:justify">
+</div>
+<div style="text-align:justify">
+</div>
+<div style="text-align:justify">
+</div>
+<div style="text-align:justify">
+</div>
+<div style="text-align:justify">
+</div>
+<div style="text-align:justify">
+<br> </div>
+<div class="separator" style="text-align:center">
+<a href="../../assets/images/e1a34f1d3c4f9b619cd91bed.png" style="margin-left:1em"><img src="../../assets/images/e1a34f1d3c4f9b619cd91bed.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="640" height="163" border="0"></a></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Cheers!<br><br><br><b>References:</b><br>[1] <a href="https://askubuntu.com/questions/667291/create-blank-disk-image-for-file-storage">https://askubuntu.com/questions/667291/create-blank-disk-image-for-file-storage</a></div>
+<div style="text-align:justify">
+</div>
+<div style="text-align:center">
+<br></div>
+<div style="text-align:center">
+<br></div>
+<div style="text-align:center">
+~************~</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<br></div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="diving-into-fat-file-system-with-hex.html">Newer post</a><a href="../10/3-notes-on-machine-learning-basics-of.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

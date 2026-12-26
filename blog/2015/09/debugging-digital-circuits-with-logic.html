@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2015/09/debugging-digital-circuits-with-logic.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Debugging Digital Circuits with a Logic Analyzer | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2015">2015</a></p><article><h1>Debugging Digital Circuits with a Logic Analyzer</h1><p class="date"><time datetime="2015-09-20">20 September 2015</time> · <a href="https://recolog.blogspot.com/2015/09/debugging-digital-circuits-with-logic.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<div class="separator" style="text-align:center">
+<a href="../../assets/images/4b5928abd6ad0c4158a23bfd.jpg"><img src="../../assets/images/4b5928abd6ad0c4158a23bfd.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="200" height="142" border="0"></a></div>
+<div style="text-align:justify">
+While working with digital systems of various kinds, sometimes we face unexpected behaviors from those tiny embedded platforms. Sometimes it can be a hardware defect and sometimes it's just a bug in our code that runs on those systems. Unlike other platforms such as personal computers and smartphones, debugging these embedded systems is very hard and complicated. In this domain, one important tool that helps the developers to look in to the lower level functionalities of a digital circuit is a logic analyzer.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+In our lab, we had a very nice logic analyzer tool donated to us by a past colleague who worked here. The tool is <b>Logic</b> manufactured by <a href="https://www.saleae.com/" target="_blank" rel="noopener noreferrer">Saleae</a>. Today I put my hands on it and tried some simple things to get familiarized with the device. First I programmed an Arduino Uno board to blink its on-board LED connected to the pin 13. Then I connected the Logic to the Arduino board. Ground pin of Logic was connected to a Ground pin of Arduino board. Then, pin 1 of the Logic is connected to the Arduino pin 13 using a jumper wire.<br>
+<br>
+Go over to the download page of the Saleae website and download the required software. In my case, I downloaded version 1.1.15 for Ubuntu 12.04. Simply uncompress the ZIP file and there we have an executable file. I ran it from a terminal by issuing the command sudo ./Logic and the software started up. Connect the Logic device to to the computer using the USB cable and then simply clicking on the Start button will capture the data. Having a 1000 millisecond delay between the turning on and off of the LED, I was able to see the output from the software interface as shown below.<br>
+<br>
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:center"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/cb7207bbf7c20d705fc8055b.png"><img src="../../assets/images/cb7207bbf7c20d705fc8055b.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="400" height="200" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center">Arduino Uno pin 13 switching with 1000 ms delays</td></tr>
+</tbody></table>
+<br>
+Timing seems very precise. Once the pin 13 became high, it took about 1000.872 milliseconds before it switch back to low. In our program code, the delay was set as 1000 milliseconds. As the second test, I removed the delays placed in the code, That means our LED is turning on and off as faster as the AVR microcontroller can perform. Our logic analyzer says that pin 13 stays about 4 microseconds in high state before it return to low.<br>
+<br>
+<table cellpadding="0" cellspacing="0" class="tr-caption-container" style="text-align:center"><tbody>
+<tr><td style="text-align:center"><a href="../../assets/images/8cce35eb70d71b0893fa453d.png"><img src="../../assets/images/8cce35eb70d71b0893fa453d.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="400" height="206" border="0"></a></td></tr>
+<tr><td class="tr-caption" style="text-align:center"><span>Arduino Uno pin 13 switching without explicitly placed delays</span></td></tr>
+</tbody></table>
+<br>
+I think this device will help me in my future endeavors with digital circuits. Let's see what it will bring to me.<br>
+<br>
+<b>Reference:</b><br>
+[1] <a href="https://www.saleae.com/">https://www.saleae.com/</a><br>
+[2] <a href="https://www.youtube.com/watch?v=7OCPWCdg2ys">https://www.youtube.com/watch?v=7OCPWCdg2ys</a><br>
+<br>
+<br></div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="../10/programming-esp8266-esp07-modules.html">Newer post</a><a href="fm-radio-broadcasting-with-hackrf-and.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

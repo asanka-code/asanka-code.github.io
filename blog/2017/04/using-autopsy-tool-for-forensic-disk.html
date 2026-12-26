@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2017/04/using-autopsy-tool-for-forensic-disk.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Using Autopsy Tool for Forensic Disk Analysis | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2017">2017</a></p><article><h1>Using Autopsy Tool for Forensic Disk Analysis</h1><p class="date"><time datetime="2017-04-24">24 April 2017</time> · <a href="https://recolog.blogspot.com/2017/04/using-autopsy-tool-for-forensic-disk.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+Autopsy is a web based GUI interface for the Sleuthkit forensic investigation tool kit. It can be used for interesting forensic analysis works on images acquired from storage devices. In this blog post, I'm writing the basics steps to install and use Autopsy tool to analyze a disk image.<br><br>Since the usage of a real disk image taken from somebody's storage device raises privacy concerns, I'm preparing custom disk images by manually creating filesystems on binary files. So, first of all, let's create our testing disk image.<br><br><u><b>Creating a custom disk image:</b></u><br><br>(1) Creating a file of 500MB.<span><b> </b></span><br>
+<br>
+<span><b>  dd if=/dev/zero of=./mydisk.img bs=1M count=500</b></span><br><br>(2) Format the file with the FAT32 file system.<br><br>    <span><b>sudo mkfs.vfat -F 32 mydisk.img</b></span><br><br>(3) Mount the filesystem.<br><br>    <span><b>mkdir mount-point<br>  sudo mount mydisk.img ./mount-point/</b></span><br><br>(4) Create a text file and add some sample content.<br><br>    <span><b>sudo touch mount-point/readme.txt<br>  sudo vim mount-point/readme.txt</b></span> <br><br>    "This is just a text file for testing purposes."<br><br>(5) Now, delete the file you created.<br><br>    <b><span>sudo rm mount-point/readme.txt</span></b><br><br>(6) Unmount the filesystem.<br><br>    <b><span>sudo umount mount-point/</span></b><br>
+<div class="separator" style="text-align:center">
+<br></div>
+<u><b>Using Autopsy tool for disk analysis:</b></u><br><br>It's time to analyse the disk image using Autopsy tool which is the GUI frontend for the Sleuthkit.<br><br>(1) Install Autopsy tool together with Sleuthkit on a Linux machine.<br><br>    <b><span>sudo apt-get update<br>  sudo apt-get install autopsy</span></b><br><br>(2) Start Autopsy with root previleges.<br><br>    <span><b>sudo autopsy</b></span> <br><br>(3) Now, we can access the web interface using the following URL.<br><br>    <span><b>http://localhost:9999/autopsy</b></span><br><br>(4) Create a new case, a new host and finally give path to the above disk image. Once you reach the end of the creation of everything, you can see a button called "Analyze" in order to analyze the disk image.<br><br>(5) In this interface, click on the button for "File Analysis". Then you can see the files of the disk image. We can see our deleted text file in red color.<br>
+<br>
+<div class="separator" style="text-align:center">
+<a href="../../assets/images/cc7d0bae6bf336561303de63.png" style="margin-left:1em"><img src="../../assets/images/cc7d0bae6bf336561303de63.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="400" height="200" border="0"></a></div>
+<br>
+<br>
+(6) In the above screen, you can see that there is a column called "META". Click the item of the deleted "readme.txt" file under this "META" column. Now you will see some meta data of the file.<br>
+<br>
+<div class="separator" style="text-align:center">
+<a href="../../assets/images/5146751ef64c5386488532d7.png" style="margin-left:1em"><img src="../../assets/images/5146751ef64c5386488532d7.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="640" height="209" border="0"></a></div>
+<br>
+<br>
+<br>
+<br>
+(7) In the above screen, note that the file size is 47 bytes. Since the sector size of this disk image is 512 bytes, this file just resides in a single sector. That is the sector shown as "2038" in the above screenshot. Click on that sector number to view it.<br>
+<br>
+<div class="separator" style="text-align:center">
+<a href="../../assets/images/38aaffa16da4b1a2588c6ff0.png" style="margin-left:1em"><img src="../../assets/images/38aaffa16da4b1a2588c6ff0.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="400" height="277" border="0"></a></div>
+<br>
+ (8) On this new screen, we can view the content of the file in different formats such as ASCII and Hex.<br>
+<br>
+<div class="separator" style="text-align:center">
+<a href="../../assets/images/1ede30b31d96e872dbddeac5.png" style="margin-left:1em"><img src="../../assets/images/1ede30b31d96e872dbddeac5.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="400" height="315" border="0"></a></div>
+<br>
+(9) Click on the "Export Contents" button to export the deleted file and save it somewhere in your local storage.<br>It just saves as a raw file without the proper file extesion.<br><br>(10) We can check the file type of the exported file using various ways.<br><br>    <span><b>file vol1-Sector2038.raw</b></span><br><br>(11) Let's rename the file to the correct file extension type.<br><br>    <span><b>mv vol1-Sector2038.raw textfile.txt</b></span><br><br>(12) Finally, take a look at the file contents to see that is the file we created.<br><br>    <span><b>cat textfile.txt</b></span><br><br>There are so many features in Autopsy tool which we can explore.<br><b><br>References:</b><br><br>[1] <a href="https://www.sleuthkit.org/autopsy/">https://www.sleuthkit.org/autopsy/</a><br><br>[2] <a href="https://digital-forensics.sans.org/blog/2009/05/11/a-step-by-step-introduction-to-using-the-autopsy-forensic-browser">https://digital-forensics.sans.org/blog/2009/05/11/a-step-by-step-introduction-to-using-the-autopsy-forensic-browser</a><br> </div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="openssl-on-linux-terminal-for.html">Newer post</a><a href="taking-linux-ram-image.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

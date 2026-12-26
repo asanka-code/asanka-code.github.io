@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src https: http: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2014/07/my-daily-git-command-sequence.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>My Daily GIT Command Sequence | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2014">2014</a></p><article><h1>My Daily GIT Command Sequence</h1><p class="date"><time datetime="2014-07-26">26 July 2014</time> · <a href="https://recolog.blogspot.com/2014/07/my-daily-git-command-sequence.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<div style="text-align:justify">
+As a user of GIT repositories, everyday I'm checking out the source code from the repository, make changes, and finally submit it to the repository again at the end of the day. This has become a part of my daily work routine. Unless I have encountered some new requirement, most of the days these are the sequence of GIT commands which I issue daily.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+I start working by moving into the local working copy of a project through the command line and checking out the source code.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b><span>git checkout</span></b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Then I start working on the source code. I will be adding new files, deleting files and modifying the existing ones. If I implemented something significant, or if the day is over before I finish working on something, its a time to push my modifications into the remote repository. This is the command sequence for ending my daily work on a repository.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b><span>git add *</span></b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b><span>git commit -a</span></b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<span><b>git push origin remote_branch_name</b></span></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Occasionally, I come across many different requirements such as cloning a new repository, creating new branches, etc which require a different set of commands. However its very rarely. Most of the cases, the above set of commands do the job for me.</div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="finished-reading-digital-fortress.html">Newer post</a><a href="hands-on-mongodb-for-ubuntu-1204-lts.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

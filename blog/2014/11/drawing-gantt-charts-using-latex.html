@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2014/11/drawing-gantt-charts-using-latex.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Drawing Gantt Charts using Latex | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2014">2014</a></p><article><h1>Drawing Gantt Charts using Latex</h1><p class="date"><time datetime="2014-11-03">3 November 2014</time> · <a href="https://recolog.blogspot.com/2014/11/drawing-gantt-charts-using-latex.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<div style="text-align:justify">
+While preparing some document in last week, I wanted to draw a Gantt chart to visualize a time line of a project. I tried different GUI based tools but I didn't like  them. At the end, I decided to find out whether there's any Latex package available to get my task done. Luckily, I found it. For this purpose, first of all, we need to have a style file called <b>gantt.sty</b> which you can download from <a href="https://github.com/MartinThoma/LaTeX-examples/tree/master/documents/gantt" target="_blank" rel="noopener noreferrer">here</a>. Then we need to compose our gantt  chart definition in a <b>.tex</b> file. Following is such an example gantt chart definition which I saved with the file name <b>my_gantt_chart.tex</b> in the same directory as the style file. <br>
+</div>
+<br>
+<div>
+<table><tbody>
+<tr><td><pre> 1
+ 2
+ 3
+ 4
+ 5
+ 6
+ 7
+ 8
+ 9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32</pre>
+</td><td><pre><span style="font-weight:bold">\documentclass</span><span>{</span>article<span>}</span>
+
+<span style="font-weight:bold">\usepackage</span><span>[pdftex,active,tightpage]</span><span>{</span>preview<span>}</span> <span style="font-weight:bold">\setlength\PreviewBorder</span><span>{</span>2mm<span>}</span>
+<span style="font-weight:bold">\usepackage</span><span>{</span>gantt<span>}</span>
+
+<span style="font-weight:bold">\begin</span><span>{</span>document<span>}</span>
+<span style="font-weight:bold">\begin</span><span>{</span>preview<span>}</span>
+
+<span style="font-weight:bold">\begin</span><span>{</span>gantt<span>}{</span>7<span>}{</span>12<span>}</span>
+    <span style="font-weight:bold">\begin</span><span>{</span>ganttitle<span>}</span>
+      <span style="font-weight:bold">\titleelement</span><span>{</span><span style="font-weight:bold">\textbf</span><span>{</span>Year 2015<span>}}{</span>12<span>}</span>
+    <span style="font-weight:bold">\end</span><span>{</span>ganttitle<span>}</span>
+    <span style="font-weight:bold">\begin</span><span>{</span>ganttitle<span>}</span>
+      <span style="font-weight:bold">\titleelement</span><span>{</span><span style="font-weight:bold">\textbf</span><span>{</span>Jan<span>}}{</span>1<span>}</span>
+      <span style="font-weight:bold">\titleelement</span><span>{</span><span style="font-weight:bold">\textbf</span><span>{</span>Feb<span>}}{</span>1<span>}</span>
+      <span style="font-weight:bold">\titleelement</span><span>{</span><span style="font-weight:bold">\textbf</span><span>{</span>Mar<span>}}{</span>1<span>}</span>
+      <span style="font-weight:bold">\titleelement</span><span>{</span><span style="font-weight:bold">\textbf</span><span>{</span>Apr<span>}}{</span>1<span>}</span>
+      <span style="font-weight:bold">\titleelement</span><span>{</span><span style="font-weight:bold">\textbf</span><span>{</span>May<span>}}{</span>1<span>}</span>
+      <span style="font-weight:bold">\titleelement</span><span>{</span><span style="font-weight:bold">\textbf</span><span>{</span>Jun<span>}}{</span>1<span>}</span>
+      <span style="font-weight:bold">\titleelement</span><span>{</span><span style="font-weight:bold">\textbf</span><span>{</span>Jul<span>}}{</span>1<span>}</span>
+      <span style="font-weight:bold">\titleelement</span><span>{</span><span style="font-weight:bold">\textbf</span><span>{</span>Aug<span>}}{</span>1<span>}</span>
+      <span style="font-weight:bold">\titleelement</span><span>{</span><span style="font-weight:bold">\textbf</span><span>{</span>Sep<span>}}{</span>1<span>}</span>
+      <span style="font-weight:bold">\titleelement</span><span>{</span><span style="font-weight:bold">\textbf</span><span>{</span>Oct<span>}}{</span>1<span>}</span>
+      <span style="font-weight:bold">\titleelement</span><span>{</span><span style="font-weight:bold">\textbf</span><span>{</span>Nov<span>}}{</span>1<span>}</span>
+      <span style="font-weight:bold">\titleelement</span><span>{</span><span style="font-weight:bold">\textbf</span><span>{</span>Dec<span>}}{</span>1<span>}</span>
+    <span style="font-weight:bold">\end</span><span>{</span>ganttitle<span>}</span>
+    <span style="font-weight:bold">\ganttbar</span><span>[color=green]</span><span>{</span><span style="font-weight:bold">\textbf</span><span>{</span>Phase-1: Design and prototype implementation<span>}}{</span>0<span>}{</span>3<span>}</span>
+    <span style="font-weight:bold">\ganttbarcon</span><span>[color=blue]</span><span>{</span><span style="font-weight:bold">\textbf</span><span>{</span>Phase-2: Pilot deployment and field trials<span>}}{</span>3<span>}{</span>6<span>}</span>
+    <span style="font-weight:bold">\ganttbarcon</span><span>[color=red]</span><span>{</span><span style="font-weight:bold">\textbf</span><span>{</span>Phase-3: Full scale deployment and evaluations<span>}}{</span>9<span>}{</span>3<span>}</span>
+  <span style="font-weight:bold">\end</span><span>{</span>gantt<span>}</span>
+<span style="font-weight:bold">\end</span><span>{</span>preview<span>}</span>
+<span style="font-weight:bold">\end</span><span>{</span>document<span>}</span>
+</pre>
+</td></tr>
+</tbody></table>
+</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Now we can generate the PDF file by issuing  the  following command in the terminal.</div>
+<div style="text-align:justify">
+<br>
+<span><b>pdflatex my_gantt_chart.tex</b></span><br>
+<br></div>
+<div style="text-align:justify">
+Following is a screenshot of the output PDF I received. </div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<div class="separator" style="text-align:center">
+<a href="../../assets/images/e15d13acbe1673629407839e.png" style="margin-left:1em"><img src="../../assets/images/e15d13acbe1673629407839e.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="640" height="176" border="0"></a></div>
+Even though the output doesn't look fancy as the output of many other tools, I'm happy with this because it allows  me to prepare it using Latex, my favorite document processing tool.<br>
+<br>
+References:<br>
+<br>
+<div style="text-align:left">
+[1]<span><u> </u></span><a href="http://www.martin-kumm.de/wiki/doku.php?id=Projects:A_LaTeX_package_for_gantt_plots">http://www.martin-kumm.de/wiki/doku.php?id=Projects:A_LaTeX_package_for_gantt_plots</a></div>
+<div style="text-align:left">
+<br></div>
+<div style="text-align:left">
+[2] <a href="https://github.com/MartinThoma/LaTeX-examples/tree/master/documents/gantt">https://github.com/MartinThoma/LaTeX-examples/tree/master/documents/gantt</a></div>
+<div style="text-align:center">
+<br></div>
+<br></div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="removing-shortcuts-from-gnome-classic.html">Newer post</a><a href="../10/messing-up-with-java-installation-on.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

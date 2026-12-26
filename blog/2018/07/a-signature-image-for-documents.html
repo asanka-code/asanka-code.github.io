@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src https: http: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2018/07/a-signature-image-for-documents.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>A Signature Image for Documents | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2018">2018</a></p><article><h1>A Signature Image for Documents</h1><p class="date"><time datetime="2018-07-11">11 July 2018</time> · <a href="https://recolog.blogspot.com/2018/07/a-signature-image-for-documents.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+While filling forms and preparing documents on the computer, I come across needs to put my handwritten signature on the document. In such cases, the printing of the document, signing it by hand and then scanning it to produce the soft copy is too much. It is useful to have an image of the signature which can be easily inserted into documents.<br>
+<br>
+On Linux, we can use the following steps to produce an image file where the handwritten signature stays in a transparent background.<br>
+<br>
+<b>(1)</b> Put the signature on a white paper and take a photograph.<br>
+<br>
+<b>(2)</b> Use a suitable tool to crop the photograph file to remove the unnecessary edges and have only the area covering the signature (e.g., Shotwell Viewer). Let's say the resulting image file is <b>original.jpg</b>.<br>
+<br>
+<b>(3)</b> Run the following command to push the whiter pixels to fully white and darker pixels to fully black.<br>
+<br>
+<span><b>convert original.jpg -colorspace gray -threshold 28% filtered.png</b></span><br>
+<br>
+<b>(4)</b> Run the following command to set the while pixels as transparent.<br>
+<br>
+<b><span>convert filtered.png -transparent white signature.png</span></b><br>
+<div>
+<br></div>
+<div>
+Now, the resulting <b>signature.png</b> file contains the handwritten signature in black color while the background stays as transparent. This file can be used for the purpose of inserting the signature into electronic documents.</div>
+<div>
+<br></div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="../09/35-inch-lcd-display-on-raspberry-pi.html">Newer post</a><a href="../06/low-graphics-mode-problem-on-ubuntu.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

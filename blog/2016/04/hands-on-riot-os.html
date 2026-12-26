@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src https: http: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2016/04/hands-on-riot-os.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Hands-on RIOT OS | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2016">2016</a></p><article><h1>Hands-on RIOT OS</h1><p class="date"><time datetime="2016-04-11">11 April 2016</time> · <a href="https://recolog.blogspot.com/2016/04/hands-on-riot-os.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<div style="text-align:justify">
+RIOT is an operating system for low-powered resource constrained wireless devices which are mostly used in IoT applications. Since I have experiences only on TinyOS and Contiki so far, I decided to tryout RIOT OS to see it's capabilities. It is important to note that unlike most of other operating systems for IoT applications where event-driven model is used, RIOT is a microkernel based OS with truely real-time process scheduling capability. So, I guess it will be more interesting to write applications for RIOT though I need more time to understand the basics.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+RIOT OS source code can be downloaded from their Github page as follows.<br>
+<br>
+<b><span>git clone https://github.com/RIOT-OS/RIOT.git</span></b><br>
+<br>
+<u><b>Compiling to native platform:</b></u><br>
+<br>
+There are some example applications available to try inside RIOT source code which you can find inside the "examples" directory. Let's try the "default" application first. Like in Contiki, we can compile this RIOT application to native platform enabling us to run it on Linux. We can easily do that as follows.<br>
+<br>
+<b><span>cd RIOT/examples/default<br>make</span></b><br>
+Now, run this compiled elf executable using the following command,<br>
+<br>
+<b><span>sudo ./bin/native/default.elf tap0 -c /dev/ttyS0 -c /dev/ttyS1</span></b><br>
+<br>
+When running this application, we get a small shell program on which we can type simple commands and interact with the RIOT program. Type "help" on this shell prompt to see the available commands. To exit from this program, we have to give Ctrl+C on the prompt. To clean the compiled files from the directory space, we can use the following command later.<br>
+<br>
+<b><span>make BOARD=native clean</span></b><br>
+<br>
+<u><b>Compiling and running on real telosb platform:</b></u><br>
+<br>
+Now, let's try compiling RIOT OS to some other real wireless sensor mote platform. I selected "telosb" platform since we have Tmote Sky modules in our lab which are equivalent to telosb platform. Following command can be used to compile RIOT to telosb platform.<br>
+<b><span><br>cd RIOT/examples/default<br>make BOARD=telosb</span></b><br>
+<br>
+Now, plug-in a telosb mote into a USB port of the computer and properly give permission to access it using chmod command. For example, if the mote is mounted to /dev/ttyUSB0, following command will provide permission to access it.<br>
+<br>
+<b><span>sudo chmod 777 /dev/ttyUSB0</span></b><br>
+<br>
+We can use a single command to compile RIOT OS and write it into the flash memory of the plugged-in telosb mote as follows.<br>
+<br>
+<b><span>make BOARD=telosb PORT=/dev/ttyUSB0 flash</span></b><br>
+<br>
+It will take a little time to write to the flash memory of the mote. Finally, if we want to clean up the temporary files generated during the compilation time, we can use the following command.<br>
+<br>
+<b><span>make BOARD=telosb clean</span></b><br>
+<u><br><b>Compiling and running on Cooja simulator:</b></u><br>
+<br>
+Another possibility of trying RIOT programs is available for us. That is compiling RIOT progam into some real mote platform and running the executable on Cooja sensor network simulator which usually comes with Contiki OS. Let's try that now. First, we have to compile our program to a specific sensor mote platform. I will use telosb platform as usual.<br>
+<br>
+<b><span>cd RIOT/examples/default<br>make clean all BOARD=telosb</span></b><br>
+<br>
+Now rename the elf file default.elf to default.sky to be able to use in Cooja since Cooja simulator expects an executable that it is supposed to run on Cooja to be save with .sky extention. Then, this executable is ready to run on Cooja. I had Cooja on my InstantContiki VM so, I started the VM and then started the Cooja simulator inside it using "ant run" command. Copy the default.sky file into the instant contiki filesystem. Now create a new simulation and a sky mote type and for the firmware, browse and give the default.sky firmware. Running the simulation should print the RIOT OS output on the mote output log.<br>
+<br>
+<u><b>References:</b></u><br><br>1. <a href="https://github.com/RIOT-OS/RIOT/wiki/Introduction">https://github.com/RIOT-OS/RIOT/wiki/Introduction</a><br>2. <a href="http://riot-os.org/api/index.html" target="_blank" rel="noopener noreferrer">http://riot-os.org/api/index.html</a><br>3. <a href="https://github.com/RIOT-OS/RIOT/wiki/RIOT-and-Cooja">https://github.com/RIOT-OS/RIOT/wiki/RIOT-and-Cooja</a> <br>
+<br></div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="simple-riot-networking-example.html">Newer post</a><a href="../03/programming-redbearlabs-ble-nano-using.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

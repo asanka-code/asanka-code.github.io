@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src https: http: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2016/04/udp-communication-example-in-riot.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>UDP communication example in RIOT | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2016">2016</a></p><article><h1>UDP communication example in RIOT</h1><p class="date"><time datetime="2016-04-19">19 April 2016</time> · <a href="https://recolog.blogspot.com/2016/04/udp-communication-example-in-riot.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<div style="text-align:justify">
+In a <a href="simple-riot-networking-example.html" target="_blank" rel="noopener noreferrer">previous post</a>, I wrote about how to try the basic networking example in RIOT OS called "gnrc_networking". In that post, I wrote only about how to ping from one RIOT instance to another. However, this example application supports running a UDP server and a client to deliver data packets. In this blog post, I decided to try describe how I tried that UDB communication. Here we go.</div>
+<div style="text-align:justify">
+<br>
+<b>(1)</b> Start the TAP devices as usual.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<span><b>cd RIOT<br>./dist/tools/tapsetup/tapsetup -c 2</b></span></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b>(2)</b> From a one shell window, run the following commands to start a RIOT instance and set its IP address. When setting the IP address, the value 6 given as the second parameter to the <span><b>ifconfig</b></span> command is the name of the network interface of this RIOT instance. We found out that by initially giving the <span><b>ifconfig</b></span> command.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<span><b>cd RIOT/examples/gnrc_networking<br>make all term PORT=tap0<br>ifconfig<br>ifconfig 6 add 2001:db8::1/64</b></span></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b>(3)</b> Open another shell window and run the following commands to get another RIOT instance up and running.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<span><b>make term PORT=tap1<br>ifconfig<br>ifconfig 6 add 2001:db8::2/64</b></span></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b>(4)</b> Now we can try pinging from the first RIOT instance to the other to check whether we have the connectivity properly.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<span><b>ping6 2001:db8::2</b></span></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b>(5)</b> It's time to try the UDP example. Goto the shell of the first RIOT instance and give the following command to start a UDP server there.</div>
+<div style="text-align:justify">
+<span><b><br></b></span></div>
+<div style="text-align:justify">
+<span><b>udp server start 8080</b></span></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b>(6)</b> Now, goto the second RIOT instance and use the following command to send a string message called  "hello" from the second RIOT instance to the first.</div>
+<div style="text-align:justify">
+<span><b><br></b></span></div>
+<div style="text-align:justify">
+<span><b>udp send 2001:db8::1 8080 hello</b></span></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Once this command was entered in the shell of second RIOT instance, we should be able to see that first RIOT instance receives it and prints the details. In case we want to send multiple consecutive UDP packets from the client to the sender, we can specify the number  in the above command. Following line shows the command to send "hello" message 10 times.</div>
+<div style="text-align:justify">
+<span><b><br></b></span></div>
+<div style="text-align:justify">
+<span><b>udp send 2001:db8::1 8080 hello 10</b></span></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+One thing I like in RIOT more than any other OS for resource constrained devices is this shell prompt with some interesting tools to demonstrate its capabilities.</div>
+<div style="text-align:justify">
+<br>
+<b>(7)</b> Finally after exiting from the both RIOT instances by using <span><b>Ctrl+C</b></span>, we can stop the TAP devices as follows.<br>
+<br>
+<span><b>./dist/tools/tapsetup/tapsetup -d</b></span><br>
+<br>
+That's all folks!</div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="rpl-routing-on-riot-native-platform.html">Newer post</a><a href="getting-to-know-shell-in-riot-os.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

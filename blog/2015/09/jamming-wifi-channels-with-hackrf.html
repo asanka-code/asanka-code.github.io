@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src https: http: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2015/09/jamming-wifi-channels-with-hackrf.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Jamming WiFi Channels with HackRF | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2015">2015</a></p><article><h1>Jamming WiFi Channels with HackRF</h1><p class="date"><time datetime="2015-09-07">7 September 2015</time> · <a href="https://recolog.blogspot.com/2015/09/jamming-wifi-channels-with-hackrf.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<div style="text-align:justify">
+We can easily capture signals going in a particular frequency using HackRF and also we can retransmit those data back to the air from the file. Here's how we use it to jam some wifi channels. To try this, first I checked what is the specific frequency channel, which is used by my laptop and the WiFi hotspot to communicated. We can find it out by using the following command.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b><span>iwlist wlan0 channel</span></b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+It should list down all the available WiFi channels and at the end, the channel currently we are using. In my case, it was  channel 11 which operated in 2.462 GHz. Now it's time to try jamming. First we should record some data to a file. We can do it with the following command. The parameter <b><i>-f</i></b> specify the frequency we need to tune in to in Hz. Similarly the parameter <b><i>-s</i></b> specify the sampling rate which I have set to 20 MHz. Finally the parameter <b><i>-l</i></b> specify the LNA gain. Reading man files will provide more information about those stuff.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+</div>
+<div style="text-align:justify">
+<span><b>hackrf_transfer -r test.bin -f 2462000000 -s 20000000 -l 40</b></span></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+This command will run for a while and save data to the file <b>test.bin</b> and stop at some point. Still, the reason to stop in that way is mysterious to me. Anyway, now we have some captured data. We can transmit it back. Before doing so, open a new terminal and ping to some public IP address such as 8.8.8.8 so that we can continuously see the ICMP packets going and coming with round trip information. While having the ping command running in that terminal, run the following command from our original terminal. That -x parameter sets the Tx VGA gain.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b><span>hackrf_transfer -t test.bin -f 2462000000 -s 20000000 -x 47</span></b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+During the time period of above transmission going on, we can see that the ping packets are getting disturbed. Either they take a longer round trip delay or completely become unable to be delivered.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Here's a reference I used,</div>
+<div style="text-align:justify">
+<a href="http://k1fm.us/2014/08/i-finally-got-my-hackrf-and-i-have-a-mac-now-what/">http://k1fm.us/2014/08/i-finally-got-my-hackrf-and-i-have-a-mac-now-what/</a></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<br></div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="gqrx-for-quick-sdr-jobs.html">Newer post</a><a href="../08/processing-data-out-of-gnuradio.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

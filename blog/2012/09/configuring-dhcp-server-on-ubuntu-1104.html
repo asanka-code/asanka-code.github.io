@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src https: http: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2012/09/configuring-dhcp-server-on-ubuntu-1104.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Configuring a DHCP server on Ubuntu 11.04 | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2012">2012</a></p><article><h1>Configuring a DHCP server on Ubuntu 11.04</h1><p class="date"><time datetime="2012-09-21">21 September 2012</time> · <a href="https://recolog.blogspot.com/2012/09/configuring-dhcp-server-on-ubuntu-1104.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<div style="text-align:justify">
+In our LAN we add a static IP address to our machines and access the network. However yesterday we received a newer device to the lab which is preconfigured for DHCP. So, I wanted to connect it to our LAN for testing without changing it's configurations. Actually to change this devices configurations I have to login to it via SSH that means it has to be connected to the network. Therefore the only way I had was to temporarily set up a DHCP server in our lab so that our new device can acquire a IP address from the DHCP server. </div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+I had to search the web to find how to do it since I hadn't done such a thing before. To avoid forgetting what I did, I'm writing it down here. The machine I used to set up the DHCP server is running Ubuntu 11.04. So, here's the steps I followed.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+1. Open a terminal and issue the following commands to install the DHCP server.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b>      sudo apt-get update</b></div>
+<div style="text-align:justify">
+<b>      sudo apt-get install dhcp3-server</b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+At the end of the installation it will show an error message saying it couldn't start the DHCP server. This is OK since we haven't still configured the server. After configuring we can start it manually.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+2. Now issue the following command to open the configuration file of the DHCP server.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<b>      sudo nano /etc/dhcp/dhcpd.conf</b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+3. It's time to add our configuration details of the DHCP server. Here's the information I have about my requirement. The IP address of the DNS server is 192.248.16.91. Gateway IP address is 10.16.79.254. Our network address is 10.16.68.0. Netmask is 255.255.255.0. Broadcast address is 10.16.79.255. </div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+I need my DHCP server to assign IP addresses to requesters in the IP address range from 10.16.68.60 to 10.16.68.65. So, remove the current content in the opened file and add the following content. I have included my configurations and therefore anyone else have to put their correct information.</div>
+<div style="text-align:justify">
+<br></div>
+<pre style="text-align:left"><code> ddns-update-style none;  
+ option domain-name-servers 192.248.16.91;  
+ default-lease-time 86400;  
+ max-lease-time 604800;  
+ authoritative;  
+ subnet 10.16.68.0 netmask 255.255.255.0 {  
+     range 10.16.68.60 10.16.68.65;  
+     option subnet-mask 255.255.255.0;  
+     option broadcast-address 10.16.79.255;  
+     option routers 10.16.79.254;  
+ }  
+</code></pre>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+After adding the content, save and exit from the nano editor.<br>
+<br>
+4. Its time to start the server. You can start it by issuing the following command.<br>
+<br>
+<b>      sudo /etc/init.d/isc-dhcp-server start</b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+5. Now we can check whether the DHCP server works. For that I connected another computer to the LAN and put it on DHCP mode. So, this second computer should acquire a IP address from my DHCP server. By issuing a '<b>ifconfig</b>' command on this second machine I realised that it has acquired the IP address 10.16.68.62 which is between the rage I mentioned in the DHCP server. So it works.<br>
+<br>
+We can see what is going on from the DHCP server running machine by issuing the following command.<br>
+<br>
+<div>
+<b>      sudo tail /var/lib/dhcp/dhcpd.leases</b></div>
+<br>
+It showed the details of the second machine which acquired a IP address from the DHCP server. Additionally following command can be used to see the activities of the DHCP server.<br>
+<br>
+<b>      tail -n 100 /var/log/syslog</b></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+So, now our DHCP server works fine. The actual reason for setting up a DHCP server in our lab was we recently received a Raspberry Pi single board computer. The operating system I used to boot it is preconfigured for DHCP. So, that's why I needed a DHCP server to test our Raspberry Pi.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<br></div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="running-linux-on-raspberry-pi.html">Newer post</a><a href="simulating-wireless-networks-with.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>

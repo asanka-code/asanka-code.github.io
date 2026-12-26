@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src 'none'"><link rel="canonical" href="https://asayakkara.org/blog/2014/07/hands-on-mongodb-for-ubuntu-1204-lts.html"><link rel="stylesheet" href="../../assets/recolog.css"><title>Hands on MongoDB for Ubuntu 12.04 LTS | Asanka Sayakkara</title></head>
+<body><header><div class="brand">Dr. Asanka P. Sayakkara</div><div class="degree">PhD (UCD, Dublin), B.Sc. (Hons) (Colombo), SMIEEE</div></header>
+<div class="layout"><nav class="nav" aria-label="Site"><a href="/">About Me</a><a href="/publications.html">Publications</a><a href="/teachings.html">Teachings</a><a href="/readings.html">Readings</a><a href="/resources.html">Tools and Resources</a><a href="/signal-insights-lab.html">Signal Insights Lab</a><a href="../../index.html" class="current">Blog</a></nav><main><p class="crumb"><a href="../../index.html">Blog</a> / <a href="../../index.html#y2014">2014</a></p><article><h1>Hands on MongoDB for Ubuntu 12.04 LTS</h1><p class="date"><time datetime="2014-07-17">17 July 2014</time> · <a href="https://recolog.blogspot.com/2014/07/hands-on-mongodb-for-ubuntu-1204-lts.html">Original on Blogspot</a></p><div class="entry"><div><div dir="ltr" style="text-align:left">
+<div class="separator" style="text-align:center">
+<a href="../../assets/images/fad1b1796ab862b5b01a6ca9.png"><img src="../../assets/images/fad1b1796ab862b5b01a6ca9.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="320" height="145" border="0"></a></div>
+<div style="text-align:justify">
+While I was working on TikiriDB database abstraction for wireless sensor networks (WSN), a big argument we had is about SQL and NoSQL. Even though the argument is about database abstractions for WSN, not exactly about database management systems for conventional information systems, it was the first time I heard about this new concept, NoSQL. Since then, I have been working on many projects but didn't get a chance to work closely with any NoSQL database system. After a long time, that long awaited moment arrived.</div>
+<div style="text-align:justify">
+ </div>
+<div style="text-align:justify">
+As a very popular NoSQL database system, <a href="http://www.mongodb.org/" target="_blank" rel="noopener noreferrer">MongoDB</a> is something which I could not avoid. While working on some project, I came across it and had to install and work with it in my Ubuntu platform. To to leave a note about it, I decided to write about how I installed it and moved around the database system to explore. Since my platform is Ubuntu 12.04, the installation process is pretty straightforward. Everything can be accomplished from the command line. So, issue the following commands to install MongoDB.</div>
+<div style="text-align:justify">
+</div>
+<div style="text-align:justify">
+</div>
+<div style="text-align:justify">
+</div>
+<div style="text-align:justify">
+</div>
+<div style="text-align:justify">
+</div>
+<div style="text-align:justify">
+  </div>
+<div style="text-align:justify">
+<span><b>sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv 7F0CEB10 <br><br>echo 'deb http://downloads-distro.mongodb.org/repo/ubuntu-upstart dist 10gen' |  sudo tee /etc/apt/sources.list.d/mongodb.list <br><br>sudo apt-get update <br><br>sudo apt-get install mongodb-org</b></span> </div>
+<div style="text-align:justify">
+ </div>
+<div style="text-align:justify">
+ </div>
+<div style="text-align:justify">
+At the end we can start the MongoDB server from the following command.</div>
+<div style="text-align:justify">
+ </div>
+<div style="text-align:justify">
+<span><b>sudo service mongod start</b></span></div>
+<div style="text-align:justify">
+ </div>
+<div style="text-align:justify">
+<pre></pre>
+</div>
+<div style="text-align:justify">
+ Now, we can play with the database using a command line client. By default with the database installation we are getting a client called <b>mongo</b>. Start it by typing that command name on the terminal and you should face the query prompt of the <b>mongo</b> client. We can list the current databases by issuing '<span><b>show dbs</b></span>' command on the terminal. Among the output, there should be a database called '<span><b>local</b></span>' by default. Lets move into it by issuing the command '<span><b>use local</b></span>' and after that typing '<span><b>db</b></span>' will confirm that we are in the '<b><span>local</span></b>'. </div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+Inside a MongoDB database such as this '<span><b>local</b></span>' database, there are items called '<span><b>Collections</b></span>' which resemble '<span><b>Tables</b></span>' in a SQL database. Now, we can check what are the collections in this '<span><b>local</b></span>' database by issuing the command '<span><b>show collections</b></span>'. In my system, the only two collections in this database are '<span><b>startup_log</b></span>' and '<span><b>system.indexes</b></span>'. If we want to see the data in one of these collections, we can use find() function in the following way.</div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+<span><b>db.startup_log.find()</b></span></div>
+<div style="text-align:justify">
+<br></div>
+<div style="text-align:justify">
+It should list down the contents in this collection which are lot of configuration information of the MongoDB database installation on my platform. This is all for now. More things about MongoDB can be learned from the official <a href="http://docs.mongodb.org/manual/tutorial/getting-started/" target="_blank" rel="noopener noreferrer">MongoDB documentation</a>.</div>
+<div style="text-align:justify">
+<br></div>
+</div>
+</div></div></article><nav class="pager" aria-label="Post navigation"><a href="my-daily-git-command-sequence.html">Newer post</a><a href="alttab-issue-in-ubuntu-1204-with-gnome.html">Older post</a></nav></main></div><footer>© Asanka Sayakkara</footer></body></html>
